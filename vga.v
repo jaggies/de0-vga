@@ -121,6 +121,12 @@ module vgaTable(mode, hpix, hstart, hend, htotal, vpix, vstart, vend, vtotal);
 		vpix<=12'd1024; vstart<=12'd1027; vend<=12'd1063; vtotal<=12'd1066;
 	    end
 
+		 3'd5: begin
+		// "1920x1080@60" 148.5MHz 1920 1960 2016 2200 1080 1082 1088 1125
+		hpix<=12'd1920; hstart<=12'd1960; hend<=12'd2016; htotal<=12'd2200;
+		vpix<=12'd1080; vstart<=12'd1082; vend<=12'd1088; vtotal<=12'd1125;
+	    end
+		 
 		3'd7: begin
 		// Test
 		hpix<=12'd15; hstart<=12'd19; hend<=12'd23; htotal<=12'd27;
