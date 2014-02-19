@@ -45,7 +45,7 @@ applicable agreement for further details.
 		(text "Ph (dg)" (rect 109 91 249 192)(font "Arial" ))
 		(text "DC (%)" (rect 144 91 320 192)(font "Arial" ))
 		(text "c0" (rect 54 104 119 218)(font "Arial" ))
-		(text "297/100" (rect 71 104 176 218)(font "Arial" ))
+		(text "372/125" (rect 71 104 176 218)(font "Arial" ))
 		(text "0.00" (rect 115 104 249 218)(font "Arial" ))
 		(text "50.00" (rect 148 104 320 218)(font "Arial" ))
 		(line (pt 0 0)(pt 241 0))
