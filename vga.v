@@ -69,7 +69,7 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 						// Color ramp 
 						_color[0] <= x[COLOR_DEPTH+2:3];
 						_color[1] <= y[COLOR_DEPTH+2:3];
-						_color[2] <= y[COLOR_DEPTH+5:6];	
+						_color[2] <= y[COLOR_DEPTH+4:6];	
 					end
 				default : 
 					begin
