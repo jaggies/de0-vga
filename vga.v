@@ -4,7 +4,7 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 	input dotclk, reset, overlay;
 	input [2:0] mode;
 	input [COLOR_DEPTH-1:0] ired, igrn, iblu;
-	input [1:0] test;
+	input [3:0] test;
 	output [11:0] x, y;
 	output visible;
 	output [COLOR_DEPTH-1:0] red, grn, blu;
@@ -53,19 +53,25 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 			_color[2] <= {COLOR_DEPTH{1'b1}};
 		end else begin
 			case (test)
-				2'b01 : begin
+				4'b0001 : begin
 		  				// Decreasing grey ramp
 						_color[0] <= ~x[COLOR_DEPTH+1:1]; 
 						_color[1] <= ~x[COLOR_DEPTH+1:1]; 
 						_color[2] <= ~x[COLOR_DEPTH+1:1];
 					end
-				2'b10 : begin	
+				4'b0010 : begin	
 						// Checkerboard 
 						_color[0] <= {COLOR_DEPTH{x[0]^y[0]}}; 
 						_color[1] <= {COLOR_DEPTH{x[0]^y[0]}}; 
 						_color[2] <= {COLOR_DEPTH{x[0]^y[0]}}; 
 					end
-				2'b11 : begin
+				4'b0011 : begin	
+						// Checkerboard 
+						_color[0] <= {COLOR_DEPTH{x[5]^y[5]}}; 
+						_color[1] <= {COLOR_DEPTH{x[5]^y[5]}}; 
+						_color[2] <= {COLOR_DEPTH{x[5]^y[5]}}; 
+					end
+				4'b0100 : begin
 						// Color ramp 
 						_color[0] <= x[COLOR_DEPTH+1:1];
 						_color[1] <= y[COLOR_DEPTH+1:1];
