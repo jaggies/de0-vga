@@ -77,6 +77,24 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 						_color[1] <= y[COLOR_DEPTH+1:1];
 						_color[2] <= y[COLOR_DEPTH+3:3];	
 					end
+				4'b0101 : begin
+					// Color ramp 
+					_color[0] <= x[COLOR_DEPTH+1:1];
+					_color[1] <= 0;
+					_color[2] <= 0;	
+				end
+				4'b0110 : begin
+					// Color ramp 
+					_color[0] <= 0;
+					_color[1] <= x[COLOR_DEPTH+1:1];
+					_color[2] <= 0;	
+				end
+				4'b0111 : begin
+					// Color ramp 
+					_color[0] <= 0;
+					_color[1] <= 0;
+					_color[2] <= x[COLOR_DEPTH+1:1];;	
+				end
 				default : 
 					begin
 						// Input pixel

@@ -51,7 +51,7 @@ applicable agreement for further details.
 		(line (pt 117 12)(pt 121 8))
 	)
 	(text "VCC" (rect 136 7 157 17)(font "Arial" (font_size 6)))
-	(annotation_block (location)(rect -304 104 -248 120))
+	(annotation_block (location)(rect -304 88 -248 104))
 )
 (pin
 	(input)
@@ -375,8 +375,8 @@ applicable agreement for further details.
 	(port
 		(pt 0 144)
 		(input)
-		(text "test[1..0]" (rect 0 0 42 11)(font "Arial" ))
-		(text "test[1..0]" (rect 21 139 63 150)(font "Arial" ))
+		(text "test[3..0]" (rect 0 0 42 11)(font "Arial" ))
+		(text "test[3..0]" (rect 21 139 63 150)(font "Arial" ))
 		(line (pt 0 144)(pt 16 144)(line_width 3))
 	)
 	(port
@@ -514,12 +514,6 @@ applicable agreement for further details.
 	(bus)
 )
 (connector
-	(text "test[1..0]" (rect 282 312 324 323)(font "Arial" ))
-	(pt 336 328)
-	(pt 272 328)
-	(bus)
-)
-(connector
 	(text "test[3..0],sw[3..0]" (rect 682 360 765 371)(font "Arial" ))
 	(pt 736 376)
 	(pt 680 376)
@@ -569,6 +563,12 @@ applicable agreement for further details.
 (connector
 	(pt -72 328)
 	(pt -48 328)
+)
+(connector
+	(text "test[3..0]" (rect 282 312 324 323)(font "Arial" ))
+	(pt 336 328)
+	(pt 272 328)
+	(bus)
 )
 (junction (pt -72 280))
 (junction (pt -72 96))
