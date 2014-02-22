@@ -98,21 +98,21 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 				end
 				4'b1000 : begin
 					// LSB red
-					_color[0] <= 1;
-					_color[1] <= 0;
-					_color[2] <= 0;	
+					_color[0] <= x[5]^y[5] ? 32 : 1;
+					_color[1] <= x[5]^y[5] ? 32 : 0;
+					_color[2] <= x[5]^y[5] ? 32 : 0;
 				end
 				4'b1001 : begin
 					// LSB green 
-					_color[0] <= 0;
-					_color[1] <= 1;
-					_color[2] <= 0;	
+					_color[0] <= x[5]^y[5] ? 32 : 0;
+					_color[1] <= x[5]^y[5] ? 32 : 1;
+					_color[2] <= x[5]^y[5] ? 32 : 0;
 				end
 				4'b1010 : begin
 					// LSB blue 
-					_color[0] <= 0;
-					_color[1] <= 0;
-					_color[2] <= 1;	
+					_color[0] <= x[5]^y[5] ? 32 : 0;
+					_color[1] <= x[5]^y[5] ? 32 : 0;
+					_color[2] <= x[5]^y[5] ? 32 : 1;
 				end
 				4'b1011 : begin
 					// white 
