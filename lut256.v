@@ -1,5 +1,6 @@
 // A 256-entry LUT for 8-bit per pixel graphics modes
-module lut256(input clk, input reset, input [23:0] data, input [7:0] addr, input we, output [23:0] q);
+module lut256(input clk, input reset, input [23:0] data, 
+			input [7:0] addr, input we, output [23:0] q);
     reg [23:0] ram[255:0];
     reg [7:0] addr_reg;
     
