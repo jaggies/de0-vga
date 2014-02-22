@@ -1,5 +1,6 @@
 module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, visible, red, grn, blu, hsync, vsync);
 	parameter COLOR_DEPTH = 3;
+	parameter VGA_MODE = 5;
 
 	input dotclk, reset, overlay;
 	input [2:0] mode;
@@ -55,9 +56,9 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 			case (test)
 				4'b0001 : begin
 		  				// Decreasing grey ramp
-						_color[0] <= ~x[COLOR_DEPTH+1:1]; 
-						_color[1] <= ~x[COLOR_DEPTH+1:1]; 
-						_color[2] <= ~x[COLOR_DEPTH+1:1];
+						_color[0] <= ~x[COLOR_DEPTH:1]; 
+						_color[1] <= ~x[COLOR_DEPTH:1]; 
+						_color[2] <= ~x[COLOR_DEPTH:1];
 					end
 				4'b0010 : begin	
 						// Checkerboard 
@@ -73,27 +74,51 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 					end
 				4'b0100 : begin
 						// Color ramp 
-						_color[0] <= x[COLOR_DEPTH+1:1];
-						_color[1] <= y[COLOR_DEPTH+1:1];
-						_color[2] <= y[COLOR_DEPTH+3:3];	
+						_color[0] <= x[COLOR_DEPTH:1];
+						_color[1] <= y[COLOR_DEPTH:1];
+						_color[2] <= y[COLOR_DEPTH+3:4];	
 					end
 				4'b0101 : begin
 					// Color ramp 
-					_color[0] <= x[COLOR_DEPTH+1:1];
+					_color[0] <= x[COLOR_DEPTH:1];
 					_color[1] <= 0;
 					_color[2] <= 0;	
 				end
 				4'b0110 : begin
 					// Color ramp 
 					_color[0] <= 0;
-					_color[1] <= x[COLOR_DEPTH+1:1];
+					_color[1] <= x[COLOR_DEPTH:1];
 					_color[2] <= 0;	
 				end
 				4'b0111 : begin
 					// Color ramp 
 					_color[0] <= 0;
 					_color[1] <= 0;
-					_color[2] <= x[COLOR_DEPTH+1:1];;	
+					_color[2] <= x[COLOR_DEPTH:1];	
+				end
+				4'b1000 : begin
+					// LSB red
+					_color[0] <= 1;
+					_color[1] <= 0;
+					_color[2] <= 0;	
+				end
+				4'b1001 : begin
+					// LSB green 
+					_color[0] <= 0;
+					_color[1] <= 1;
+					_color[2] <= 0;	
+				end
+				4'b1010 : begin
+					// LSB blue 
+					_color[0] <= 0;
+					_color[1] <= 0;
+					_color[2] <= 1;	
+				end
+				4'b1011 : begin
+					// white 
+					_color[0] <= {COLOR_DEPTH{1'b1}};
+					_color[1] <= {COLOR_DEPTH{1'b1}};
+					_color[2] <= {COLOR_DEPTH{1'b1}};	
 				end
 				default : 
 					begin
@@ -261,15 +286,15 @@ module vgaLine(dotclk, reset, enable, npixels, s_start, s_end, lineend, count, s
 			if (count == npixels) begin	// end of visible region
 				sync <= 1'b0;
 				visible <= 1'b0;
-				count <= count + 1;
+				count <= count + 11'b1;
 			end else if (count == s_start) begin // sync start
 				sync <= 1'b1;
 				visible <= 1'b0;
-				count <= count + 1;
+				count <= count + 11'b1;
 			end else if (count == s_end) begin	// sync end
 				sync <= 1'b0;
 				visible <= 1'b0;
-				count <= count + 1;
+				count <= count + 11'b1;
 			end else if (count == lineend) begin // line end
 				sync <= 1'b0;
 				visible <= 1'b1; // visible region starts @ next pixel
@@ -277,7 +302,7 @@ module vgaLine(dotclk, reset, enable, npixels, s_start, s_end, lineend, count, s
 			end else begin
 				sync <= sync;
 				visible <= visible;
-				count <= count + 1;
+				count <= count + 11'b1;
 			end
 		end else begin
 			sync <= sync;
