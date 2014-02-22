@@ -34,7 +34,7 @@ applicable agreement for further details.
 		(line (pt 117 12)(pt 121 8))
 	)
 	(text "VCC" (rect 136 7 156 17)(font "Arial" (font_size 6)))
-	(annotation_block (location)(rect -304 224 -248 240))
+	(annotation_block (location)(rect -304 240 -248 256))
 )
 (pin
 	(input)
@@ -51,7 +51,7 @@ applicable agreement for further details.
 		(line (pt 117 12)(pt 121 8))
 	)
 	(text "VCC" (rect 136 7 156 17)(font "Arial" (font_size 6)))
-	(annotation_block (location)(rect -304 88 -248 104))
+	(annotation_block (location)(rect -304 104 -248 120))
 )
 (pin
 	(input)
@@ -68,7 +68,7 @@ applicable agreement for further details.
 		(line (pt 117 12)(pt 121 8))
 	)
 	(text "VCC" (rect 136 7 156 17)(font "Arial" (font_size 6)))
-	(annotation_block (location)(rect -304 272 -248 288))
+	(annotation_block (location)(rect -304 288 -248 304))
 )
 (pin
 	(input)
@@ -85,7 +85,7 @@ applicable agreement for further details.
 		(line (pt 117 12)(pt 121 8))
 	)
 	(text "VCC" (rect 136 7 156 17)(font "Arial" (font_size 6)))
-	(annotation_block (location)(rect -304 320 -248 336))
+	(annotation_block (location)(rect -304 336 -248 352))
 )
 (pin
 	(output)
@@ -102,7 +102,7 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 912 376 976 392))
+	(annotation_block (location)(rect 912 392 976 408))
 )
 (pin
 	(output)
@@ -119,7 +119,7 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 912 304 968 320))
+	(annotation_block (location)(rect 912 320 968 336))
 )
 (pin
 	(output)
@@ -136,7 +136,7 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 912 320 968 336))
+	(annotation_block (location)(rect 912 336 968 352))
 )
 (pin
 	(output)
@@ -153,7 +153,7 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 912 256 968 272))
+	(annotation_block (location)(rect 912 272 968 288))
 )
 (pin
 	(output)
@@ -170,7 +170,7 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 912 272 968 288))
+	(annotation_block (location)(rect 912 288 968 304))
 )
 (pin
 	(output)
@@ -187,7 +187,7 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 912 288 968 304))
+	(annotation_block (location)(rect 912 304 968 320))
 )
 (symbol
 	(rect -72 200 48 256)
@@ -204,7 +204,7 @@ applicable agreement for further details.
 		(pt 120 32)
 		(output)
 		(text "result[LPM_WIDTH-1..0]" (rect 83 19 219 32)(font "Arial" (font_size 8)))
-		(text "result[]" (rect 83 19 120 32)(font "Arial" (font_size 8)))
+		(text "result[]" (rect 83 19 114 32)(font "Arial" (font_size 8)))
 		(line (pt 71 32)(pt 120 32)(line_width 3))
 	)
 	(parameter
@@ -219,7 +219,7 @@ applicable agreement for further details.
 		(line (pt 45 23)(pt 63 32))
 		(circle (rect 63 28 71 36))
 	)
-	(annotation_block (parameter)(rect 48 200 180 226))
+	(annotation_block (parameter)(rect -224 160 -92 186))
 )
 (symbol
 	(rect 144 240 256 288)
@@ -312,7 +312,7 @@ applicable agreement for further details.
 		(pt 144 32)
 		(output)
 		(text "out[3..0]" (rect 0 0 40 11)(font "Arial" ))
-		(text "out[3..0]" (rect 90 27 130 38)(font "Arial" ))
+		(text "out[3..0]" (rect 90 27 123 38)(font "Arial" ))
 		(line (pt 144 32)(pt 128 32)(line_width 3))
 	)
 	(drawing
@@ -445,42 +445,61 @@ applicable agreement for further details.
 	)
 	(annotation_block (parameter)(rect 328 152 527 178))
 )
+(symbol
+	(rect 328 376 504 520)
+	(text "lut256" (rect 5 0 35 11)(font "Arial" ))
+	(text "inst4" (rect 8 128 31 139)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 14 11)(font "Arial" ))
+		(text "clk" (rect 21 27 35 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "reset" (rect 0 0 24 11)(font "Arial" ))
+		(text "reset" (rect 21 43 45 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "data[23..0]" (rect 0 0 53 11)(font "Arial" ))
+		(text "data[23..0]" (rect 21 59 74 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 3))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "addr[7..0]" (rect 0 0 47 11)(font "Arial" ))
+		(text "addr[7..0]" (rect 21 75 68 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "we" (rect 0 0 14 11)(font "Arial" ))
+		(text "we" (rect 21 91 35 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96))
+	)
+	(port
+		(pt 176 32)
+		(output)
+		(text "q[23..0]" (rect 0 0 37 11)(font "Arial" ))
+		(text "q[23..0]" (rect 124 27 155 38)(font "Arial" ))
+		(line (pt 176 32)(pt 160 32)(line_width 3))
+	)
+	(drawing
+		(rectangle (rect 16 16 160 128))
+	)
+)
 (connector
 	(text "test[3..0]" (rect 96 312 138 323)(font "Arial" ))
 	(pt 96 328)
 	(pt 120 328)
 	(bus)
-)
-(connector
-	(pt -80 280)
-	(pt -72 280)
-	(bus)
-)
-(connector
-	(text "sw[3..0]" (rect -30 264 8 275)(font "Arial" ))
-	(pt -72 280)
-	(pt 16 280)
-	(bus)
-)
-(connector
-	(pt 288 96)
-	(pt 192 96)
-)
-(connector
-	(pt -80 96)
-	(pt -72 96)
-)
-(connector
-	(pt -72 96)
-	(pt -48 96)
-)
-(connector
-	(pt -80 328)
-	(pt -72 328)
-)
-(connector
-	(pt -72 328)
-	(pt -48 328)
 )
 (connector
 	(text "test[3..0],sw[3..0]" (rect 682 368 765 379)(font "Arial" ))
@@ -511,32 +530,9 @@ applicable agreement for further details.
 	(pt 328 216)
 )
 (connector
-	(text "column[7..0]" (rect 274 264 334 275)(font "Arial" ))
-	(pt 328 280)
-	(pt 264 280)
-	(bus)
-)
-(connector
-	(text "column[11..4]" (rect 274 280 340 291)(font "Arial" ))
-	(pt 328 296)
-	(pt 264 296)
-	(bus)
-)
-(connector
-	(text "row[7..0]" (rect 274 296 316 307)(font "Arial" ))
-	(pt 328 312)
-	(pt 264 312)
-	(bus)
-)
-(connector
 	(text "sw[0]" (rect 290 232 315 243)(font "Arial" ))
 	(pt 328 248)
 	(pt 280 248)
-)
-(connector
-	(pt 48 232)
-	(pt 328 232)
-	(bus)
 )
 (connector
 	(pt 256 264)
@@ -590,6 +586,95 @@ applicable agreement for further details.
 (connector
 	(pt 648 328)
 	(pt 736 328)
+)
+(connector
+	(text "dotclock" (rect 202 80 243 91)(font "Arial" ))
+	(pt 288 96)
+	(pt 192 96)
+)
+(connector
+	(text "lut[23..0]" (rect 504 392 546 403)(font "Arial" ))
+	(pt 504 408)
+	(pt 536 408)
+	(bus)
+)
+(connector
+	(text "lut[7..0]" (rect 274 296 310 307)(font "Arial" ))
+	(pt 328 312)
+	(pt 264 312)
+	(bus)
+)
+(connector
+	(text "lut[15..8]" (rect 274 280 316 291)(font "Arial" ))
+	(pt 328 296)
+	(pt 264 296)
+	(bus)
+)
+(connector
+	(text "lut[23..16]" (rect 274 264 322 275)(font "Arial" ))
+	(pt 328 280)
+	(pt 264 280)
+	(bus)
+)
+(connector
+	(pt -80 96)
+	(pt -72 96)
+)
+(connector
+	(pt -72 96)
+	(pt -48 96)
+)
+(connector
+	(pt -80 280)
+	(pt -72 280)
+	(bus)
+)
+(connector
+	(text "sw[3..0]" (rect -30 264 8 275)(font "Arial" ))
+	(pt -72 280)
+	(pt 16 280)
+	(bus)
+)
+(connector
+	(pt -80 328)
+	(pt -72 328)
+)
+(connector
+	(pt -72 328)
+	(pt -48 328)
+)
+(connector
+	(text "dotclock" (rect 274 392 315 403)(font "Arial" ))
+	(pt 328 408)
+	(pt 264 408)
+)
+(connector
+	(text "sw[1]" (rect 274 456 299 467)(font "Arial" ))
+	(pt 328 472)
+	(pt 264 472)
+)
+(connector
+	(text "column[7..0]" (rect 274 440 334 451)(font "Arial" ))
+	(pt 328 456)
+	(pt 264 456)
+	(bus)
+)
+(connector
+	(text "reset_p" (rect 58 216 95 227)(font "Arial" ))
+	(pt 48 232)
+	(pt 328 232)
+	(bus)
+)
+(connector
+	(text "reset_p" (rect 274 408 311 419)(font "Arial" ))
+	(pt 328 424)
+	(pt 264 424)
+)
+(connector
+	(text "column[11..0],row[11..0]" (rect 264 424 382 435)(font "Arial" ))
+	(pt 328 440)
+	(pt 264 440)
+	(bus)
 )
 (junction (pt -72 280))
 (junction (pt -72 96))
