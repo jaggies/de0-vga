@@ -73,7 +73,7 @@ set_location_assignment PIN_D8 -to VGA_BLU[4]
 set_location_assignment PIN_E7 -to VGA_BLU[3]
 set_location_assignment PIN_E6 -to VGA_BLU[2]
 set_location_assignment PIN_C8 -to VGA_BLU[1]
-set_location_assignment PIN_D9 -to VGA_BLU[0]
+set_location_assignment PIN_E11 -to VGA_BLU[0]
 set_location_assignment PIN_A7 -to VGA_GRN[5]
 set_location_assignment PIN_D6 -to VGA_GRN[4]
 set_location_assignment PIN_B7 -to VGA_GRN[3]
@@ -86,7 +86,7 @@ set_location_assignment PIN_A3 -to VGA_RED[4]
 set_location_assignment PIN_A2 -to VGA_RED[3]
 set_location_assignment PIN_C3 -to VGA_RED[2]
 set_location_assignment PIN_D3 -to VGA_RED[1]
-set_location_assignment PIN_D5 -to VGA_RED[0]
+set_location_assignment PIN_D9 -to VGA_RED[0]
 set_location_assignment PIN_F9 -to VGA_VSYNC
 set_global_assignment -name SDC_FILE vga.sdc
 set_location_assignment PIN_R8 -to CLOCK_50
