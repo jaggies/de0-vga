@@ -1,6 +1,9 @@
 module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, visible, red, grn, blu, hsync, vsync);
 	parameter COLOR_DEPTH = 3;
 	parameter VGA_MODE = 5;
+	parameter [COLOR_DEPTH-1:0] LSB_TEST_HIGH = 32;
+	parameter [COLOR_DEPTH-1:0] LSB_TEST_LOW =  1;
+	parameter [COLOR_DEPTH-1:0] COLOR_BLACK = 0;
 
 	input dotclk, reset, overlay;
 	input [2:0] mode;
@@ -98,21 +101,21 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 				end
 				4'b1000 : begin
 					// LSB red
-					_color[0] <= x[5]^y[5] ? 32 : 1;
-					_color[1] <= x[5]^y[5] ? 32 : 0;
-					_color[2] <= x[5]^y[5] ? 32 : 0;
+					_color[0] <= x[5]^y[5] ? LSB_TEST_HIGH : LSB_TEST_LOW;
+					_color[1] <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
+					_color[2] <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
 				end
 				4'b1001 : begin
 					// LSB green 
-					_color[0] <= x[5]^y[5] ? 32 : 0;
-					_color[1] <= x[5]^y[5] ? 32 : 1;
-					_color[2] <= x[5]^y[5] ? 32 : 0;
+					_color[0] <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
+					_color[1] <= x[5]^y[5] ? LSB_TEST_HIGH : LSB_TEST_LOW;
+					_color[2] <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
 				end
 				4'b1010 : begin
 					// LSB blue 
-					_color[0] <= x[5]^y[5] ? 32 : 0;
-					_color[1] <= x[5]^y[5] ? 32 : 0;
-					_color[2] <= x[5]^y[5] ? 32 : 1;
+					_color[0] <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
+					_color[1] <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
+					_color[2] <= x[5]^y[5] ? LSB_TEST_HIGH : LSB_TEST_LOW;
 				end
 				4'b1011 : begin
 					// white 
