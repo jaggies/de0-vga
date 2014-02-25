@@ -2,8 +2,8 @@
 // TODO: use character positions instead of absolute pixels?
 module hex2vid(en, data, rasterX, rasterY, vout);
    parameter BITS = 64;
-   parameter XSTART = 0; 
-	parameter YSTART = 0;
+   parameter XSTART = 12'd0; 
+	parameter YSTART = 12'd0;
 	localparam FONTWIDTH = 8;
 	localparam FONTHEIGHT = 8;
 	input en; // enable
@@ -39,22 +39,22 @@ module hex2vid(en, data, rasterX, rasterY, vout);
 	
 	always @ (storage or realX) begin
 		case (realX[6:3])
-				4'h0: nibble <= storage[63:60];
-				4'h1: nibble <= storage[59:56];
-				4'h2: nibble <= storage[55:52];
-				4'h3: nibble <= storage[51:48];
-				4'h4: nibble <= storage[47:44];
-				4'h5: nibble <= storage[43:40];
-				4'h6: nibble <= storage[39:36];
-				4'h7: nibble <= storage[35:32];
-				4'h8: nibble <= storage[31:28];
-				4'h9: nibble <= storage[27:24];
-				4'ha: nibble <= storage[23:20];
-				4'hb: nibble <= storage[19:16];
-				4'hc: nibble <= storage[15:12];
-				4'hd: nibble <= storage[11:8];
-				4'he: nibble <= storage[7:4];
-				4'hf: nibble <= storage[3:0];
+			4'h0: nibble <= storage[63:60];
+			4'h1: nibble <= storage[59:56];
+			4'h2: nibble <= storage[55:52];
+			4'h3: nibble <= storage[51:48];
+			4'h4: nibble <= storage[47:44];
+			4'h5: nibble <= storage[43:40];
+			4'h6: nibble <= storage[39:36];
+			4'h7: nibble <= storage[35:32];
+			4'h8: nibble <= storage[31:28];
+			4'h9: nibble <= storage[27:24];
+			4'ha: nibble <= storage[23:20];
+			4'hb: nibble <= storage[19:16];
+			4'hc: nibble <= storage[15:12];
+			4'hd: nibble <= storage[11:8];
+			4'he: nibble <= storage[7:4];
+			4'hf: nibble <= storage[3:0];
 		endcase
 	end
 	fontbit fbits(
