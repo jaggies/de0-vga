@@ -1,0 +1,24 @@
+Each row is assumed to be in a 64-bit cacheline. 
+
+LUT8
+	wordn: <0><1><2><3><4><5><6><7>
+
+RGB888 (repeats every 192 bits)
+	word0: <R><G><B><R><G><B><R><G>
+	word1: <B><R><G><B><R><G><B><R>
+	word2: <G><B><R><G><B><R><G><B>
+
+ARGB8888
+	wordn: <R><G><B><A><R><G><B><A>
+
+RGB444 (Repeats every 192 bits)
+	word0: <RGB><RGB><RGB><RGB><RGB><R>
+	word1: <GBR><GBR><GBR><GBR><GBR><G>
+	word3: <BRG><BRG><BRG><BRG><BRG><B>
+
+ARGB1555 (1 bit for alpha/overlay)
+	wordn: <ARGB><ARGB><ARGB><ARGB>
+
+RGB565
+	wordn: <RGB><RGB><RGB><RGB>
+
