@@ -120,6 +120,9 @@ set_location_assignment PIN_B9 -to SW[2]
 set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to VGA_BLU[7]
 set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to VGA_GRN[7]
 set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to VGA_RED[7]
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name VERILOG_FILE font8x16.v
 set_global_assignment -name VERILOG_FILE hex2vid.v
 set_global_assignment -name BDF_FILE vga.bdf
 set_global_assignment -name VERILOG_FILE vga.v
@@ -133,7 +136,5 @@ set_global_assignment -name QIP_FILE lpm_constant0.qip
 set_global_assignment -name BSF_FILE vga_block.bsf
 set_global_assignment -name VERILOG_FILE sdram.v
 set_global_assignment -name VERILOG_FILE cpu.v
-set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
-set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_global_assignment -name VERILOG_FILE videomux.v
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
