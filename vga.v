@@ -9,20 +9,15 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 	input [2:0] mode;
 	input [COLOR_DEPTH-1:0] ired, igrn, iblu;
 	input [3:0] test;
-	output [11:0] x, y;
-	output visible;
-	output [COLOR_DEPTH-1:0] red, grn, blu;
-	output hsync;
-	output vsync;
-	
-	// Mirror output values
-	wire [11:0] x,y;
-	reg  [COLOR_DEPTH-1:0] red, grn, blu;
-	wire hsync, vsync;
+	output wire [11:0] x;
+	output wire [11:0] y;
+	output reg visible;
+	output reg [COLOR_DEPTH-1:0] red, grn, blu;
+	output wire hsync;
+	output wire vsync;
 
 	reg [COLOR_DEPTH-1:0] _color [2:0];
 	wire visible_w;
-	reg visible;
 
 	vgaTiming t(
 		.dotclk(dotclk), 
@@ -198,18 +193,14 @@ module vgaTiming(dotclk, reset, mode, x, y, visible, hsync, vsync);
 	input dotclk;
 	input reset;
 	input [2:0] mode;
-	output [11:0] x, y;
-	output visible;
-	output hsync, vsync;
-
-	reg visible;
-	reg _enable;
-	reg [2:0] _mode;
+	output wire [11:0] x;
+   output wire [11:0] y;
+	output reg visible;
+	output wire hsync, vsync;
 
 	wire [11:0] _hpix, _hstart, _hend, _htotal;
 	wire [11:0] _vpix, _vstart, _vend, _vtotal;
 	wire _xvis, _yvis, _newline, _newframe;
-	wire hsync, vsync;
 
 	vgaTable vt(
 		.mode(mode),
@@ -226,7 +217,7 @@ module vgaTiming(dotclk, reset, mode, x, y, visible, hsync, vsync);
 	vgaLine h(
 		.dotclk(dotclk), 
 		.reset(reset), 
-		.enable(_enable),
+		.enable(1'b1),
 		.npixels(_hpix),
 		.s_start(_hstart),
 		.s_end(_hend),
@@ -254,28 +245,16 @@ module vgaTiming(dotclk, reset, mode, x, y, visible, hsync, vsync);
 	// Change in visibility
 	always @(posedge dotclk) //_xvis or _yvis)
 		visible <= _xvis & _yvis;
-
-	// Reset
-	always @(posedge reset) begin
-		// Only allow mode changes on reset
-		_mode = mode;
-		_enable <= 1'b1;
-	end
 	
 endmodule
 
 module vgaLine(dotclk, reset, enable, npixels, s_start, s_end, lineend, count, sync, tc, visible);
 	input dotclk, reset, enable;
 	input [11:0] npixels, s_start, s_end, lineend ;
-	output [11:0] count;
-	output tc;
-	output sync, visible;
-
-	// Mirror output values
-	reg sync;
-	reg visible;
-	reg [11:0] count;
-	reg tc;
+	output reg [11:0] count;
+	output reg tc;
+	output reg sync;
+	output reg visible;
 
 	always @(count or lineend)
 			tc <= (count == lineend);
