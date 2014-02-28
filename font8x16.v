@@ -1,8 +1,8 @@
 module font8x16(clk, char, rasterX, rasterY, fontBit);
 input clk;
 input [7:0] char;
-input [11:0] rasterX;
-input [11:0] rasterY;
+input wire [11:0] rasterX;
+input wire [11:0] rasterY;
 output reg fontBit;
 
 reg [11:0] addr;
@@ -13,12 +13,12 @@ always @ (rasterX or rasterY or char) begin
 end
 
 always @ (q or rasterX) begin
-	fontBit <= ~q[~rasterX[2:0]];
+	// TODO: eliminate -1 from this expression
+	fontBit <= ~q[~(rasterX[2:0]-1)]; 
 end
 
 // For this to be inferred to a RAM element, it must be synchronous.
-// Currently uses logic blocks instead of RAM.
-always @ (addr) begin
+always @ (posedge clk) begin
     case (addr)
         12'h0 : q <= #1 8'hff;
         12'h1 : q <= #1 8'hff;
