@@ -1,0 +1,104 @@
+module vgaTest(clk, testMode, x, y, r, g, b);
+parameter COLOR_DEPTH = 1;
+parameter XRES = 1; 
+parameter YRES = 1;
+parameter [COLOR_DEPTH-1:0] COLOR_BLACK = 0;
+parameter [COLOR_DEPTH-1:0] COLOR_WHITE = {COLOR_DEPTH{1'b1}};
+parameter [COLOR_DEPTH-1:0] LSB_TEST_HIGH = 32;
+parameter [COLOR_DEPTH-1:0] LSB_TEST_LOW =  1;
+input clk;
+input [3:0] testMode;
+input [11:0] x;
+input [11:0] y;
+output wire [COLOR_DEPTH-1:0] r;
+output wire [COLOR_DEPTH-1:0] g;
+output wire [COLOR_DEPTH-1:0] b;
+
+reg [COLOR_DEPTH-1:0] red, grn, blu;
+
+assign r = red;
+assign g = grn;
+assign b = blu;
+
+always @(posedge clk) begin
+	case (testMode)
+		4'b0001 : begin
+			// Decreasing grey ramp
+			red <= ~x[COLOR_DEPTH:1]; 
+			grn <= ~x[COLOR_DEPTH:1]; 
+			blu <= ~x[COLOR_DEPTH:1];
+		end
+		4'b0010 : begin	
+			// Checkerboard 
+			red <= {COLOR_DEPTH{x[0]^y[0]}}; 
+			grn <= {COLOR_DEPTH{x[0]^y[0]}}; 
+			blu <= {COLOR_DEPTH{x[0]^y[0]}}; 
+		end
+		4'b0011 : begin	
+			// Checkerboard 
+			red <= {COLOR_DEPTH{x[5]^y[5]}}; 
+			grn <= {COLOR_DEPTH{x[5]^y[5]}}; 
+			blu <= {COLOR_DEPTH{x[5]^y[5]}}; 
+		end
+		4'b0100 : begin
+			// Color ramp 
+			red <= x[COLOR_DEPTH:1];
+			grn <= y[COLOR_DEPTH:1];
+			blu <= y[COLOR_DEPTH+3:4];	
+		end
+		4'b0101 : begin
+			// Color ramp 
+			red <= x[COLOR_DEPTH:1];
+			grn <= 0;
+			blu <= 0;	
+		end
+		4'b0110 : begin
+			// Color ramp 
+			red <= 0;
+			grn <= x[COLOR_DEPTH:1];
+			blu <= 0;	
+		end
+		4'b0111 : begin
+			// Color ramp 
+			red <= 0;
+			grn <= 0;
+			blu <= x[COLOR_DEPTH:1];	
+		end
+		4'b1000 : begin
+			// LSB red
+			red <= x[5]^y[5] ? LSB_TEST_HIGH : LSB_TEST_LOW;
+			grn <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
+			blu <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
+		end
+		4'b1001 : begin
+			// LSB green 
+			red <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
+			grn <= x[5]^y[5] ? LSB_TEST_HIGH : LSB_TEST_LOW;
+			blu <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
+		end
+		4'b1010 : begin
+			// LSB blue 
+			red <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
+			grn <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
+			blu <= x[5]^y[5] ? LSB_TEST_HIGH : LSB_TEST_LOW;
+		end
+		4'b1011 : begin
+			// white
+			red <= COLOR_WHITE;
+			grn <= COLOR_WHITE;
+			blu <= COLOR_WHITE;
+		end
+		4'b1100 : begin
+			// Borders: TODO: route actual dimensions here
+			red <= (x == 0 || y == 0 || x == XRES-1 || y == YRES-1) ? COLOR_WHITE : COLOR_BLACK;
+			grn <= (x == 0 || y == 0 || x == XRES-1 || y == YRES-1) ? COLOR_WHITE : COLOR_BLACK;
+			blu <= (x == 0 || y == 0 || x == XRES-1 || y == YRES-1) ? COLOR_WHITE : COLOR_BLACK;	
+		end
+		default : begin
+			red <= COLOR_BLACK;
+			grn <= COLOR_BLACK;
+			blu <= COLOR_BLACK;
+		end
+	endcase
+end
+endmodule
