@@ -11,12 +11,11 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 	output wire [11:0] x;
 	output wire [11:0] y;
 	output reg visible;
-	output wire [COLOR_DEPTH-1:0] red, grn, blu;
+	output reg [COLOR_DEPTH-1:0] red, grn, blu;
 	output wire hsync;
 	output wire vsync;
 	
 	wire [COLOR_DEPTH-1:0] testRed, testGreen, testBlue;
-	reg [COLOR_DEPTH-1:0] _red, _grn, _blu;
 	
 	// TODO: Make these CPU-accessible registers
 	wire [11:0] hpix, hstart, hend, htotal;
@@ -54,9 +53,12 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 		.vtotal(vtotal)
 		);
 		
+	defparam test1.COLOR_DEPTH = COLOR_DEPTH;
 	vgaTest test1(
 		.clk(dotclk),
-		.testMode(test), 
+		.testMode(test),
+		.xres(hpix),
+		.yres(vpix),
 		.x(x), 
 		.y(y), 
 		.r(testRed), 
@@ -64,17 +66,10 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 		.b(testBlue)
 		);
 		
-	defparam test1.COLOR_DEPTH = COLOR_DEPTH;
-	defparam test1.XRES = 1920;
-	defparam test1.YRES = 1080;
-
-	assign red = _red;
-	assign grn = _grn;
-	assign blu = _blu;
 	always @(posedge dotclk) begin
-		_red <= visible ? (overlay ? COLOR_WHITE : (test != 4'b0 ? testRed : ired)) : COLOR_BLACK;
-		_grn <= visible ? (overlay ? COLOR_WHITE : (test != 4'b0 ? testGreen : igrn)) : COLOR_BLACK;
-		_blu <= visible ? (overlay ? COLOR_WHITE : (test != 4'b0 ? testBlue : iblu)) : COLOR_BLACK;
+		red <= visible ? (overlay ? COLOR_WHITE : (test != 4'b0 ? testRed : ired)) : COLOR_BLACK;
+		grn <= visible ? (overlay ? COLOR_WHITE : (test != 4'b0 ? testGreen : igrn)) : COLOR_BLACK;
+		blu <= visible ? (overlay ? COLOR_WHITE : (test != 4'b0 ? testBlue : iblu)) : COLOR_BLACK;
 		visible <= visible_w;
 	end
 	

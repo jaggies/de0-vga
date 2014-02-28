@@ -1,13 +1,13 @@
-module vgaTest(clk, testMode, x, y, r, g, b);
+module vgaTest(clk, testMode, xres, yres, x, y, r, g, b);
 parameter COLOR_DEPTH = 1;
-parameter XRES = 1; 
-parameter YRES = 1;
 parameter [COLOR_DEPTH-1:0] COLOR_BLACK = 0;
 parameter [COLOR_DEPTH-1:0] COLOR_WHITE = {COLOR_DEPTH{1'b1}};
 parameter [COLOR_DEPTH-1:0] LSB_TEST_HIGH = 32;
 parameter [COLOR_DEPTH-1:0] LSB_TEST_LOW =  1;
 input clk;
 input [3:0] testMode;
+input [11:0] xres;
+input [11:0] yres;
 input [11:0] x;
 input [11:0] y;
 output wire [COLOR_DEPTH-1:0] r;
@@ -89,10 +89,9 @@ always @(posedge clk) begin
 			blu <= COLOR_WHITE;
 		end
 		4'b1100 : begin
-			// Borders: TODO: route actual dimensions here
-			red <= (x == 0 || y == 0 || x == XRES-1 || y == YRES-1) ? COLOR_WHITE : COLOR_BLACK;
-			grn <= (x == 0 || y == 0 || x == XRES-1 || y == YRES-1) ? COLOR_WHITE : COLOR_BLACK;
-			blu <= (x == 0 || y == 0 || x == XRES-1 || y == YRES-1) ? COLOR_WHITE : COLOR_BLACK;	
+			red <= (x == 0 || y == 0 || x == xres-1 || y == yres-1) ? COLOR_WHITE : COLOR_BLACK;
+			grn <= (x == 0 || y == 0 || x == xres-1 || y == yres-1) ? COLOR_WHITE : COLOR_BLACK;
+			blu <= (x == 0 || y == 0 || x == xres-1 || y == yres-1) ? COLOR_WHITE : COLOR_BLACK;	
 		end
 		default : begin
 			red <= COLOR_BLACK;
