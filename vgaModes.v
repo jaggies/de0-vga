@@ -1,7 +1,6 @@
 module vgaModes(mode, hpix, hstart, hend, htotal, vpix, vstart, vend, vtotal);
 	input [2:0] mode;
-	output [11:0] hpix, hstart, hend, htotal, vpix, vstart, vend, vtotal;
-	reg [11:0] hpix, hstart, hend, htotal, vpix, vstart, vend, vtotal;
+	output reg [11:0] hpix, hstart, hend, htotal, vpix, vstart, vend, vtotal;
 
 	always @(mode) begin
 	case (mode)

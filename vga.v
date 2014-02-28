@@ -11,25 +11,47 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 	output wire [11:0] x;
 	output wire [11:0] y;
 	output reg visible;
-	output reg [COLOR_DEPTH-1:0] red, grn, blu;
+	output wire [COLOR_DEPTH-1:0] red, grn, blu;
 	output wire hsync;
 	output wire vsync;
 	
-	wire [COLOR_DEPTH-1:0] testRed;
-	wire [COLOR_DEPTH-1:0] testGreen;
-	wire [COLOR_DEPTH-1:0] testBlue;
+	wire [COLOR_DEPTH-1:0] testRed, testGreen, testBlue;
+	reg [COLOR_DEPTH-1:0] _red, _grn, _blu;
+	
+	// TODO: Make these CPU-accessible registers
+	wire [11:0] hpix, hstart, hend, htotal;
+	wire [11:0] vpix, vstart, vend, vtotal;
 	
 	wire visible_w;
 
-	vgaTiming t(
+	vgaTiming timing(
 		.dotclk(dotclk), 
 		.reset(reset),
-		.mode(mode), 
+		.hpix(hpix),
+		.hstart(hstart),
+		.hend(hend),
+		.htotal(htotal),
+		.vpix(vpix),
+		.vstart(vstart),
+		.vend(vend),
+		.vtotal(vtotal), 
 		.x(x), 
 		.y(y), 
 		.visible(visible_w), 
 		.hsync(hsync),
 		.vsync(vsync)
+		);
+	
+	vgaModes	vgaMode(
+		.mode(mode),
+		.hpix(hpix),
+		.hstart(hstart),
+		.hend(hend),
+		.htotal(htotal),
+		.vpix(vpix),
+		.vstart(vstart),
+		.vend(vend),
+		.vtotal(vtotal)
 		);
 		
 	vgaTest test1(
@@ -41,31 +63,20 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 		.g(testGreen), 
 		.b(testBlue)
 		);
+		
 	defparam test1.COLOR_DEPTH = COLOR_DEPTH;
 	defparam test1.XRES = 1920;
 	defparam test1.YRES = 1080;
 
+	assign red = _red;
+	assign grn = _grn;
+	assign blu = _blu;
 	always @(posedge dotclk) begin
-		if (visible_w) begin
-			if (overlay) begin
-				red <= COLOR_WHITE;
-				grn <= COLOR_WHITE;
-				blu <= COLOR_WHITE;
-			end else if (test != 4'b0) begin
-				red <= testRed;
-				grn <= testGreen;
-				blu <= testBlue;
-			end else begin
-				red <= ired;
-				grn <= igrn;
-				blu <= iblu;
-			end
-		end else begin
-			red <= COLOR_BLACK;
-			grn <= COLOR_BLACK;
-			blu <= COLOR_BLACK;
-		end
-		visible <= visible_w;	// delayed version of visible to match pixels
+		_red <= visible ? (overlay ? COLOR_WHITE : (test != 4'b0 ? testRed : ired)) : COLOR_BLACK;
+		_grn <= visible ? (overlay ? COLOR_WHITE : (test != 4'b0 ? testGreen : igrn)) : COLOR_BLACK;
+		_blu <= visible ? (overlay ? COLOR_WHITE : (test != 4'b0 ? testBlue : iblu)) : COLOR_BLACK;
+		visible <= visible_w;
 	end
+	
 endmodule
 

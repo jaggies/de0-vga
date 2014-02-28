@@ -804,10 +804,6 @@ applicable agreement for further details.
 	(bus)
 )
 (connector
-	(pt 152 496)
-	(pt 160 496)
-)
-(connector
 	(text "red[7..0]" (rect 648 248 689 259)(font "Arial" ))
 	(pt 648 264)
 	(pt 736 264)
@@ -843,11 +839,6 @@ applicable agreement for further details.
 	(bus)
 )
 (connector
-	(text "<<__$DEF_ALIAS201>>" (rect 162 480 284 491)(font "Arial" )(invisible))
-	(pt 160 496)
-	(pt 216 496)
-)
-(connector
 	(text "row[7..4],column[6..3]" (rect -56 624 50 635)(font "Arial" ))
 	(pt -16 640)
 	(pt -56 640)
@@ -877,11 +868,6 @@ applicable agreement for further details.
 	(bus)
 )
 (connector
-	(text "overlay" (rect 170 608 206 619)(font "Arial" ))
-	(pt 160 624)
-	(pt 192 624)
-)
-(connector
 	(text "<<__$DEF_ALIAS293>>" (rect 466 608 588 619)(font "Arial" )(invisible))
 	(pt 456 624)
 	(pt 488 624)
@@ -890,6 +876,20 @@ applicable agreement for further details.
 	(text "dotclock" (rect 202 80 243 91)(font "Arial" ))
 	(pt 192 96)
 	(pt 288 96)
+)
+(connector
+	(text "<<__$DEF_ALIAS610>>" (rect 170 608 292 619)(font "Arial" )(invisible))
+	(pt 160 624)
+	(pt 192 624)
+)
+(connector
+	(pt 152 496)
+	(pt 160 496)
+)
+(connector
+	(text "overlay" (rect 170 480 206 491)(font "Arial" ))
+	(pt 160 496)
+	(pt 216 496)
 )
 (junction (pt -72 280))
 (junction (pt -72 96))
