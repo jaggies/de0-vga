@@ -4,6 +4,7 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 	parameter [COLOR_DEPTH-1:0] LSB_TEST_HIGH = 32;
 	parameter [COLOR_DEPTH-1:0] LSB_TEST_LOW =  1;
 	parameter [COLOR_DEPTH-1:0] COLOR_BLACK = 0;
+	parameter [COLOR_DEPTH-1:0] COLOR_WHITE = {COLOR_DEPTH{1'b1}};
 
 	input dotclk, reset, overlay;
 	input [2:0] mode;
@@ -30,26 +31,19 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 		.vsync(vsync)
 		);
 
-	// Observe changes in visibility
-	always @(posedge dotclk) begin // visible or _color[0] or _color[1] or _color[2]) begin
-		if (visible_w) begin
-			red <= _color[0];
-			grn <= _color[1];
-			blu <= _color[2];
-		end else begin
-			red <= {COLOR_DEPTH{1'b0}};
-			grn <= {COLOR_DEPTH{1'b0}};
-			blu <= {COLOR_DEPTH{1'b0}};
-		end
+	always @(posedge dotclk) begin
+		red <= visible_w ? _color[0] : COLOR_BLACK;
+		grn <= visible_w ? _color[1] : COLOR_BLACK;
+		blu <= visible_w ? _color[2] : COLOR_BLACK;
 		visible <= visible_w;	// delayed version of visible to match pixels
 	end
 
 	// Change color when x changes
 	always @(posedge dotclk) begin //x or y or overlay) begin
 		if (overlay) begin
-			_color[0] <= {COLOR_DEPTH{1'b1}};
-			_color[1] <= {COLOR_DEPTH{1'b1}};
-			_color[2] <= {COLOR_DEPTH{1'b1}};
+			_color[0] <= COLOR_WHITE;
+			_color[1] <= COLOR_WHITE;
+			_color[2] <= COLOR_WHITE;
 		end else begin
 			case (test)
 				4'b0001 : begin
@@ -113,18 +107,23 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 					_color[2] <= x[5]^y[5] ? LSB_TEST_HIGH : LSB_TEST_LOW;
 				end
 				4'b1011 : begin
-					// white 
-					_color[0] <= {COLOR_DEPTH{1'b1}};
-					_color[1] <= {COLOR_DEPTH{1'b1}};
-					_color[2] <= {COLOR_DEPTH{1'b1}};	
+					// white
+					_color[0] <= COLOR_WHITE;
+					_color[1] <= COLOR_WHITE;
+					_color[2] <= COLOR_WHITE;
 				end
-				default : 
-					begin
-						// Input pixel
-						_color[0] <= ired;  
-						_color[1] <= igrn;  
-						_color[2] <= iblu;
-					end
+				4'b1100 : begin
+					// Borders: TODO: route actual dimensions here
+					_color[0] <= visible_w &&(x == 0 || y == 0 || x == 1919 || y == 1079) ? COLOR_WHITE : COLOR_BLACK;
+					_color[1] <= visible_w &&(x == 0 || y == 0 || x == 1919 || y == 1079) ? COLOR_WHITE : COLOR_BLACK;
+					_color[2] <= visible_w &&(x == 0 || y == 0 || x == 1919 || y == 1079) ? COLOR_WHITE : COLOR_BLACK;	
+				end
+				default : begin
+					// Input pixel
+					_color[0] <= ired;
+					_color[1] <= igrn;
+					_color[2] <= iblu;
+				end
 			endcase
 		end
 	end
@@ -195,12 +194,14 @@ module vgaTiming(dotclk, reset, mode, x, y, visible, hsync, vsync);
 	input [2:0] mode;
 	output wire [11:0] x;
    output wire [11:0] y;
-	output reg visible;
+	output wire visible;
 	output wire hsync, vsync;
 
 	wire [11:0] _hpix, _hstart, _hend, _htotal;
 	wire [11:0] _vpix, _vstart, _vend, _vtotal;
 	wire _xvis, _yvis, _newline, _newframe;
+
+	assign visible = _xvis & _yvis;
 
 	vgaTable vt(
 		.mode(mode),
@@ -241,10 +242,6 @@ module vgaTiming(dotclk, reset, mode, x, y, visible, hsync, vsync);
 		.tc(_newframe),
 		.visible(_yvis)
 		);
-
-	// Change in visibility
-	always @(posedge dotclk) //_xvis or _yvis)
-		visible <= _xvis & _yvis;
 	
 endmodule
 
