@@ -130,9 +130,7 @@ set_global_assignment -name VERILOG_FILE vga.v
 set_global_assignment -name VERILOG_FILE mode.v
 set_global_assignment -name VERILOG_FILE lut256.v
 set_global_assignment -name QIP_FILE pll.qip
-set_global_assignment -name QIP_FILE led_debug_mux.qip
 set_global_assignment -name SDC_FILE vga.sdc
-set_global_assignment -name QIP_FILE lpm_constant0.qip
 set_global_assignment -name BSF_FILE vga_block.bsf
 set_global_assignment -name VERILOG_FILE sdram.v
 set_global_assignment -name VERILOG_FILE videomux.v

@@ -2,10 +2,6 @@ module vga_block(
 	input dotclk,
 	input reset,
 	input overlay,
-	input [2:0] mode,
-	input [COLOR_DEPTH-1:0] ired,
-	input [COLOR_DEPTH-1:0] igrn,
-	input [COLOR_DEPTH-1:0] iblu,
 	input [3:0] test,
 	output wire [11:0] x,
 	output wire [11:0] y,
@@ -18,10 +14,11 @@ module vga_block(
 );
 	parameter COLOR_DEPTH = 2;
 	parameter VGA_MODE = 5;
-	parameter [COLOR_DEPTH-1:0] COLOR_BLACK = 0;
+	parameter [COLOR_DEPTH-1:0] COLOR_BLACK = {COLOR_DEPTH{1'b0}};
 	parameter [COLOR_DEPTH-1:0] COLOR_WHITE = {COLOR_DEPTH{1'b1}};
 
-	wire [COLOR_DEPTH-1:0] testRed, testGreen, testBlue;
+	wire [COLOR_DEPTH-1:0] testRed, testGrn, testBlu; // test pattern color
+	wire [COLOR_DEPTH-1:0] frameRed, frameGrn, frameBlu; // framebuffer color
 
 	// TODO: Make these CPU-accessible registers
 	wire [11:0] hpix, hstart, hend, htotal;
@@ -62,7 +59,7 @@ module vga_block(
 		.videoOut(textOverlay));
 
 	vgaModes	vgaMode(
-		.mode(mode),
+		.mode(VGA_MODE),
 		.hpix(hpix),
 		.hstart(hstart),
 		.hend(hend),
@@ -82,14 +79,14 @@ module vga_block(
 		.x(x), 
 		.y(y), 
 		.r(testRed), 
-		.g(testGreen), 
-		.b(testBlue)
+		.g(testGrn), 
+		.b(testBlu)
 		);
 
 	always @(posedge dotclk) begin
-		red <= visible ? ((overlay||textOverlay) ? COLOR_WHITE : (test != 4'b0 ? testRed : ired)) : COLOR_BLACK;
-		grn <= visible ? ((overlay||textOverlay) ? COLOR_WHITE : (test != 4'b0 ? testGreen : igrn)) : COLOR_BLACK;
-		blu <= visible ? ((overlay||textOverlay) ? COLOR_WHITE : (test != 4'b0 ? testBlue : iblu)) : COLOR_BLACK;
+		red <= visible ? ((overlay||textOverlay) ? COLOR_WHITE : (test == 4'b0 ? frameRed : testRed)) : COLOR_BLACK;
+		grn <= visible ? ((overlay||textOverlay) ? COLOR_WHITE : (test == 4'b0 ? frameGrn : testGrn)) : COLOR_BLACK;
+		blu <= visible ? ((overlay||textOverlay) ? COLOR_WHITE : (test == 4'b0 ? frameBlu : testBlu)) : COLOR_BLACK;
 		visible <= visible_w;
 	end
 
