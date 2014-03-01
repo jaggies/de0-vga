@@ -20,8 +20,9 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 	// TODO: Make these CPU-accessible registers
 	wire [11:0] hpix, hstart, hend, htotal;
 	wire [11:0] vpix, vstart, vend, vtotal;
-	
+
 	wire visible_w;
+	wire textOverlay;
 
 	vgaTiming timing(
 		.dotclk(dotclk), 
@@ -41,6 +42,18 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 		.vsync(vsync)
 		);
 	
+	vgaText textCtl(
+		.dotclk(dotclk),
+		.cpu_clk(dotclk),
+		.addr(0),
+		//.data(cpu_data),
+		.cs(0),
+		.we(0),
+		.oe(0),
+		.rasterX(x),
+		.rasterY(y),
+		.videoOut(textOverlay));
+
 	vgaModes	vgaMode(
 		.mode(mode),
 		.hpix(hpix),
@@ -65,13 +78,13 @@ module vga_block(dotclk, reset, overlay, mode, ired, igrn, iblu, test, x, y, vis
 		.g(testGreen), 
 		.b(testBlue)
 		);
-		
+
 	always @(posedge dotclk) begin
-		red <= visible ? (overlay ? COLOR_WHITE : (test != 4'b0 ? testRed : ired)) : COLOR_BLACK;
-		grn <= visible ? (overlay ? COLOR_WHITE : (test != 4'b0 ? testGreen : igrn)) : COLOR_BLACK;
-		blu <= visible ? (overlay ? COLOR_WHITE : (test != 4'b0 ? testBlue : iblu)) : COLOR_BLACK;
+		red <= visible ? ((overlay||textOverlay) ? COLOR_WHITE : (test != 4'b0 ? testRed : ired)) : COLOR_BLACK;
+		grn <= visible ? ((overlay||textOverlay) ? COLOR_WHITE : (test != 4'b0 ? testGreen : igrn)) : COLOR_BLACK;
+		blu <= visible ? ((overlay||textOverlay) ? COLOR_WHITE : (test != 4'b0 ? testBlue : iblu)) : COLOR_BLACK;
 		visible <= visible_w;
 	end
-	
+
 endmodule
 
