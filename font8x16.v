@@ -1,14 +1,14 @@
-module font8x16(clk, char, rasterX, rasterY, fontBit);
-input clk;
-input [7:0] char;
-input wire [11:0] rasterX;
-input wire [11:0] rasterY;
-output reg fontBit;
+module font8x16(
+	input clk,
+	input [7:0] char,
+	input wire [11:0] rasterX,
+	input wire [11:0] rasterY,
+	output reg fontBit);
 
 reg [11:0] addr;
 reg [7:0] q; 
 
-always @ (rasterX or rasterY or char) begin
+always @ (rasterY or char) begin
 	addr <= {char[7:4], rasterY[3:0], char[3:0]};
 end
 

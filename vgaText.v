@@ -1,17 +1,18 @@
-module vgaText(dotclk, cpu_clk, addr, data, cs, we, oe, rasterX, rasterY, videoOut);
+module vgaText(
+	input dotclk,
+	input cpu_clk,
+	input [ADDR_SIZE-1:0] addr,
+	inout [WORD_SIZE-1:0] data,
+	input cs,
+	input we,
+	input oe,
+	input test,
+	input [11:0] rasterX,
+	input [11:0] rasterY,
+	output videoOut);
 parameter ADDR_SIZE = 10;
 parameter FONT_HEIGHT = 16;
 parameter WORD_SIZE = 8;
-
-input dotclk;
-input cpu_clk;
-input [ADDR_SIZE-1:0] addr;
-inout [WORD_SIZE-1:0] data;
-input cs;
-input we;
-input oe;
-input [11:0] rasterX, rasterY;
-output videoOut;
 
 reg [ADDR_SIZE-1:0] textAddr;
 reg [WORD_SIZE-1:0] ram [0 : 1<<ADDR_SIZE];
@@ -24,7 +25,10 @@ end
 assign data = (cs && oe) ? ram[addr] : {WORD_SIZE{1'bz}};
 
 always @ (posedge dotclk) begin
-	char <= ram[textAddr];
+	case (test)
+		1'b0: char <= ram[textAddr];
+		1'b1: char <= {rasterY[7:4], rasterX[6:3]};
+	endcase
 end
 
 font8x16 text(
