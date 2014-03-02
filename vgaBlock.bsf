@@ -1,0 +1,134 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 1991-2014 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 264 192)
+	(text "vgaBlock" (rect 5 0 41 12)(font "Arial" ))
+	(text "inst" (rect 8 160 20 172)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "dotclk" (rect 0 0 22 12)(font "Arial" ))
+		(text "dotclk" (rect 21 27 43 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "reset" (rect 0 0 20 12)(font "Arial" ))
+		(text "reset" (rect 21 43 41 55)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48)(line_width 1))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "overlay" (rect 0 0 30 12)(font "Arial" ))
+		(text "overlay" (rect 21 59 51 71)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 1))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "test[3..0]" (rect 0 0 34 12)(font "Arial" ))
+		(text "test[3..0]" (rect 21 75 55 87)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 248 32)
+		(output)
+		(text "x[11..0]" (rect 0 0 27 12)(font "Arial" ))
+		(text "x[11..0]" (rect 200 27 227 39)(font "Arial" ))
+		(line (pt 248 32)(pt 232 32)(line_width 3))
+	)
+	(port
+		(pt 248 48)
+		(output)
+		(text "y[11..0]" (rect 0 0 28 12)(font "Arial" ))
+		(text "y[11..0]" (rect 199 43 227 55)(font "Arial" ))
+		(line (pt 248 48)(pt 232 48)(line_width 3))
+	)
+	(port
+		(pt 248 64)
+		(output)
+		(text "visible" (rect 0 0 23 12)(font "Arial" ))
+		(text "visible" (rect 204 59 227 71)(font "Arial" ))
+		(line (pt 248 64)(pt 232 64)(line_width 1))
+	)
+	(port
+		(pt 248 80)
+		(output)
+		(text "red[COLOR_DEPTH-1..0]" (rect 0 0 108 12)(font "Arial" ))
+		(text "red[COLOR_DEPTH-1..0]" (rect 119 75 227 87)(font "Arial" ))
+		(line (pt 248 80)(pt 232 80)(line_width 3))
+	)
+	(port
+		(pt 248 96)
+		(output)
+		(text "grn[COLOR_DEPTH-1..0]" (rect 0 0 108 12)(font "Arial" ))
+		(text "grn[COLOR_DEPTH-1..0]" (rect 119 91 227 103)(font "Arial" ))
+		(line (pt 248 96)(pt 232 96)(line_width 3))
+	)
+	(port
+		(pt 248 112)
+		(output)
+		(text "blu[COLOR_DEPTH-1..0]" (rect 0 0 106 12)(font "Arial" ))
+		(text "blu[COLOR_DEPTH-1..0]" (rect 121 107 227 119)(font "Arial" ))
+		(line (pt 248 112)(pt 232 112)(line_width 3))
+	)
+	(port
+		(pt 248 128)
+		(output)
+		(text "hsync" (rect 0 0 24 12)(font "Arial" ))
+		(text "hsync" (rect 203 123 227 135)(font "Arial" ))
+		(line (pt 248 128)(pt 232 128)(line_width 1))
+	)
+	(port
+		(pt 248 144)
+		(output)
+		(text "vsync" (rect 0 0 25 12)(font "Arial" ))
+		(text "vsync" (rect 202 139 227 151)(font "Arial" ))
+		(line (pt 248 144)(pt 232 144)(line_width 1))
+	)
+	(parameter
+		"COLOR_DEPTH"
+		"2"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"VGA_MODE"
+		"5"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"COLOR_BLACK"
+		""
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"COLOR_WHITE"
+		""
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(drawing
+		(rectangle (rect 16 16 232 160)(line_width 1))
+	)
+	(annotation_block (parameter)(rect 264 -64 364 16))
+)

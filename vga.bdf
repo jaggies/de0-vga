@@ -38,7 +38,7 @@ applicable agreement for further details.
 )
 (pin
 	(input)
-	(rect -248 88 -72 104)
+	(rect -360 16 -184 32)
 	(text "INPUT" (rect 133 0 161 10)(font "Arial" (font_size 6)))
 	(text "CLOCK_50" (rect 9 0 65 11)(font "Arial" ))
 	(pt 176 8)
@@ -51,7 +51,7 @@ applicable agreement for further details.
 		(line (pt 117 12)(pt 121 8))
 	)
 	(text "VCC" (rect 136 7 156 17)(font "Arial" (font_size 6)))
-	(annotation_block (location)(rect -304 104 -248 120))
+	(annotation_block (location)(rect -416 32 -360 48))
 )
 (pin
 	(input)
@@ -204,7 +204,7 @@ applicable agreement for further details.
 		(pt 120 32)
 		(output)
 		(text "result[LPM_WIDTH-1..0]" (rect 83 19 219 32)(font "Arial" (font_size 8)))
-		(text "result[]" (rect 83 19 114 32)(font "Arial" (font_size 8)))
+		(text "result[]" (rect 83 19 120 32)(font "Arial" (font_size 8)))
 		(line (pt 71 32)(pt 120 32)(line_width 3))
 	)
 	(parameter
@@ -236,7 +236,7 @@ applicable agreement for further details.
 		(pt 144 32)
 		(output)
 		(text "out[3..0]" (rect 0 0 40 11)(font "Arial" ))
-		(text "out[3..0]" (rect 90 27 123 38)(font "Arial" ))
+		(text "out[3..0]" (rect 90 27 130 38)(font "Arial" ))
 		(line (pt 144 32)(pt 128 32)(line_width 3))
 	)
 	(drawing
@@ -244,9 +244,75 @@ applicable agreement for further details.
 	)
 )
 (symbol
-	(rect -56 32 200 192)
-	(text "pll" (rect 122 0 138 16)(font "Arial" (font_size 10)))
-	(text "inst" (rect 8 145 25 156)(font "Arial" ))
+	(rect -48 440 208 584)
+	(text "debug" (rect 5 0 35 11)(font "Arial" ))
+	(text "debug1" (rect 8 128 45 139)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 14 11)(font "Arial" ))
+		(text "clk" (rect 21 27 35 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "en" (rect 0 0 12 11)(font "Arial" ))
+		(text "en" (rect 21 43 33 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "rasterX[11..0]" (rect 0 0 66 11)(font "Arial" ))
+		(text "rasterX[11..0]" (rect 21 59 87 70)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 3))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "rasterY[11..0]" (rect 0 0 66 11)(font "Arial" ))
+		(text "rasterY[11..0]" (rect 21 75 87 86)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "data0[DATA0_WIDTH-1..0]" (rect 0 0 133 11)(font "Arial" ))
+		(text "data0[DATA0_WIDTH-1..0]" (rect 21 91 154 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96)(line_width 3))
+	)
+	(port
+		(pt 256 32)
+		(output)
+		(text "videoOut" (rect 0 0 44 11)(font "Arial" ))
+		(text "videoOut" (rect 198 27 242 38)(font "Arial" ))
+		(line (pt 256 32)(pt 240 32))
+	)
+	(parameter
+		"DATA0_WIDTH"
+		"4"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA0_X"
+		"8"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA0_Y"
+		"8"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 240 128))
+	)
+	(annotation_block (parameter)(rect -48 384 145 436))
+)
+(symbol
+	(rect -168 -40 128 136)
+	(text "pll" (rect 142 0 158 16)(font "Arial" (font_size 10)))
+	(text "inst" (rect 8 161 25 172)(font "Arial" ))
 	(port
 		(pt 0 64)
 		(input)
@@ -255,58 +321,70 @@ applicable agreement for further details.
 		(line (pt 0 64)(pt 40 64))
 	)
 	(port
-		(pt 256 64)
+		(pt 296 64)
 		(output)
 		(text "c0" (rect 0 0 14 13)(font "Arial" (font_size 8)))
-		(text "c0" (rect 241 51 255 64)(font "Arial" (font_size 8)))
+		(text "c0" (rect 281 51 295 64)(font "Arial" (font_size 8)))
 	)
 	(port
-		(pt 256 80)
+		(pt 296 80)
 		(output)
 		(text "c1" (rect 0 0 14 13)(font "Arial" (font_size 8)))
-		(text "c1" (rect 241 67 255 80)(font "Arial" (font_size 8)))
+		(text "c1" (rect 281 67 295 80)(font "Arial" (font_size 8)))
+	)
+	(port
+		(pt 296 96)
+		(output)
+		(text "c2" (rect 0 0 14 13)(font "Arial" (font_size 8)))
+		(text "c2" (rect 281 83 295 96)(font "Arial" (font_size 8)))
 	)
 	(drawing
-		(text "Cyclone IV E" (rect 183 146 246 157)(font "Arial" ))
+		(text "Cyclone IV E" (rect 223 162 286 173)(font "Arial" ))
 		(text "inclk0 frequency: 50.000 MHz" (rect 50 60 195 71)(font "Arial" ))
 		(text "Operation Mode: Normal" (rect 50 72 171 83)(font "Arial" ))
 		(text "Clk " (rect 51 91 71 102)(font "Arial" ))
-		(text "Ratio" (rect 82 91 107 102)(font "Arial" ))
-		(text "Ph (dg)" (rect 119 91 155 102)(font "Arial" ))
-		(text "DC (%)" (rect 154 91 190 102)(font "Arial" ))
+		(text "Ratio" (rect 103 91 128 102)(font "Arial" ))
+		(text "Ph (dg)" (rect 161 91 197 102)(font "Arial" ))
+		(text "DC (%)" (rect 196 91 232 102)(font "Arial" ))
 		(text "c0" (rect 54 104 65 115)(font "Arial" ))
-		(text "372/125" (rect 76 104 116 115)(font "Arial" ))
-		(text "0.00" (rect 125 104 147 115)(font "Arial" ))
-		(text "50.00" (rect 158 104 186 115)(font "Arial" ))
+		(text "372/125" (rect 97 104 137 115)(font "Arial" ))
+		(text "0.00" (rect 167 104 189 115)(font "Arial" ))
+		(text "50.00" (rect 200 104 228 115)(font "Arial" ))
 		(text "c1" (rect 54 117 65 128)(font "Arial" ))
-		(text "5409/2500" (rect 71 117 124 128)(font "Arial" ))
-		(text "0.00" (rect 125 117 147 128)(font "Arial" ))
-		(text "50.00" (rect 158 117 186 128)(font "Arial" ))
-		(line (pt 0 0)(pt 257 0))
-		(line (pt 257 0)(pt 257 161))
-		(line (pt 0 161)(pt 257 161))
-		(line (pt 0 0)(pt 0 161))
-		(line (pt 48 89)(pt 186 89))
-		(line (pt 48 101)(pt 186 101))
-		(line (pt 48 114)(pt 186 114))
-		(line (pt 48 127)(pt 186 127))
-		(line (pt 48 89)(pt 48 127))
-		(line (pt 68 89)(pt 68 127)(line_width 3))
-		(line (pt 116 89)(pt 116 127)(line_width 3))
-		(line (pt 151 89)(pt 151 127)(line_width 3))
-		(line (pt 185 89)(pt 185 127))
-		(line (pt 40 48)(pt 223 48))
-		(line (pt 223 48)(pt 223 143))
-		(line (pt 40 143)(pt 223 143))
-		(line (pt 40 48)(pt 40 143))
-		(line (pt 255 64)(pt 223 64))
-		(line (pt 255 80)(pt 223 80))
+		(text "5409/2500" (rect 92 117 145 128)(font "Arial" ))
+		(text "0.00" (rect 167 117 189 128)(font "Arial" ))
+		(text "50.00" (rect 200 117 228 128)(font "Arial" ))
+		(text "c2" (rect 54 130 65 141)(font "Arial" ))
+		(text "66099999/50000000" (rect 71 130 172 141)(font "Arial" ))
+		(text "0.00" (rect 167 130 189 141)(font "Arial" ))
+		(text "50.00" (rect 200 130 228 141)(font "Arial" ))
+		(line (pt 0 0)(pt 297 0))
+		(line (pt 297 0)(pt 297 177))
+		(line (pt 0 177)(pt 297 177))
+		(line (pt 0 0)(pt 0 177))
+		(line (pt 48 89)(pt 228 89))
+		(line (pt 48 101)(pt 228 101))
+		(line (pt 48 114)(pt 228 114))
+		(line (pt 48 127)(pt 228 127))
+		(line (pt 48 140)(pt 228 140))
+		(line (pt 48 89)(pt 48 140))
+		(line (pt 68 89)(pt 68 140)(line_width 3))
+		(line (pt 158 89)(pt 158 140)(line_width 3))
+		(line (pt 193 89)(pt 193 140)(line_width 3))
+		(line (pt 227 89)(pt 227 140))
+		(line (pt 40 48)(pt 263 48))
+		(line (pt 263 48)(pt 263 159))
+		(line (pt 40 159)(pt 263 159))
+		(line (pt 40 48)(pt 40 159))
+		(line (pt 295 64)(pt 263 64))
+		(line (pt 295 80)(pt 263 80))
+		(line (pt 295 96)(pt 263 96))
 	)
 )
 (symbol
 	(rect 264 184 512 360)
-	(text "vga_block" (rect 5 0 54 11)(font "Arial" ))
-	(text "VgaBlock" (rect 8 160 55 171)(font "Arial" ))
+	(text "vgaBlock" (rect 5 0 49 11)(font "Arial" ))
+	(text "inst1" (rect 8 160 31 171)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -398,89 +476,23 @@ applicable agreement for further details.
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
 		"VGA_MODE"
-		"5"
+		"2"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
 		"COLOR_BLACK"
-		"00"
+		"0"
 		""
 		(type "PARAMETER_UNSIGNED_BIN")	)
 	(parameter
 		"COLOR_WHITE"
-		""
+		"11111111"
 		""
 		(type "PARAMETER_UNSIGNED_BIN")	)
 	(drawing
 		(rectangle (rect 16 16 232 160))
 	)
-	(annotation_block (parameter)(rect 264 112 472 177))
-)
-(symbol
-	(rect -48 440 208 584)
-	(text "debug" (rect 5 0 35 11)(font "Arial" ))
-	(text "debug1" (rect 8 128 45 139)(font "Arial" ))
-	(port
-		(pt 0 32)
-		(input)
-		(text "clk" (rect 0 0 14 11)(font "Arial" ))
-		(text "clk" (rect 21 27 35 38)(font "Arial" ))
-		(line (pt 0 32)(pt 16 32))
-	)
-	(port
-		(pt 0 48)
-		(input)
-		(text "en" (rect 0 0 12 11)(font "Arial" ))
-		(text "en" (rect 21 43 33 54)(font "Arial" ))
-		(line (pt 0 48)(pt 16 48))
-	)
-	(port
-		(pt 0 64)
-		(input)
-		(text "rasterX[11..0]" (rect 0 0 66 11)(font "Arial" ))
-		(text "rasterX[11..0]" (rect 21 59 87 70)(font "Arial" ))
-		(line (pt 0 64)(pt 16 64)(line_width 3))
-	)
-	(port
-		(pt 0 80)
-		(input)
-		(text "rasterY[11..0]" (rect 0 0 66 11)(font "Arial" ))
-		(text "rasterY[11..0]" (rect 21 75 87 86)(font "Arial" ))
-		(line (pt 0 80)(pt 16 80)(line_width 3))
-	)
-	(port
-		(pt 0 96)
-		(input)
-		(text "data0[DATA0_WIDTH-1..0]" (rect 0 0 133 11)(font "Arial" ))
-		(text "data0[DATA0_WIDTH-1..0]" (rect 21 91 154 102)(font "Arial" ))
-		(line (pt 0 96)(pt 16 96)(line_width 3))
-	)
-	(port
-		(pt 256 32)
-		(output)
-		(text "videoOut" (rect 0 0 44 11)(font "Arial" ))
-		(text "videoOut" (rect 198 27 242 38)(font "Arial" ))
-		(line (pt 256 32)(pt 240 32))
-	)
-	(parameter
-		"DATA0_WIDTH"
-		"4"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"DATA0_X"
-		"8"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"DATA0_Y"
-		"0"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
-	(drawing
-		(rectangle (rect 16 16 240 128))
-	)
-	(annotation_block (parameter)(rect -48 384 145 436))
+	(annotation_block (parameter)(rect 264 112 491 177))
 )
 (connector
 	(text "test[3..0],sw[3..0]" (rect 546 368 629 379)(font "Arial" ))
@@ -523,24 +535,6 @@ applicable agreement for further details.
 	(bus)
 )
 (connector
-	(text "red[7..0]" (rect 376 248 417 259)(font "Arial" ))
-	(pt 512 264)
-	(pt 592 264)
-	(bus)
-)
-(connector
-	(text "grn[7..0]" (rect 376 264 417 275)(font "Arial" ))
-	(pt 512 280)
-	(pt 592 280)
-	(bus)
-)
-(connector
-	(text "blu[7..0]" (rect 376 280 416 291)(font "Arial" ))
-	(pt 512 296)
-	(pt 592 296)
-	(bus)
-)
-(connector
 	(pt 512 312)
 	(pt 592 312)
 )
@@ -573,26 +567,6 @@ applicable agreement for further details.
 	(bus)
 )
 (connector
-	(pt -80 96)
-	(pt -72 96)
-)
-(connector
-	(pt -72 96)
-	(pt -56 96)
-)
-(connector
-	(pt 264 216)
-	(pt 224 216)
-)
-(connector
-	(pt 224 96)
-	(pt 224 216)
-)
-(connector
-	(pt 200 96)
-	(pt 224 96)
-)
-(connector
 	(text "sw[0]" (rect -78 472 -53 483)(font "Arial" ))
 	(pt -88 488)
 	(pt -48 488)
@@ -620,6 +594,39 @@ applicable agreement for further details.
 	(pt -88 536)
 	(bus)
 )
-(junction (pt -72 96))
+(connector
+	(text "<<__$DEF_ALIAS29>>" (rect 520 248 635 259)(font "Arial" )(invisible))
+	(pt 592 264)
+	(pt 512 264)
+	(bus)
+)
+(connector
+	(text "<<__$DEF_ALIAS31>>" (rect 520 264 635 275)(font "Arial" )(invisible))
+	(pt 512 280)
+	(pt 592 280)
+	(bus)
+)
+(connector
+	(text "<<__$DEF_ALIAS33>>" (rect 520 280 635 291)(font "Arial" )(invisible))
+	(pt 512 296)
+	(pt 592 296)
+	(bus)
+)
+(connector
+	(pt -184 24)
+	(pt -168 24)
+)
+(connector
+	(pt 264 216)
+	(pt 192 216)
+)
+(connector
+	(pt 192 216)
+	(pt 192 56)
+)
+(connector
+	(pt 128 56)
+	(pt 192 56)
+)
 (junction (pt -72 296))
 (junction (pt -72 360))

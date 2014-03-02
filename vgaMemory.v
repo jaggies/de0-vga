@@ -1,0 +1,68 @@
+module vgaMemory(
+	input clk,
+	input cpu_clk,
+	input [ADDR_SIZE-1:0] cpu_addr,
+	inout [WORD_SIZE-1:0] cpu_data,
+	input cpu_we,
+	input cpu_oe,
+	input [11:0] rasterX,
+	input [11:0] rasterY,
+	input visible,
+	input newFrame,
+	output reg [COLOR_DEPTH-1:0] red,
+	output reg [COLOR_DEPTH-1:0] grn,
+	output reg [COLOR_DEPTH-1:0] blu
+	);
+parameter ADDR_SIZE = 24;
+parameter WORD_SIZE = 16;
+parameter COLOR_DEPTH = 8;
+
+parameter FRAME_BASE = 24'h00000000;
+localparam FRAME_END = FRAME_BASE + 8192*1024;
+
+parameter LUT_BASE = FRAME_END;
+localparam LUT_END = LUT_BASE + 256;
+
+wire cs_lut;
+wire cs_ram;
+reg [23:0] ram [8191:0];
+reg [23:0] lut [255:0];
+reg [23:0] videoAddr = 0;
+
+assign cs_ram = cpu_addr >= FRAME_BASE && cpu_addr < FRAME_END;
+assign cs_lut = cpu_addr >= LUT_BASE && cpu_addr < LUT_END;
+
+always @ (posedge clk) begin
+	if (newFrame) 
+		videoAddr <= 24'b0;
+	else if (visible)
+		videoAddr <= videoAddr + 24'b1;
+end
+
+assign cpu_data = cpu_oe ? {WORD_SIZE{1'b0}} : {WORD_SIZE{1'bz}};
+
+always @ (posedge clk) begin
+	red <= videoAddr[7:0];
+	grn <= videoAddr[15:8];
+	blu <= videoAddr[23:16];
+//	red <= ram[rasterX][23:16];
+//	grn <= ram[rasterX][15:0];
+//	blu <= ram[rasterX][7:0];
+//	red <= rasterX[COLOR_DEPTH-1:0] ^ rasterY[COLOR_DEPTH-1:0];
+//	grn <= red ^ rasterX[11:4];
+//	blu <= blu ^ grn;
+end
+
+// simple init
+reg [7:0] init = 8'hff;
+
+always @ (posedge clk) begin
+	if (init != 0) begin
+		ram[init][23:16] <= init;
+		ram[init][15:0] <= init;
+		ram[init][7:0] <= init;
+		init <= init - 8'd1;
+	end
+end
+
+endmodule

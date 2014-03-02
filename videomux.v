@@ -46,7 +46,7 @@ reg [7:0] ram[767:0];
 // RAM state
 reg [23:0] ramPointer;
 reg [63:0] cacheLine;
-reg [1:0] ds = 2'b1; // data select
+reg [1:0] ds = 2'b0; // data select
 reg oe;
 reg we;
 

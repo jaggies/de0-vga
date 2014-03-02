@@ -1,4 +1,4 @@
-module vga_block(
+module vgaBlock(
 	input dotclk,
 	input reset,
 	input overlay,
@@ -27,6 +27,18 @@ module vga_block(
 	wire visible_w;
 	wire textOverlay;
 
+	defparam mem.COLOR_DEPTH = COLOR_DEPTH;
+	vgaMemory mem(
+		.clk(dotclk),
+		.rasterX(x),
+		.rasterY(y),
+		.visible(visible),
+		.newFrame(vsync),
+		.red(frameRed),
+		.grn(frameGrn),
+		.blu(frameBlu)
+		);
+		
 	vgaTiming timing(
 		.dotclk(dotclk), 
 		.reset(reset),
