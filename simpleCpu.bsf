@@ -1,0 +1,143 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 1991-2014 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 400 256)
+	(text "simpleCpu" (rect 5 0 46 12)(font "Arial" ))
+	(text "inst" (rect 8 224 20 236)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "reset" (rect 0 0 20 12)(font "Arial" ))
+		(text "reset" (rect 21 27 41 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "cpu_clk" (rect 0 0 30 12)(font "Arial" ))
+		(text "cpu_clk" (rect 21 43 51 55)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48)(line_width 1))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "cpu_data_in[DATA_WIDTH-1..0]" (rect 0 0 138 12)(font "Arial" ))
+		(text "cpu_data_in[DATA_WIDTH-1..0]" (rect 21 59 159 71)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 3))
+	)
+	(port
+		(pt 384 32)
+		(output)
+		(text "cpu_data_out[DATA_WIDTH-1..0]" (rect 0 0 143 12)(font "Arial" ))
+		(text "cpu_data_out[DATA_WIDTH-1..0]" (rect 220 27 363 39)(font "Arial" ))
+		(line (pt 384 32)(pt 368 32)(line_width 3))
+	)
+	(port
+		(pt 384 48)
+		(output)
+		(text "cpu_addr[ADDR_WIDTH-1..0]" (rect 0 0 128 12)(font "Arial" ))
+		(text "cpu_addr[ADDR_WIDTH-1..0]" (rect 235 43 363 55)(font "Arial" ))
+		(line (pt 384 48)(pt 368 48)(line_width 3))
+	)
+	(port
+		(pt 384 64)
+		(output)
+		(text "cpu_read" (rect 0 0 37 12)(font "Arial" ))
+		(text "cpu_read" (rect 326 59 363 71)(font "Arial" ))
+		(line (pt 384 64)(pt 368 64)(line_width 1))
+	)
+	(port
+		(pt 384 80)
+		(output)
+		(text "cpu_write" (rect 0 0 37 12)(font "Arial" ))
+		(text "cpu_write" (rect 326 75 363 87)(font "Arial" ))
+		(line (pt 384 80)(pt 368 80)(line_width 1))
+	)
+	(port
+		(pt 384 96)
+		(output)
+		(text "_pc[REG_WIDTH-1..0]" (rect 0 0 97 12)(font "Arial" ))
+		(text "_pc[REG_WIDTH-1..0]" (rect 266 91 363 103)(font "Arial" ))
+		(line (pt 384 96)(pt 368 96)(line_width 3))
+	)
+	(port
+		(pt 384 112)
+		(output)
+		(text "_r0[REG_WIDTH-1..0]" (rect 0 0 96 12)(font "Arial" ))
+		(text "_r0[REG_WIDTH-1..0]" (rect 267 107 363 119)(font "Arial" ))
+		(line (pt 384 112)(pt 368 112)(line_width 3))
+	)
+	(port
+		(pt 384 128)
+		(output)
+		(text "_r1[REG_WIDTH-1..0]" (rect 0 0 95 12)(font "Arial" ))
+		(text "_r1[REG_WIDTH-1..0]" (rect 268 123 363 135)(font "Arial" ))
+		(line (pt 384 128)(pt 368 128)(line_width 3))
+	)
+	(port
+		(pt 384 144)
+		(output)
+		(text "_r2[REG_WIDTH-1..0]" (rect 0 0 96 12)(font "Arial" ))
+		(text "_r2[REG_WIDTH-1..0]" (rect 267 139 363 151)(font "Arial" ))
+		(line (pt 384 144)(pt 368 144)(line_width 3))
+	)
+	(port
+		(pt 384 160)
+		(output)
+		(text "_r3[REG_WIDTH-1..0]" (rect 0 0 96 12)(font "Arial" ))
+		(text "_r3[REG_WIDTH-1..0]" (rect 267 155 363 167)(font "Arial" ))
+		(line (pt 384 160)(pt 368 160)(line_width 3))
+	)
+	(port
+		(pt 384 176)
+		(output)
+		(text "_state[REG_WIDTH-1..0]" (rect 0 0 107 12)(font "Arial" ))
+		(text "_state[REG_WIDTH-1..0]" (rect 256 171 363 183)(font "Arial" ))
+		(line (pt 384 176)(pt 368 176)(line_width 3))
+	)
+	(port
+		(pt 384 192)
+		(output)
+		(text "status[7..0]" (rect 0 0 43 12)(font "Arial" ))
+		(text "status[7..0]" (rect 320 187 363 199)(font "Arial" ))
+		(line (pt 384 192)(pt 368 192)(line_width 3))
+	)
+	(parameter
+		"DATA_WIDTH"
+		"16"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"ADDR_WIDTH"
+		"24"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"REG_WIDTH"
+		"32"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(drawing
+		(rectangle (rect 16 16 368 224)(line_width 1))
+	)
+	(annotation_block (parameter)(rect 400 -64 500 16))
+)
