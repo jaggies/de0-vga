@@ -1,5 +1,16 @@
 // SDRAM controller based on IS42S16160B data sheet
 module sdram (
+	 input reset,
+
+	 // CPU interface
+    input cpu_clk,
+    input [15:0] cpu_din,
+    output reg [63:0] cpu_dout,
+    input [23:0] cpu_addr,
+    input [1:0] cpu_ds, // odd/even data strobe
+    input cpu_oe,
+    input cpu_we,
+
     // SDRAM interface
     input sd_clk,
     inout [15:0] sd_data,
@@ -9,17 +20,7 @@ module sdram (
     output sd_cs,
     output sd_we,
     output sd_ras,
-    output sd_cas,
-
-    // CPU interface
-    input cpu_init,
-    input cpu_clk,
-    input [15:0] cpu_din,
-    output reg [63:0] cpu_dout,
-    input [23:0] cpu_addr,
-    input [1:0] cpu_ds, // odd/even data strobe
-    input cpu_oe,
-    input cpu_we
+    output sd_cas
 );
 
 // TODO: Make these configurable
@@ -42,9 +43,7 @@ localparam BURST_MODE_WRITE = 1'b1; // Write burst (0) Programmable, (1) Single 
 localparam LATENCY_MODE = 3'd3; // CAS latency (sd_clk cycles)
 localparam BURST_TYPE = 1'b0;   // (0) Sequential, (1) Interleaved
 localparam BURST_LENGTH = 3'b010; // 000=1, 001=2, 010=4, 011=8, 111=full page
-localparam MODE = {
-	3'b000, BURST_MODE_WRITE, 2'b00, LATENCY_MODE, BURST_TYPE, BURST_LENGTH
-};
+localparam MODE = { 3'b000, BURST_MODE_WRITE, 2'b00, LATENCY_MODE, BURST_TYPE, BURST_LENGTH };
 
 localparam STATE_FIRST     = 4'd0;
 localparam STATE_CMD_START = 4'd1;
@@ -67,7 +66,7 @@ assign sd_data = cpu_we ? cpu_din : 16'bZZZZZZZZZZZZZZZZ; // high impedance
 // Delays SDRAM until INITIAL_DELAY cycles after FPGA initializes
 reg [4:0] reset_counter;
 always @(posedge sd_clk) begin
-    if (cpu_init) reset_counter <= INITIAL_DELAY;
+    if (reset) reset_counter <= INITIAL_DELAY;
     else if ((state == STATE_LAST) && (reset_counter != 0))
         reset_counter <= reset_counter - 5'd1;
 end

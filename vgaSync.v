@@ -9,7 +9,7 @@ module vgaSync(dotclk, reset, enable, npixels, s_start, s_end, lineend, count, s
 	always @ (count or lineend)
 		tc <= (count == lineend);
 
-	always @ (count)
+	always @ (count or npixels)
 		visible <= count < npixels;
 
 	always @(posedge dotclk or posedge reset) begin

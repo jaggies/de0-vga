@@ -1,21 +1,45 @@
 module vgaBlock(
-	input dotclk,
 	input reset,
+
+	// CPU interface
+	input cpu_clk,
+	input cpu_we,
+	input cpu_oe,
+	input [ADDR_SIZE-1:0] cpu_addr,
+	input [WORD_SIZE-1:0] cpu_data,
+
+	// Video interface
+	input dotclk,
 	input overlay,
-	input [3:0] test,
 	output wire [11:0] x,
 	output wire [11:0] y,
-	output reg visible,
 	output reg [COLOR_DEPTH-1:0] red,
 	output reg [COLOR_DEPTH-1:0] grn,
 	output reg [COLOR_DEPTH-1:0] blu,
 	output wire hsync,
-	output wire vsync
+	output wire vsync,
+
+	// SDRAM interface
+	input wire sd_clk,
+	inout wire [15:0] sd_data,
+	output wire [12:0] sd_addr,
+	output wire [1:0] sd_dqm,
+	output wire [1:0] sd_ba,
+	output wire sd_cs,
+	output wire sd_we,
+	output wire sd_ras,
+	output wire sd_cas,
+
+	// Testing
+	input [3:0] test
 );
-	parameter COLOR_DEPTH = 2;
+	parameter COLOR_DEPTH = 8;
 	parameter VGA_MODE = 5;
-	parameter [COLOR_DEPTH-1:0] COLOR_BLACK = {COLOR_DEPTH{1'b0}};
-	parameter [COLOR_DEPTH-1:0] COLOR_WHITE = {COLOR_DEPTH{1'b1}};
+	parameter ADDR_SIZE = 24;
+	parameter WORD_SIZE = 16;
+
+	localparam [COLOR_DEPTH-1:0] COLOR_BLACK = {COLOR_DEPTH{1'b0}};
+	localparam [COLOR_DEPTH-1:0] COLOR_WHITE = {COLOR_DEPTH{1'b1}};
 
 	wire [COLOR_DEPTH-1:0] testRed, testGrn, testBlu; // test pattern color
 	wire [COLOR_DEPTH-1:0] frameRed, frameGrn, frameBlu; // framebuffer color
@@ -24,19 +48,37 @@ module vgaBlock(
 	wire [11:0] hpix, hstart, hend, htotal;
 	wire [11:0] vpix, vstart, vend, vtotal;
 
+	reg visible; // synchronous version of visibility
 	wire visible_w;
 	wire textOverlay;
 
 	defparam mem.COLOR_DEPTH = COLOR_DEPTH;
+	defparam mem.ADDR_SIZE = ADDR_SIZE;
+	defparam mem.WORD_SIZE = WORD_SIZE;
 	vgaMemory mem(
-		.clk(dotclk),
+		.reset(reset),
+		.dotclk(dotclk),
+		.cpu_clk(cpu_clk),
+		.cpu_we(cpu_we),
+		.cpu_oe(cpu_oe),
+		.cpu_addr(cpu_addr),
+		.cpu_data(cpu_data),
+		.sd_clk(sd_clk),
+		.sd_data(sd_data),
+		.sd_addr(sd_addr),
+		.sd_dqm(sd_dqm),
+		.sd_ba(sd_ba),
+		.sd_cs(sd_cs),
+		.sd_we(sd_we),
+		.sd_ras(sd_ras),
+		.sd_cas(sd_cas),
 		.rasterX(x),
 		.rasterY(y),
 		.visible(visible),
 		.newFrame(vsync),
 		.red(frameRed),
 		.grn(frameGrn),
-		.blu(frameBlu)
+		.blu(frameBlu),
 		);
 		
 	vgaTiming timing(

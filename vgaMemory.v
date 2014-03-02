@@ -1,10 +1,26 @@
 module vgaMemory(
-	input clk,
+	input reset,
+	input dotclk,
+
+	// CPU interface
 	input cpu_clk,
-	input [ADDR_SIZE-1:0] cpu_addr,
-	inout [WORD_SIZE-1:0] cpu_data,
 	input cpu_we,
 	input cpu_oe,
+	input [ADDR_SIZE-1:0] cpu_addr,
+	inout [WORD_SIZE-1:0] cpu_data,
+
+	// SDRAM interface
+	input wire sd_clk,
+	inout wire [15:0] sd_data,
+	output wire [12:0] sd_addr,
+	output wire [1:0] sd_dqm,
+	output wire [1:0] sd_ba,
+	output wire sd_cs,
+	output wire sd_we,
+	output wire sd_ras,
+	output wire sd_cas,
+
+	// Video interface
 	input [11:0] rasterX,
 	input [11:0] rasterY,
 	input visible,
@@ -32,7 +48,26 @@ reg [23:0] videoAddr = 0;
 assign cs_ram = cpu_addr >= FRAME_BASE && cpu_addr < FRAME_END;
 assign cs_lut = cpu_addr >= LUT_BASE && cpu_addr < LUT_END;
 
-always @ (posedge clk) begin
+reg [63:0] data;
+sdram sd(
+	.reset(reset),
+	.cpu_clk(cpu_clk),
+	.cpu_we(cpu_we),
+	.cpu_oe(cpu_oe),
+	.cpu_addr(cpu_addr),
+	//.cpu_dout(data),
+	.sd_clk(sd_clk),
+	.cpu_din(sd_data),
+	.sd_addr(sd_addr),
+	.sd_dqm(sd_dqm),
+	.sd_ba(sd_ba),
+	.sd_cs(sd_cs),
+	.sd_we(sd_we),
+	.sd_ras(sd_ras),
+	.sd_cas(sd_cas)
+);
+
+always @ (posedge dotclk) begin
 	if (newFrame) 
 		videoAddr <= 24'b0;
 	else if (visible)
@@ -41,7 +76,7 @@ end
 
 assign cpu_data = cpu_oe ? {WORD_SIZE{1'b0}} : {WORD_SIZE{1'bz}};
 
-always @ (posedge clk) begin
+always @ (posedge dotclk) begin
 	red <= videoAddr[7:0];
 	grn <= videoAddr[15:8];
 	blu <= videoAddr[23:16];
@@ -56,7 +91,7 @@ end
 // simple init
 reg [7:0] init = 8'hff;
 
-always @ (posedge clk) begin
+always @ (posedge cpu_clk) begin
 	if (init != 0) begin
 		ram[init][23:16] <= init;
 		ram[init][15:0] <= init;

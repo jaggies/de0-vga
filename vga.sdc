@@ -16,16 +16,14 @@ derive_clock_uncertainty;
 #**************************************************************
 # Set Input Delay
 #**************************************************************
-
-#set_input_delay -clock sdclk_pin -max 6.4 [get_ports SDRAM_DQ*]
-#set_input_delay -clock sdclk_pin -min 3.2 [get_ports SDRAM_DQ*]
+set_input_delay -clock CLOCK_50 -max 6.4 [get_ports sd_data*]
+set_input_delay -clock CLOCK_50 -min 3.2 [get_ports sd_data*]
 
 #**************************************************************
 # Set Output Delay
 #**************************************************************
-
-#set_output_delay -clock sdclk_pin -max 1.5 [get_ports SDRAM_*]
-#set_output_delay -clock sdclk_pin -min -0.8 [get_ports SDRAM_*]
+set_output_delay -clock CLOCK_50 -max 1.5 [get_ports sd_*]
+set_output_delay -clock CLOCK_50 -min -0.8 [get_ports sd_*]
 set_output_delay -clock CLOCK_50 -max 1.5 [get_ports VGA_RED*]
 set_output_delay -clock CLOCK_50 -max 1.5 [get_ports VGA_GRN*]
 set_output_delay -clock CLOCK_50 -max 1.5 [get_ports VGA_BLU*]

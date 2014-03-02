@@ -1,7 +1,32 @@
-module video_mux(reset, dotclk,
-	cpu_clk, cpu_addr, cpu_data, cpu_we, cpu_oe,
-	sd_clk, sd_data, sd_addr, sd_dqm, sd_ba, sd_cs, sd_we, sd_ras, sd_cas,
-	rasterX, rasterY, red, green, blue, alpha);
+module video_mux(
+	// CPU interface
+	input reset,
+	input cpu_clk,
+	input cpu_we,
+	input cpu_oe,
+	input [11:0] cpu_addr,
+	input [15:0] cpu_data,
+
+	// Video interface
+	input dotclk,
+	input [11:0] rasterX,
+	input [11:0] rasterY,
+	output reg [7:0] red,
+	output reg [7:0] green,
+	output reg [7:0] blue,
+	output reg [7:0] alpha,
+
+	// SDRAM interface
+	input wire sd_clk,
+	inout wire [15:0] sd_data,
+	output wire [12:0] sd_addr,
+	output wire [1:0] sd_dqm,
+	output wire [1:0] sd_ba,
+	output wire sd_cs,
+	output wire sd_we,
+	output wire sd_ras,
+	output wire sd_cas
+);
 localparam MODE_LUT8 = 0;
 localparam MODE_ARGB4444 = 1;
 localparam MODE_ARGB1555 = 2;
@@ -11,33 +36,6 @@ localparam GRN_LUT_BASE = 12'h100;
 localparam BLU_LUT_BASE = 12'h200;
 parameter MODE = MODE_LUT8;
 
-// CPU interface
-input reset;
-input cpu_clk;
-input cpu_we;
-input cpu_oe;
-input [11:0] cpu_addr;
-input [15:0] cpu_data;
-
-// Video interface
-input dotclk;
-input [11:0] rasterX;
-input [11:0] rasterY;
-output reg [7:0] red;
-output reg [7:0] green;
-output reg [7:0] blue;
-output reg [7:0] alpha;
-
-// SDRAM interface
-input wire sd_clk;
-inout wire [15:0] sd_data;
-output wire [12:0] sd_addr;
-output wire [1:0] sd_dqm;
-output wire [1:0] sd_ba;
-output wire sd_cs;
-output wire sd_we;
-output wire sd_ras;
-output wire sd_cas;
 
 // Storage
 reg [7:0] lutAddr;
