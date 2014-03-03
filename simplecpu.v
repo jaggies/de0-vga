@@ -3,7 +3,7 @@ module simpleCpu(
 	input wire reset,
 	input wire cpu_clk,
 	input [DATA_WIDTH-1:0] cpu_data_in,
-	output reg [DATA_WIDTH-1:0] cpu_data_out,
+	output wire [DATA_WIDTH-1:0] cpu_data_out,
 	output reg [ADDR_WIDTH-1:0] cpu_addr,
 	output reg cpu_read,
 	output reg cpu_write,
@@ -51,7 +51,9 @@ reg [INSTR_WIDTH-1:0] instr; // current instruction
 reg [3:0] state = FETCH;
 reg carry, zero, lt, gt, eq;
 reg [4:0] i; // for reset
+reg [DATA_WIDTH-1:0] cpu_data;
 
+assign cpu_data_out = cpu_write ? cpu_data : {DATA_WIDTH{1'bZ}};
 assign status = {3'b0, carry, zero, lt, gt, eq};
 
 // Debugging
@@ -63,22 +65,31 @@ assign _r3 = REGS[3];
 assign _state = state;
 
 // Instructions
-localparam NOP    = 5'h0;
-localparam MOVIU	= 5'h1; // MOVIU Rx, data24 : Rx <= UNSIGNED(data24)
-localparam MOVIS	= 5'h2; // MOVIS Rx, data24 : Rx <= SIGNED(data24)
-localparam STORL	= 5'h3; // STORL (Rx), Ry : (Rx) <= Ry[15:0]
-localparam LOADL  = 5'h4; // LOADL Ry, (Rx) : Ry[15:0] <= (Rx)
-localparam ADDIU	= 5'h5; // ADDI Rx, data24 : Rx <= Rx + UNSIGNED(data24)
-localparam CMPIU	= 5'h6; // CMPIU Rx, data24 : eq <= Rx[23:0] == UNSIGNED(data24), lt <= ...
-localparam JLI		= 5'h7; // JLI data24 : pc <= lt ? pc + SIGNED(sdata24)
-localparam JR		= 5'h8; // JR Rx : pc <= Rx + data24
+localparam NOP    = 5'h00;
+localparam MOVIU	= 5'h01; // MOVIU Rx, data24 : Rx <= UNSIGNED(data24)
+localparam MOVIS	= 5'h02; // MOVIS Rx, data24 : Rx <= SIGNED(data24)
+localparam STORL	= 5'h03; // STORL (Rx), Ry : (Rx) <= Ry[15:0]
+localparam LOADL  = 5'h04; // LOADL Ry, (Rx) : Ry[15:0] <= (Rx)
+localparam ADDI	= 5'h05; // ADDI Rx, data24 : Rx <= Rx + SIGNED(data24)
+localparam ADDIU	= 5'h06; // ADDIU Rx, data24 : Rx <= Rx + UNSIGNED(data24)
+localparam AND    = 5'h07; // AND Rx, Ry : Rx <= Rx & Ry
+localparam OR     = 5'h08; // OR Rx, Ry : Rx <= Rx | Ry
+localparam NOT    = 5'h09; // NOT Rx, Ry : Rx <= ~Ry
+localparam CMP		= 5'h0a; // CMPIU Rx, Ry : {eq,lt,gt} <= Rx cmp Ry
+localparam CMPIU	= 5'h0b; // CMPIU Rx, data24 : eq <= Rx[23:0] == UNSIGNED(data24), lt <= ...
+localparam JLI		= 5'h0c; // JLI data24 : pc <= lt ? pc + SIGNED(sdata24)
+localparam JR		= 5'h0d; // JR Rx, data24 : pc <= Rx + data24
+localparam JSR		= 5'h0e; // JSR Rx, data24 : Rx <= pc, pc <= pc + SIGNED(data24)
+localparam RSR		= 5'h0f; // RSR Rx : pc <= Rx
+localparam PUSH	= 5'h10; // PUSH Rx : (sp) <= Rx, sp <= sp - 4
+localparam POP		= 5'h11; // POP Rx : Rx < (sp), sp <= sp + 4
 localparam HLT 	= 5'h1f; // HALT
 
 // States
 localparam FETCH = 0;
 localparam DECODE = 1;
-localparam READ = 2;
-localparam WRITE = 3;
+localparam READ16 = 2;
+localparam WRITE16 = 3;
 localparam HALT = 4; 
 
 `define SIGNED24(d) {{8{d[23]}}, d[23:0]}
@@ -102,7 +113,7 @@ always @ (posedge cpu_clk) begin
 			cpu_write = 1'b0;
 			// TODO: fetch from memory (instr <= mem[PC])
 			case (REGS[PC])
-				0 : instr <= {MOVIU, R0, 24'h000000}; // address
+				0 : instr <= {MOVIU, R0, 24'h0}; // address
 				1 : instr <= {MOVIU, R1, 24'h0}; // data
 				2 : instr <= {STORL,(R0), R1, 21'h0};
 				3 : instr <= {LOADL, R2, (R0), 21'h0};
@@ -130,28 +141,53 @@ always @ (posedge cpu_clk) begin
 				end
 				STORL: begin
 					cpu_addr <= REGS[dstReg][ADDR_WIDTH-1:0];
-					cpu_data_out <= REGS[srcReg][DATA_WIDTH-1:0];
+					cpu_data <= REGS[srcReg][DATA_WIDTH-1:0];
 					cpu_write <= 1'b1; 
 					REGS[PC] <= REGS[PC] + 32'd1;
-					state <= WRITE;
+					state <= WRITE16;
 				end
 				LOADL: begin
 					cpu_addr <= REGS[dstReg][ADDR_WIDTH-1:0];
 					cpu_read <= 1'b1;
-					state = READ;
+					state = READ16;
 					REGS[PC] <= REGS[PC] + 32'd1;
 				end
-				ADDIU: begin
-					REGS[dstReg] <= REGS[dstReg] + `UNSIGNED24(data24);
+				ADDI: begin
+					{carry, REGS[dstReg]} <= {1'b0, REGS[dstReg]} + {1'b0,`SIGNED24(data24)};
 					REGS[PC] <= REGS[PC] + 32'd1;
 					state = FETCH;
+				end
+				ADDIU: begin
+					{carry, REGS[dstReg]} <= {1'b0, REGS[dstReg]} + {1'b0,`UNSIGNED24(data24)};
+					REGS[PC] <= REGS[PC] + 32'd1;
+					state = FETCH;
+				end
+				AND: begin
+					REGS[dstReg] <= REGS[dstReg] & REGS[srcReg];
+					REGS[PC] <= REGS[PC] + 32'd1;
+					state = FETCH;
+				end
+				OR: begin
+					REGS[dstReg] <= REGS[dstReg] | REGS[srcReg];
+					REGS[PC] <= REGS[PC] + 32'd1;
+					state = FETCH;
+				end
+				NOT: begin
+					REGS[dstReg] <= ~ REGS[srcReg];
+					REGS[PC] <= REGS[PC] + 32'd1;
+					state = FETCH;
+				end
+				CMP: begin
+					lt <= REGS[dstReg] < REGS[srcReg];
+					eq <= REGS[dstReg] == REGS[srcReg];
+					gt <= REGS[dstReg] > REGS[srcReg];
+					REGS[PC] <= REGS[PC] + 32'd1;
+					state <= FETCH;
 				end
 				CMPIU: begin
 					lt <= REGS[dstReg] < `UNSIGNED24(data24);
 					eq <= REGS[dstReg] == `UNSIGNED24(data24);
 					gt <= REGS[dstReg] > `UNSIGNED24(data24);
-					zero <= REGS[dstReg][23:0] == 24'd0;
-					carry <= 1'b0; // TODO
 					REGS[PC] <= REGS[PC] + 32'd1;
 					state <= FETCH;
 				end
@@ -172,13 +208,13 @@ always @ (posedge cpu_clk) begin
 				end
 			endcase
 		end
-		READ: begin // TODO: handle signed read
+		READ16: begin
 			REGS[dstReg] <= {REG_PAD, cpu_data_in};
 			cpu_write <= 1'd0;
 			cpu_read <= 1'd0;
 			state <= FETCH;
 		end
-		WRITE: begin
+		WRITE16: begin
 			cpu_write <= 1'd0;
 			cpu_read <= 1'd0;
 			state <= FETCH;

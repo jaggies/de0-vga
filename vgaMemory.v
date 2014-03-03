@@ -41,12 +41,27 @@ localparam LUT_END = LUT_BASE + 256;
 
 wire cs_lut;
 wire cs_ram;
-reg [23:0] ram [8191:0];
+reg [31:0] ram [255:0];
 reg [23:0] lut [255:0];
 reg [23:0] videoAddr = 0;
 
 assign cs_ram = cpu_addr >= FRAME_BASE && cpu_addr < FRAME_END;
 assign cs_lut = cpu_addr >= LUT_BASE && cpu_addr < LUT_END;
+
+// For testing...
+always @ (posedge cpu_clk) begin
+//	if (cs_ram && cpu_we) begin
+//		if (cpu_addr[1] == 1'b0)
+//			ram[cpu_addr[9:1]][15:0] <= cpu_data;
+//		else
+//			ram[cpu_addr[9:1]][31:16] <= cpu_data;
+//	end else if (cs_lut && cpu_we) begin
+//		if (cpu_addr[1] == 1'b0)
+//			lut[cpu_addr[8:1]][15:0] <= cpu_data;
+//		else
+//			lut[cpu_addr[8:1]][23:16] <= cpu_data[7:0];
+//	end
+end
 
 reg [63:0] data;
 sdram sd(
@@ -76,10 +91,23 @@ end
 
 assign cpu_data = cpu_oe ? {WORD_SIZE{1'b0}} : {WORD_SIZE{1'bz}};
 
+reg [31:0] pixelData;
+reg [7:0] pixelIndex;
+
 always @ (posedge dotclk) begin
-	red <= videoAddr[7:0];
-	grn <= videoAddr[15:8];
-	blu <= videoAddr[23:16];
+//	red <= ram[videoAddr[12:0]][31:24];
+//	grn <= ram[videoAddr[12:0]][23:16];
+//	blu <= ram[videoAddr[12:0]][7:0];
+	pixelData = ram[videoAddr[10:2]];
+	case (videoAddr[1:0])
+		2'd3: pixelIndex = pixelData[31:24];
+		2'd2: pixelIndex = pixelData[23:16];
+		2'd1: pixelIndex = pixelData[15:8];
+		2'd0: pixelIndex = pixelData[7:0];
+	endcase
+	red <= lut[pixelIndex][23:16];
+	grn <= lut[pixelIndex][15:8];
+	blu <= lut[pixelIndex][7:0];
 //	red <= ram[rasterX][23:16];
 //	grn <= ram[rasterX][15:0];
 //	blu <= ram[rasterX][7:0];
@@ -89,15 +117,15 @@ always @ (posedge dotclk) begin
 end
 
 // simple init
-reg [7:0] init = 8'hff;
-
-always @ (posedge cpu_clk) begin
-	if (init != 0) begin
-		ram[init][23:16] <= init;
-		ram[init][15:0] <= init;
-		ram[init][7:0] <= init;
-		init <= init - 8'd1;
-	end
-end
+//reg [7:0] init = 8'hff;
+//
+//always @ (posedge cpu_clk) begin
+//	if (init != 0) begin
+//		ram[init][23:16] <= init;
+//		ram[init][15:0] <= init;
+//		ram[init][7:0] <= init;
+//		init <= init - 8'd1;
+//	end
+//end
 
 endmodule
