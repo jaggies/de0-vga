@@ -118,8 +118,8 @@ module hex2vid(
 			7'h3a: fontLine <= 8'b00001100;
 			7'h3b: fontLine <= 8'b00011000;
 			7'h3c: fontLine <= 8'b00110000;
-			7'h3d: fontLine <= 8'b00110000;
-			7'h3e: fontLine <= 8'b01100000;
+			7'h3d: fontLine <= 8'b01100000;
+			7'h3e: fontLine <= 8'b11000000;
 			7'h3f: fontLine <= 8'b11000000;
 			
 			7'h40: fontLine <= 8'b00000000;
@@ -137,7 +137,7 @@ module hex2vid(
 			7'h4b: fontLine <= 8'b11000110;
 			7'h4c: fontLine <= 8'b01111110;
 			7'h4d: fontLine <= 8'b00000110;
-			7'h4e: fontLine <= 8'b11000110;
+			7'h4e: fontLine <= 8'b00000110;
 			7'h4f: fontLine <= 8'b01111100;
 			
 			7'h50: fontLine <= 8'b00000000;
