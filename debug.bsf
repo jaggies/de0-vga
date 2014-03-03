@@ -20,9 +20,9 @@ applicable agreement for further details.
 */
 (header "symbol" (version "1.1"))
 (symbol
-	(rect 16 16 272 192)
+	(rect 16 16 272 256)
 	(text "debug" (rect 5 0 28 12)(font "Arial" ))
-	(text "inst" (rect 8 160 20 172)(font "Arial" ))
+	(text "inst" (rect 8 224 20 236)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -78,6 +78,34 @@ applicable agreement for further details.
 		(text "data3[DATA3_WIDTH-1..0]" (rect 0 0 115 12)(font "Arial" ))
 		(text "data3[DATA3_WIDTH-1..0]" (rect 21 139 136 151)(font "Arial" ))
 		(line (pt 0 144)(pt 16 144)(line_width 3))
+	)
+	(port
+		(pt 0 160)
+		(input)
+		(text "data4[DATA4_WIDTH-1..0]" (rect 0 0 118 12)(font "Arial" ))
+		(text "data4[DATA4_WIDTH-1..0]" (rect 21 155 139 167)(font "Arial" ))
+		(line (pt 0 160)(pt 16 160)(line_width 3))
+	)
+	(port
+		(pt 0 176)
+		(input)
+		(text "data5[DATA5_WIDTH-1..0]" (rect 0 0 115 12)(font "Arial" ))
+		(text "data5[DATA5_WIDTH-1..0]" (rect 21 171 136 183)(font "Arial" ))
+		(line (pt 0 176)(pt 16 176)(line_width 3))
+	)
+	(port
+		(pt 0 192)
+		(input)
+		(text "data6[DATA6_WIDTH-1..0]" (rect 0 0 115 12)(font "Arial" ))
+		(text "data6[DATA6_WIDTH-1..0]" (rect 21 187 136 199)(font "Arial" ))
+		(line (pt 0 192)(pt 16 192)(line_width 3))
+	)
+	(port
+		(pt 0 208)
+		(input)
+		(text "data7[DATA7_WIDTH-1..0]" (rect 0 0 115 12)(font "Arial" ))
+		(text "data7[DATA7_WIDTH-1..0]" (rect 21 203 136 215)(font "Arial" ))
+		(line (pt 0 208)(pt 16 208)(line_width 3))
 	)
 	(port
 		(pt 256 32)
@@ -146,8 +174,68 @@ applicable agreement for further details.
 		"0"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA4_WIDTH"
+		"8"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA4_X"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA4_Y"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA5_WIDTH"
+		"8"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA5_X"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA5_Y"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA6_WIDTH"
+		"8"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA6_X"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA6_Y"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA7_WIDTH"
+		"8"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA7_X"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"DATA7_Y"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
 	(drawing
-		(rectangle (rect 16 16 240 160)(line_width 1))
+		(rectangle (rect 16 16 240 224)(line_width 1))
 	)
 	(annotation_block (parameter)(rect 272 -64 372 16))
 )

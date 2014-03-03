@@ -78,7 +78,7 @@ module vgaBlock(
 		.newFrame(vsync),
 		.red(frameRed),
 		.grn(frameGrn),
-		.blu(frameBlu),
+		.blu(frameBlu)
 		);
 		
 	vgaTiming timing(
