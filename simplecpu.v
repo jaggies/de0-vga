@@ -64,12 +64,11 @@ reg [4:0] i; // for reset
 reg [REG_WIDTH-1:0] cpu_data; // word for current write cycle
 reg [ADDR_WIDTH-1:0] cpu_addr;
 integer more; // number of iterations to write a value
-wire isStackOperation;
 
 assign cpu_addr_out = cpu_addr;
-assign cpu_data_out = cpu_write ? (more == 0 ? cpu_data[15:0] : cpu_data[31:16]) : {DATA_WIDTH{1'bZ}};
+// TODO: This works, but is backwards. 'more' may be offset by 1 cycle in the state machine
+assign cpu_data_out = cpu_write ? (more ? cpu_data[15:0] : cpu_data[31:16]) : {DATA_WIDTH{1'bZ}};
 assign status = {3'b0, carry, zero, lt, gt, eq};
-assign isStackOperation = opCode == PUSH || opCode == POP;
 
 // Debugging
 assign _r0 = REGS[0];
@@ -230,9 +229,9 @@ always @ (posedge cpu_clk) begin
 				end
 				PUSH: begin
 					cpu_data <= REGS[dstReg];
-					cpu_addr <= REGS[SP][ADDR_WIDTH-1:0];
+					cpu_addr <= REGS[SP][ADDR_WIDTH-1:0] - 32'd4;
 					REGS[PC] <= REGS[PC] + 32'd1;
-					REGS[SP] <= REGS[SP] - 24'd4; // stack grows downward
+					REGS[SP] <= REGS[SP] - 32'd4; // stack grows downward
 					more <= 1'b1; // always a 32-bit operation
 					cpu_ds <= 2'b11; // both lanes
 					cpu_write <= 1'b1;
@@ -241,7 +240,7 @@ always @ (posedge cpu_clk) begin
 				POP: begin
 					cpu_addr <= REGS[SP][ADDR_WIDTH-1:0];
 					REGS[PC] <= REGS[PC] + 32'd1;
-					REGS[SP] <= REGS[SP] + 24'd4;
+					REGS[SP] <= REGS[SP] + 32'd4;
 					more <= 1'b1; // always a 32-bit operation
 					cpu_ds <= 2'b11; // both lanes
 					cpu_read <= 1'b1;
@@ -267,7 +266,7 @@ always @ (posedge cpu_clk) begin
 				// Reads upper half of register - big endian
 				REGS[dstReg][31:16] <= cpu_data_in;
 				more <= more - 1'b1;
-				cpu_addr <= cpu_addr + (isStackOperation ? 24'd2 : -24'd2);
+				cpu_addr <= cpu_addr + 24'd2;
 			end else begin
 				REGS[dstReg][15:0] <= cpu_data_in;
 				state <= FETCH;
@@ -277,7 +276,7 @@ always @ (posedge cpu_clk) begin
 			// Write data automatically multiplexed by above assign to cpu_data_out
 			if (more) begin
 				cpu_write <= 1'b0;
-				cpu_addr <= cpu_addr + (isStackOperation ? -24'd2 : 24'd2);
+				cpu_addr <= cpu_addr + 24'd2;
 				more <= more - 1'b1;
 			end else begin
 				cpu_write <= 1'b1;
