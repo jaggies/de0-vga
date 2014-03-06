@@ -4,7 +4,7 @@ module simpleCpu(
 	input wire cpu_clk,
 	input [DATA_WIDTH-1:0] cpu_data_in,
 	output wire [DATA_WIDTH-1:0] cpu_data_out,
-	output reg [ADDR_WIDTH-1:0] cpu_addr,
+	output wire [ADDR_WIDTH-1:0] cpu_addr_out,
 	output reg [1:0] cpu_ds,
 	output reg cpu_read,
 	output reg cpu_write,
@@ -49,7 +49,7 @@ wire [3:0] dstReg = instr[26:24];
 wire [3:0] srcReg = instr[23:21];
 wire [23:0] data24 = instr[23:0];
 wire [15:0] data16 = instr[15:0];
-wire [2:0] opSize = instr[23:21]; // only valid for LOAD/STORE
+wire [2:0] opSize = instr[20:18]; // only valid for LOAD/STORE
 
 // opMask - for load/store will be mapped
 localparam SIZE_8  = 3'b000;
@@ -62,9 +62,11 @@ reg [INSTR_WIDTH-1:0] instr; // current instruction
 reg carry, zero, lt, gt, eq;
 reg [4:0] i; // for reset
 reg [REG_WIDTH-1:0] cpu_data; // word for current write cycle
+reg [ADDR_WIDTH-1:0] cpu_addr;
 integer more; // number of iterations to write a value
 wire isStackOperation;
 
+assign cpu_addr_out = cpu_addr;
 assign cpu_data_out = cpu_write ? (more == 0 ? cpu_data[15:0] : cpu_data[31:16]) : {DATA_WIDTH{1'bZ}};
 assign status = {3'b0, carry, zero, lt, gt, eq};
 assign isStackOperation = opCode == PUSH || opCode == POP;
@@ -126,27 +128,31 @@ always @ (posedge cpu_clk) begin
 		end
 	end else case (state)
 		FETCH: begin
-			cpu_read = 1'b0;
+			cpu_read = 1'b0; // TODO: fetch from external RAM
 			cpu_write = 1'b0;
+			cpu_ds <= 2'd0;
 			// TODO: fetch from memory (instr <= mem[PC])
 			case (REGS[PC][7:0])
 				'h00 : instr <= {MOVIU, R0, 8'h00, 16'h0000}; // address
 				'h01 : instr <= {MOVIU, R1, 8'h00, 16'h0000}; // data
 				'h02 : instr <= {MOVIU, R3, 8'h00, 16'h0100}; // count = 0x1000000 (16MB)
 				'h03 : instr <= {MOVIU, SP, 8'h00, 16'h0000};
-				'h04 : instr <= {ADDI, SP, 24'h100}; // Stack starts at 0x100
-				// TODO: One of these appears to be clobbering R1
-				'h05 : instr <= {STORE,(R0), R1, SIZE_32, 18'h0};
-				'h06 : instr <= {LOAD,  R2, (R0), SIZE_32, 18'h0};
+				'h04 : instr <= {ADDI, SP, 24'h80}; // Stack starts at 0x80
+				'h05 : instr <= {STORE,(R0), R1, SIZE_16, 18'h0};
+				'h06 : instr <= {LOAD,  R2, (R0), SIZE_16, 18'h0};
 				'h07 : instr <= {ADDI,  R0, 24'sh2}; // +2 for 16-bit word address
 				'h08 : instr <= {ADDI,  R1, 24'sh1};
 				'h09 : instr <= {CMP, R0, R3, 21'd0};
 				'h0a : instr <= {JLI, 3'b0, -24'd5};
 				'h0b : instr <= {NOP, 27'd0};
-				'h0c : instr <= {MOVIU, R3, 24'h123456};
-				'h0d : instr <= {PUSH, R3, 24'd0};
+				'h0c : instr <= {MOVIU, R3, 8'h00, 16'h5678};
+				'h0d : instr <= {ADDI, R3, 24'h1234};
 				'h0e : instr <= {SWAP, R3, 24'd0};
-				'h0f : instr <= {HLT, 27'h0};
+				'h0f : instr <= {PUSH, R3, 24'd0};
+				'h10 : instr <= {POP, R4, 24'd0};
+				'h11 : instr <= {STORE, (R5), R3, SIZE_32, 18'h0};
+				'h12 : instr <= {LOAD, R0, (R5), SIZE_32, 18'h0};
+				'h13 : instr <= {HLT, 27'h0};
 				default : instr <= {HLT, 27'h0};
 			endcase
 			state <= DECODE;
@@ -229,6 +235,7 @@ always @ (posedge cpu_clk) begin
 					REGS[SP] <= REGS[SP] - 24'd4; // stack grows downward
 					more <= 1'b1; // always a 32-bit operation
 					cpu_ds <= 2'b11; // both lanes
+					cpu_write <= 1'b1;
 					state <= WRITE;
 				end
 				POP: begin
@@ -237,6 +244,7 @@ always @ (posedge cpu_clk) begin
 					REGS[SP] <= REGS[SP] + 24'd4;
 					more <= 1'b1; // always a 32-bit operation
 					cpu_ds <= 2'b11; // both lanes
+					cpu_read <= 1'b1;
 					state <= READ;
 				end
 				NOP: begin
@@ -263,21 +271,17 @@ always @ (posedge cpu_clk) begin
 			end else begin
 				REGS[dstReg][15:0] <= cpu_data_in;
 				state <= FETCH;
-				cpu_read <= 1'd0;
-				cpu_write <= 1'd0;
-				cpu_ds <= 2'd0;
 			end
 		end
 		WRITE: begin
 			// Write data automatically multiplexed by above assign to cpu_data_out
 			if (more) begin
+				cpu_write <= 1'b0;
 				cpu_addr <= cpu_addr + (isStackOperation ? -24'd2 : 24'd2);
 				more <= more - 1'b1;
 			end else begin
+				cpu_write <= 1'b1;
 				state <= FETCH;
-				cpu_read <= 1'd0;
-				cpu_write <= 1'd0;
-				cpu_ds <= 2'd0;
 			end
 		end
 		HALT: begin

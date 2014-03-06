@@ -54,8 +54,8 @@ applicable agreement for further details.
 	(port
 		(pt 384 48)
 		(output)
-		(text "cpu_addr[ADDR_WIDTH-1..0]" (rect 0 0 128 12)(font "Arial" ))
-		(text "cpu_addr[ADDR_WIDTH-1..0]" (rect 235 43 363 55)(font "Arial" ))
+		(text "cpu_addr_out[ADDR_WIDTH-1..0]" (rect 0 0 146 12)(font "Arial" ))
+		(text "cpu_addr_out[ADDR_WIDTH-1..0]" (rect 217 43 363 55)(font "Arial" ))
 		(line (pt 384 48)(pt 368 48)(line_width 3))
 	)
 	(port
