@@ -63,11 +63,10 @@ reg carry, zero, lt, gt, eq;
 reg [4:0] i; // for reset
 reg [REG_WIDTH-1:0] cpu_data; // word for current write cycle
 reg [ADDR_WIDTH-1:0] cpu_addr;
-integer more; // number of iterations to write a value
+reg access32; // number of iterations to write a value
 
 assign cpu_addr_out = cpu_addr;
-// TODO: This works, but is backwards. 'more' may be offset by 1 cycle in the state machine
-assign cpu_data_out = cpu_write ? (more ? cpu_data[15:0] : cpu_data[31:16]) : {DATA_WIDTH{1'bZ}};
+assign cpu_data_out = cpu_write ? (access32 == 0 ? cpu_data[15:0] : cpu_data[31:16]) : {DATA_WIDTH{1'bZ}};
 assign status = {3'b0, carry, zero, lt, gt, eq};
 
 // Debugging
@@ -106,8 +105,11 @@ localparam HLT 	= 5'h1f; // HALT
 localparam FETCH = 0;
 localparam DECODE = 1;
 localparam READ = 2;
-localparam WRITE = 3;
-localparam HALT = 4; 
+localparam WRITE_HI = 3;
+localparam WRITE_LO = 4;
+localparam READ_HI = 5;
+localparam READ_LO = 6;
+localparam HALT = 7; 
 reg [3:0] state = FETCH;
 
 `define SIGNED24(d) {{8{d[23]}}, d[23:0]}
@@ -127,9 +129,11 @@ always @ (posedge cpu_clk) begin
 		end
 	end else case (state)
 		FETCH: begin
-			cpu_read = 1'b0; // TODO: fetch from external RAM
+			// Erase state variable for safety
+			cpu_read = 1'b0; 
 			cpu_write = 1'b0;
 			cpu_ds <= 2'd0;
+			access32 <= 0;
 			// TODO: fetch from memory (instr <= mem[PC])
 			case (REGS[PC][7:0])
 				'h00 : instr <= {MOVIU, R0, 8'h00, 16'h0000}; // address
@@ -150,7 +154,7 @@ always @ (posedge cpu_clk) begin
 				'h0f : instr <= {PUSH, R3, 24'd0};
 				'h10 : instr <= {POP, R4, 24'd0};
 				'h11 : instr <= {STORE, (R5), R3, SIZE_32, 18'h0};
-				'h12 : instr <= {LOAD, R0, (R5), SIZE_32, 18'h0};
+				'h12 : instr <= {LOAD, R6, (R5), SIZE_32, 18'h0};
 				'h13 : instr <= {HLT, 27'h0};
 				default : instr <= {HLT, 27'h0};
 			endcase
@@ -168,17 +172,17 @@ always @ (posedge cpu_clk) begin
 					cpu_data <= REGS[srcReg];
 					cpu_write <= 1'b1;
 					cpu_ds = 2'b11; // TODO: handle individual bytes
-					more <= opSize == SIZE_32 ? 1'b1 : 1'b0;
 					REGS[PC] <= REGS[PC] + 32'd1;
-					state <= WRITE;
+					access32 <= (opSize == SIZE_32);
+					state <= (opSize == SIZE_32) ? WRITE_HI : WRITE_LO;
 				end
 				LOAD: begin
 					cpu_addr <= REGS[dstReg][ADDR_WIDTH-1:0];
 					cpu_read <= 1'b1;
 					cpu_ds <= 2'b11; // always enable both lanes for read
-					more <= opSize == SIZE_32 ? 1'b1 : 1'b0;
 					REGS[PC] <= REGS[PC] + 32'd1;
-					state <= READ;
+					access32 <= (opSize == SIZE_32);
+					state <= (opSize == SIZE_32) ? READ_HI : READ_LO;
 				end
 				ADDI: begin
 					{carry, REGS[dstReg]} <= {1'b0, REGS[dstReg]} + {1'b0,`SIGNED24(data24)};
@@ -232,19 +236,19 @@ always @ (posedge cpu_clk) begin
 					cpu_addr <= REGS[SP][ADDR_WIDTH-1:0] - 32'd4;
 					REGS[PC] <= REGS[PC] + 32'd1;
 					REGS[SP] <= REGS[SP] - 32'd4; // stack grows downward
-					more <= 1'b1; // always a 32-bit operation
 					cpu_ds <= 2'b11; // both lanes
 					cpu_write <= 1'b1;
-					state <= WRITE;
+					access32 <= 1;
+					state <= WRITE_HI;
 				end
 				POP: begin
 					cpu_addr <= REGS[SP][ADDR_WIDTH-1:0];
 					REGS[PC] <= REGS[PC] + 32'd1;
 					REGS[SP] <= REGS[SP] + 32'd4;
-					more <= 1'b1; // always a 32-bit operation
 					cpu_ds <= 2'b11; // both lanes
 					cpu_read <= 1'b1;
-					state <= READ;
+					access32 <= 1;
+					state <= READ_HI;
 				end
 				NOP: begin
 					REGS[PC] <= REGS[PC] + 32'd1;
@@ -261,27 +265,23 @@ always @ (posedge cpu_clk) begin
 				end
 			endcase
 		end
-		READ: begin
-			if (more) begin
-				// Reads upper half of register - big endian
-				REGS[dstReg][31:16] <= cpu_data_in;
-				more <= more - 1'b1;
-				cpu_addr <= cpu_addr + 24'd2;
-			end else begin
-				REGS[dstReg][15:0] <= cpu_data_in;
-				state <= FETCH;
-			end
+		READ_HI: begin
+			REGS[dstReg][31:16] <= cpu_data_in;
+			cpu_addr <= cpu_addr + 24'd2;
+			access32 <= 0;
+			state <= READ_LO;
 		end
-		WRITE: begin
-			// Write data automatically multiplexed by above assign to cpu_data_out
-			if (more) begin
-				cpu_write <= 1'b0;
-				cpu_addr <= cpu_addr + 24'd2;
-				more <= more - 1'b1;
-			end else begin
-				cpu_write <= 1'b1;
-				state <= FETCH;
-			end
+		READ_LO: begin
+			REGS[dstReg][15:0] <= cpu_data_in;
+			state <= FETCH;
+		end
+		WRITE_HI: begin
+			cpu_addr <= cpu_addr + 24'd2;
+			access32 <= 0;
+			state <= WRITE_LO;
+		end
+		WRITE_LO: begin
+			state <= FETCH;
 		end
 		HALT: begin
 			REGS[PC] <= REGS[PC];

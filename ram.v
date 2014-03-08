@@ -19,7 +19,7 @@ always @ (posedge clk) begin
 		if (ds[0]) mem0[addr] <= dataIn[HALFWIDTH-1:0];
 		if (ds[1]) mem1[addr] <= dataIn[DATA_WIDTH-1:HALFWIDTH];
 	end
-	dataOut <= {mem1[addr], mem0[addr]};
+	dataOut <= oe ? {mem1[addr], mem0[addr]} : {DATA_WIDTH{1'bZ}};
 end
 
 endmodule
