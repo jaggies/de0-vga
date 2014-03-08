@@ -1,4 +1,4 @@
-module simpleCpu(
+module cpu1632(
 	// Basic CPU signals
 	input wire reset,
 	input wire cpu_clk,

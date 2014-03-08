@@ -122,24 +122,6 @@ set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to VGA_GRN[7]
 set_instance_assignment -name CURRENT_STRENGTH_NEW 12MA -to VGA_RED[7]
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
-set_global_assignment -name BDF_FILE vga.bdf
-set_global_assignment -name VERILOG_FILE mode.v
-set_global_assignment -name VERILOG_FILE lut256.v
-set_global_assignment -name SDC_FILE vga.sdc
-set_global_assignment -name VERILOG_FILE sdram.v
-set_global_assignment -name VERILOG_FILE videomux.v
-set_global_assignment -name VERILOG_FILE vgaBlock.v
-set_global_assignment -name VERILOG_FILE vgaMemory.v
-set_global_assignment -name VERILOG_FILE vgaModes.v
-set_global_assignment -name VERILOG_FILE vgaSync.v
-set_global_assignment -name VERILOG_FILE vgaTest.v
-set_global_assignment -name VERILOG_FILE vgaTiming.v
-set_global_assignment -name VERILOG_FILE vgaText.v
-set_global_assignment -name VERILOG_FILE debug.v
-set_global_assignment -name VERILOG_FILE font8x16.v
-set_global_assignment -name VERILOG_FILE font16x16.v
-set_global_assignment -name VERILOG_FILE hex2vid.v
-set_global_assignment -name QIP_FILE pll.qip
 set_location_assignment PIN_L4 -to sd_addr[12]
 set_location_assignment PIN_N1 -to sd_addr[11]
 set_location_assignment PIN_N2 -to sd_addr[10]
@@ -177,6 +159,25 @@ set_location_assignment PIN_T5 -to sd_dqm[1]
 set_location_assignment PIN_R6 -to sd_dqm[0]
 set_location_assignment PIN_L2 -to sd_ras
 set_location_assignment PIN_C2 -to sd_we
+set_global_assignment -name VERILOG_FILE cpu/cpu.v
+set_global_assignment -name BDF_FILE vga.bdf
+set_global_assignment -name VERILOG_FILE mode.v
+set_global_assignment -name VERILOG_FILE lut256.v
+set_global_assignment -name SDC_FILE vga.sdc
+set_global_assignment -name VERILOG_FILE sdram.v
+set_global_assignment -name VERILOG_FILE videomux.v
+set_global_assignment -name VERILOG_FILE vgaBlock.v
+set_global_assignment -name VERILOG_FILE vgaMemory.v
+set_global_assignment -name VERILOG_FILE vgaModes.v
+set_global_assignment -name VERILOG_FILE vgaSync.v
+set_global_assignment -name VERILOG_FILE vgaTest.v
+set_global_assignment -name VERILOG_FILE vgaTiming.v
+set_global_assignment -name VERILOG_FILE vgaText.v
+set_global_assignment -name VERILOG_FILE debug.v
+set_global_assignment -name VERILOG_FILE font8x16.v
+set_global_assignment -name VERILOG_FILE font16x16.v
+set_global_assignment -name VERILOG_FILE hex2vid.v
+set_global_assignment -name QIP_FILE pll.qip
 set_global_assignment -name VERILOG_FILE simplecpu.v
 set_global_assignment -name VERILOG_FILE ram.v
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
