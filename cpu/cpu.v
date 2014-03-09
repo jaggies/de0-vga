@@ -99,6 +99,8 @@ localparam RSR		= 5'h0f; // RSR Rx : pc <= Rx
 localparam PUSH	= 5'h10; // PUSH Rx : (sp) <= Rx, sp <= sp - 4
 localparam POP		= 5'h11; // POP Rx : Rx < (sp), sp <= sp + 4
 localparam SWAP	= 5'h12; // SWAP Rx : Rx[15:0] <=> Rx[31:16]
+localparam MULT   = 5'h13; // MULT Rx,Ry : Rx:Ry <= Rx * Ry
+localparam MOV    = 5'h14; // MOV Rx, Ry : Ry <= Rx
 localparam HLT 	= 5'h1f; // HALT
 
 // States
@@ -136,10 +138,10 @@ always @ (posedge cpu_clk) begin
 			access32 <= 0;
 			// TODO: fetch from memory (instr <= mem[PC])
 			case (REGS[PC][7:0])
-				'h00 : instr <= {MOVIU, R0, 8'h00, 16'h0000}; // address
-				'h01 : instr <= {MOVIU, R1, 8'h00, 16'h0000}; // data
-				'h02 : instr <= {MOVIU, R3, 8'h00, 16'h0100}; // count = 0x1000000 (16MB)
-				'h03 : instr <= {MOVIU, SP, 8'h00, 16'h0000};
+				'h00 : instr <= {MOVIU, R0, 24'h00_0000}; // address
+				'h01 : instr <= {MOVIU, R1, 24'h00_0000}; // data
+				'h02 : instr <= {MOVIU, R3, 24'h00_0100}; // count = 0x1000000 (16MB)
+				'h03 : instr <= {MOVIU, SP, 24'h00_0000};
 				'h04 : instr <= {ADDI, SP, 24'h80}; // Stack starts at 0x80
 				'h05 : instr <= {STORE,(R0), R1, SIZE_16, 18'h0};
 				'h06 : instr <= {LOAD,  R2, (R0), SIZE_16, 18'h0};
@@ -155,13 +157,22 @@ always @ (posedge cpu_clk) begin
 				'h10 : instr <= {POP, R4, 24'd0};
 				'h11 : instr <= {STORE, (R5), R3, SIZE_32, 18'h0};
 				'h12 : instr <= {LOAD, R6, (R5), SIZE_32, 18'h0};
-				'h13 : instr <= {HLT, 27'h0};
+				'h13 : instr <= {MOVIU, R0, 24'h0};
+				'h14 : instr <= {MOV, R1, R0, 21'h0};
+				'h15 : instr <= {ADDIU, R0, 24'h123456};
+				'h16 : instr <= {ADDIU, R1, 24'h876543};
+				'h17 : instr <= {MULT, R0, R1, 21'd0};
 				default : instr <= {HLT, 27'h0};
 			endcase
 			state <= DECODE;
 		end
 		DECODE: begin
 			case (opCode)
+				MOV : begin
+					REGS[dstReg] <= REGS[srcReg];
+					REGS[PC] <= REGS[PC] + 32'd1;
+					state <= FETCH;
+				end
 				MOVIU: begin 
 					REGS[dstReg] <= { data16, 16'h0000 };
 					REGS[PC] <= REGS[PC] + 32'd1;
@@ -201,6 +212,11 @@ always @ (posedge cpu_clk) begin
 				end
 				OR: begin
 					REGS[dstReg] <= REGS[dstReg] | REGS[srcReg];
+					REGS[PC] <= REGS[PC] + 32'd1;
+					state <= FETCH;
+				end
+				MULT: begin
+					{REGS[dstReg], REGS[srcReg]} <= {32'd0, REGS[dstReg]} * {32'd0, REGS[srcReg]};
 					REGS[PC] <= REGS[PC] + 32'd1;
 					state <= FETCH;
 				end
