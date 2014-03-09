@@ -34,23 +34,29 @@ module vgaModes(mode, hpix, hstart, hend, htotal, vpix, vstart, vend, vtotal);
 		vpix<=12'd1024; vstart<=12'd1027; vend<=12'd1063; vtotal<=12'd1066;
 	    end
 
-		 3'd5: begin
+		3'd5: begin
 		// "1920x1080@60" 148.5MHz 1920 1960 2016 2200 1080 1082 1088 1125
 		hpix<=12'd1920; hstart<=12'd1960; hend<=12'd2016; htotal<=12'd2200;
 		vpix<=12'd1080; vstart<=12'd1082; vend<=12'd1088; vtotal<=12'd1125;
 	    end
-		 
-		3'd7: begin
-		// Test
-		hpix<=12'd15; hstart<=12'd19; hend<=12'd23; htotal<=12'd27;
-		vpix<=12'd15; vstart<=12'd19; vend<=12'd23; vtotal<=12'd27;
+
+		3'd6: begin
+		// "1920x1200@60" 154.0MHz 1920 1968 2000 2080 1200 1203 1209 1235
+		hpix<=12'd1920; hstart<=12'd1968; hend<=12'd2000; htotal<=12'd2080;
+		vpix<=12'd1200; vstart<=12'd1203; vend<=12'd1209; vtotal<=12'd1235;
 		end
 
-	    default: begin
-		// 800x600@75Hz 50.0MHz
-		hpix<=12'd800;  hstart<=12'd840;  hend<=12'd968;  htotal<=12'd1056;
-		vpix<=12'd600;  vstart<=12'd601;  vend<=12'd605;  vtotal<=12'd628;
-	    end
+		3'd7: begin
+		// "2560x1600@60" 268.0MHz
+		hpix<=12'd2560; hstart<=12'd2608; hend<=12'd2640; htotal<=12'd2720;
+		vpix<=12'd1600; vstart<=12'd1603; vend<=12'd1609; vtotal<=12'd1646;
+		end
+
+//		3'd7: begin
+//		// Test
+//		hpix<=12'd15; hstart<=12'd19; hend<=12'd23; htotal<=12'd27;
+//		vpix<=12'd15; vstart<=12'd19; vend<=12'd23; vtotal<=12'd27;
+//		end
 	endcase
 	end
 endmodule
