@@ -37,6 +37,7 @@ module vgaBlock(
 	parameter VGA_MODE = 5;
 	parameter ADDR_SIZE = 24;
 	parameter WORD_SIZE = 16;
+	parameter ZOOM_SIZE = 8; // number of zoom bits
 
 	localparam [COLOR_DEPTH-1:0] COLOR_BLACK = {COLOR_DEPTH{1'b0}};
 	localparam [COLOR_DEPTH-1:0] COLOR_WHITE = {COLOR_DEPTH{1'b1}};
@@ -47,6 +48,8 @@ module vgaBlock(
 	// TODO: Make these CPU-accessible registers
 	wire [11:0] hpix, hstart, hend, htotal;
 	wire [11:0] vpix, vstart, vend, vtotal;
+	reg [ZOOM_SIZE-1:0] hzoom = 8'hff;
+	reg [ZOOM_SIZE-1:0] vzoom = 8'hff;
 
 	reg visible; // synchronous version of visibility
 	wire visible_w;
@@ -55,6 +58,17 @@ module vgaBlock(
 	defparam mem.COLOR_DEPTH = COLOR_DEPTH;
 	defparam mem.ADDR_SIZE = ADDR_SIZE;
 	defparam mem.WORD_SIZE = WORD_SIZE;
+
+	always @(posedge vsync) begin
+		reg [ZOOM_SIZE-1:0] zincr = 1;
+		if (hzoom == 0) zincr = 8'b1;
+		else if (hzoom == 8'hff) zincr = -8'b1;
+		if (test > 0) begin
+			hzoom <= hzoom + zincr;
+			vzoom <= vzoom + zincr;
+		end
+	end
+
 	vgaMemory mem(
 		.reset(reset),
 		.dotclk(dotclk),
@@ -84,6 +98,8 @@ module vgaBlock(
 	vgaTiming timing(
 		.dotclk(dotclk), 
 		.reset(reset),
+		.hzoom(hzoom),
+		.vzoom(vzoom),
 		.hpix(hpix),
 		.hstart(hstart),
 		.hend(hend),
@@ -112,6 +128,7 @@ module vgaBlock(
 		.rasterY(y),
 		.videoOut(textOverlay));
 
+	// This should be replaced with register storage. Right now it's used to declare modelines...
 	vgaModes	vgaMode(
 		.mode(VGA_MODE),
 		.hpix(hpix),
