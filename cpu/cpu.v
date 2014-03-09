@@ -233,7 +233,7 @@ always @ (posedge cpu_clk) begin
 				end
 				PUSH: begin
 					cpu_data <= REGS[dstReg];
-					cpu_addr <= REGS[SP][ADDR_WIDTH-1:0] - 32'd4;
+					cpu_addr <= REGS[SP][ADDR_WIDTH-1:0] - 24'd4;
 					REGS[PC] <= REGS[PC] + 32'd1;
 					REGS[SP] <= REGS[SP] - 32'd4; // stack grows downward
 					cpu_ds <= 2'b11; // both lanes
