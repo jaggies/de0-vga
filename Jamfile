@@ -1,0 +1,21 @@
+SubDir TOP ;
+
+VerilogMain vgasim : $(COMMON)
+	debug.v
+	mode.v
+	ram.v
+	sdram.v
+	cpu/cpu.v
+	vga/font16x16.v
+	vga/font8x16.v
+	vga/hex2vid.v
+	vga/lut256.v
+	vga/vgaBlock.v
+	vga/vgaMemory.v
+	vga/vgaModes.v
+	#vga/vgaMux.v
+	vga/vgaSync.v
+	vga/vgaTest.v
+	vga/vgaText.v
+	vga/vgaTiming.v
+	;

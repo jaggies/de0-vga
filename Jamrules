@@ -1,0 +1,14 @@
+VERILOG = iverilog ;
+VVP = vvp ;
+
+rule VerilogMain
+{
+        Depends $(<) : $(>) ;
+        Depends all : $(<) ;
+        Clean clean : $(<) $(<).log ;
+}
+
+actions VerilogMain
+{
+        $(VERILOG) -o$(<) $(>)
+}

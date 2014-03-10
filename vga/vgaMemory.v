@@ -33,7 +33,7 @@ parameter ADDR_SIZE = 24;
 parameter WORD_SIZE = 16;
 parameter COLOR_DEPTH = 8;
 
-parameter FRAME_BASE = 24'h00000000;
+parameter FRAME_BASE = 24'h000000;
 localparam FRAME_END = FRAME_BASE + 8192*1024;
 
 parameter LUT_BASE = FRAME_END;

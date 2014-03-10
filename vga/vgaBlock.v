@@ -34,7 +34,7 @@ module vgaBlock(
 	input [3:0] test
 );
 	parameter COLOR_DEPTH = 8;
-	parameter VGA_MODE = 5;
+	parameter [2:0] VGA_MODE = 3'd5;
 	parameter ADDR_SIZE = 24;
 	parameter WORD_SIZE = 16;
 	parameter ZOOM_SIZE = 8; // number of zoom bits
@@ -59,8 +59,8 @@ module vgaBlock(
 	defparam mem.ADDR_SIZE = ADDR_SIZE;
 	defparam mem.WORD_SIZE = WORD_SIZE;
 
+	reg [ZOOM_SIZE-1:0] zincr = 1;
 	always @(posedge vsync) begin
-		reg [ZOOM_SIZE-1:0] zincr = 1;
 		if (hzoom == 0) zincr = 8'b1;
 		else if (hzoom == 8'hff) zincr = -8'b1;
 		if (test > 0) begin
