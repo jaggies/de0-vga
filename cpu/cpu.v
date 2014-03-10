@@ -66,7 +66,7 @@ reg [ADDR_WIDTH-1:0] cpu_addr;
 reg access32; // number of iterations to write a value
 
 assign cpu_addr_out = cpu_addr;
-assign cpu_data_out = cpu_write ? (access32 == 0 ? cpu_data[15:0] : cpu_data[31:16]) : {DATA_WIDTH{1'bZ}};
+assign cpu_data_out = cpu_write ? (access32 ? cpu_data[15:0] : cpu_data[31:16]) : {DATA_WIDTH{1'bZ}};
 assign status = {3'b0, carry, zero, lt, gt, eq};
 
 // Debugging
@@ -157,11 +157,11 @@ always @ (posedge cpu_clk) begin
 				'h10 : instr <= {POP, R4, 24'd0};
 				'h11 : instr <= {STORE, (R5), R3, SIZE_32, 18'h0};
 				'h12 : instr <= {LOAD, R6, (R5), SIZE_32, 18'h0};
-				'h13 : instr <= {MOVIU, R0, 24'h0};
-				'h14 : instr <= {MOV, R1, R0, 21'h0};
-				'h15 : instr <= {ADDIU, R0, 24'h123456};
-				'h16 : instr <= {ADDIU, R1, 24'h876543};
-				'h17 : instr <= {MULT, R0, R1, 21'd0};
+//				'h13 : instr <= {MOVIU, R0, 24'h0};
+//				'h14 : instr <= {MOV, R1, R0, 21'h0};
+//				'h15 : instr <= {ADDIU, R0, 24'h123456};
+//				'h16 : instr <= {ADDIU, R1, 24'h876543};
+//				'h17 : instr <= {MULT, R0, R1, 21'd0};
 				default : instr <= {HLT, 27'h0};
 			endcase
 			state <= DECODE;
@@ -181,18 +181,12 @@ always @ (posedge cpu_clk) begin
 				STORE: begin
 					cpu_addr <= REGS[dstReg][ADDR_WIDTH-1:0];
 					cpu_data <= REGS[srcReg];
-					cpu_write <= 1'b1;
-					cpu_ds = 2'b11; // TODO: handle individual bytes
 					REGS[PC] <= REGS[PC] + 32'd1;
-					access32 <= (opSize == SIZE_32);
 					state <= (opSize == SIZE_32) ? WRITE_HI : WRITE_LO;
 				end
 				LOAD: begin
 					cpu_addr <= REGS[dstReg][ADDR_WIDTH-1:0];
-					cpu_read <= 1'b1;
-					cpu_ds <= 2'b11; // always enable both lanes for read
 					REGS[PC] <= REGS[PC] + 32'd1;
-					access32 <= (opSize == SIZE_32);
 					state <= (opSize == SIZE_32) ? READ_HI : READ_LO;
 				end
 				ADDI: begin
@@ -252,18 +246,12 @@ always @ (posedge cpu_clk) begin
 					cpu_addr <= REGS[SP][ADDR_WIDTH-1:0] - 24'd4;
 					REGS[PC] <= REGS[PC] + 32'd1;
 					REGS[SP] <= REGS[SP] - 32'd4; // stack grows downward
-					cpu_ds <= 2'b11; // both lanes
-					cpu_write <= 1'b1;
-					access32 <= 1;
 					state <= WRITE_HI;
 				end
 				POP: begin
 					cpu_addr <= REGS[SP][ADDR_WIDTH-1:0];
 					REGS[PC] <= REGS[PC] + 32'd1;
 					REGS[SP] <= REGS[SP] + 32'd4;
-					cpu_ds <= 2'b11; // both lanes
-					cpu_read <= 1'b1;
-					access32 <= 1;
 					state <= READ_HI;
 				end
 				NOP: begin
@@ -282,21 +270,27 @@ always @ (posedge cpu_clk) begin
 			endcase
 		end
 		READ_HI: begin
+			access32 <= 1;
+			cpu_ds <= 2'b11; // both lanes
+			cpu_read <= 1'b1;
 			REGS[dstReg][31:16] <= cpu_data_in;
-			cpu_addr <= cpu_addr + 24'd2;
-			access32 <= 0;
 			state <= READ_LO;
 		end
 		READ_LO: begin
+			access32 <= 0;
+			cpu_addr <= cpu_addr + 24'd2;
 			REGS[dstReg][15:0] <= cpu_data_in;
 			state <= FETCH;
 		end
 		WRITE_HI: begin
-			cpu_addr <= cpu_addr + 24'd2;
-			access32 <= 0;
+			access32 <= 1;
+			cpu_ds <= 2'b11; // both lanes
+			cpu_write <= 1'b1;
 			state <= WRITE_LO;
 		end
 		WRITE_LO: begin
+			access32 <= 0;
+			cpu_addr <= cpu_addr + 24'd2;
 			state <= FETCH;
 		end
 		HALT: begin
