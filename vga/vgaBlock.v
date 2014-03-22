@@ -48,8 +48,8 @@ module vgaBlock(
 	// TODO: Make these CPU-accessible registers
 	wire [11:0] hpix, hstart, hend, htotal;
 	wire [11:0] vpix, vstart, vend, vtotal;
-	reg [ZOOM_SIZE-1:0] hzoom = 8'hff;
-	reg [ZOOM_SIZE-1:0] vzoom = 8'hff;
+	reg [ZOOM_SIZE-1:0] hzoom = 8'h40;
+	reg [ZOOM_SIZE-1:0] vzoom = 8'h40;
 
 	reg visible; // synchronous version of visibility
 	wire visible_w;
