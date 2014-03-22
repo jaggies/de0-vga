@@ -5,9 +5,9 @@ module cpu1632(
 	input [DATA_WIDTH-1:0] cpu_data_in,
 	output wire [DATA_WIDTH-1:0] cpu_data_out,
 	output wire [ADDR_WIDTH-1:0] cpu_addr_out,
-	output reg [1:0] cpu_ds,
-	output reg cpu_read,
-	output reg cpu_write,
+	output wire [1:0] cpu_ds,
+	output wire cpu_read,
+	output wire cpu_write,
 	
 	// For debugging purposes. TODO: Remove these someday...
 	output [REG_WIDTH-1:0] _r0,
@@ -47,6 +47,7 @@ localparam PC = R7;
 wire [4:0] opCode = instr[31:27];
 wire [3:0] dstReg = instr[26:24];
 wire [3:0] srcReg = instr[23:21];
+wire [26:0] data27 = instr[26:0];
 wire [23:0] data24 = instr[23:0];
 wire [15:0] data16 = instr[15:0];
 wire [2:0] opSize = instr[20:18]; // only valid for LOAD/STORE
@@ -61,12 +62,13 @@ reg [REG_WIDTH-1:0] REGS [GP_NREGS-1:0];
 reg [INSTR_WIDTH-1:0] instr; // current instruction
 reg carry, zero, lt, gt, eq;
 reg [4:0] i; // for reset
-reg [REG_WIDTH-1:0] cpu_data; // word for current write cycle
-reg [ADDR_WIDTH-1:0] cpu_addr;
 reg access32; // number of iterations to write a value
 
-assign cpu_addr_out = cpu_addr;
-assign cpu_data_out = cpu_write ? (access32 ? cpu_data[15:0] : cpu_data[31:16]) : {DATA_WIDTH{1'bZ}};
+assign cpu_addr_out = (state == READ) ? REGS[srcReg][ADDR_WIDTH-1:0] : REGS[dstReg][ADDR_WIDTH-1:0];
+assign cpu_ds = 2'b11; // TODO
+assign cpu_read = (state == READ);
+assign cpu_write = (state == WRITE);
+assign cpu_data_out = REGS[srcReg][15:0]; // FIXME!!!
 assign status = {3'b0, carry, zero, lt, gt, eq};
 
 // Debugging
@@ -85,14 +87,15 @@ localparam NOP    = 5'h00;
 localparam MOVIU	= 5'h01; // MOVIU Rx, data16 : Rx <= {data16, 16'b0}
 localparam LOAD 	= 5'h02; // LOAD.sz (Rx), Ry : (Rx)[sz] <= Ry[sz]
 localparam STORE  = 5'h03; // STORE.sz Ry, (Rx) : Ry[15:0] <= (Rx)
-localparam ADDI	= 5'h05; // ADDI Rx, data24 : Rx <= Rx + SIGNED(data24)
-localparam ADDIU	= 5'h06; // ADDIU Rx, data24 : Rx <= Rx + UNSIGNED(data24)
-localparam AND    = 5'h07; // AND Rx, Ry : Rx <= Rx & Ry
-localparam OR     = 5'h08; // OR Rx, Ry : Rx <= Rx | Ry
-localparam NOT    = 5'h09; // NOT Rx, Ry : Rx <= ~Ry
-localparam CMP		= 5'h0a; // CMPIU Rx, Ry : {eq,lt,gt} <= Rx cmp Ry
-localparam CMPIU	= 5'h0b; // CMPIU Rx, data24 : eq <= Rx[23:0] == UNSIGNED(data24), lt <= ...
-localparam JLI		= 5'h0c; // JLI data24 : pc <= lt ? pc + SIGNED(sdata24)
+localparam ADDI	= 5'h04; // ADDI Rx, data24 : Rx <= Rx + SIGNED(data24)
+localparam ADDIU	= 5'h05; // ADDIU Rx, data24 : Rx <= Rx + UNSIGNED(data24)
+localparam AND    = 5'h06; // AND Rx, Ry : Rx <= Rx & Ry
+localparam OR     = 5'h07; // OR Rx, Ry : Rx <= Rx | Ry
+localparam NOT    = 5'h08; // NOT Rx, Ry : Rx <= ~Ry
+localparam CMP		= 5'h09; // CMPIU Rx, Ry : {eq,lt,gt} <= Rx cmp Ry
+localparam CMPIU	= 5'h0a; // CMPIU Rx, data24 : eq <= Rx[23:0] == UNSIGNED(data24), lt <= ...
+localparam JL		= 5'h0b; // JL data27 : pc <= lt ? pc + (SIGNED(sdata27) << 4) : pc + 4
+localparam JNE    = 5'h0c; // JNE data27 : pc <= eq ? (pc + 4) : (pc + (SIGNED(sdata27) << 4))
 localparam JR		= 5'h0d; // JR Rx, data24 : pc <= Rx + data24
 localparam JSR		= 5'h0e; // JSR Rx, data24 : Rx <= pc, pc <= pc + SIGNED(data24)
 localparam RSR		= 5'h0f; // RSR Rx : pc <= Rx
@@ -107,14 +110,12 @@ localparam HLT 	= 5'h1f; // HALT
 localparam FETCH = 0;
 localparam DECODE = 1;
 localparam READ = 2;
-localparam WRITE_HI = 3;
-localparam WRITE_LO = 4;
-localparam READ_HI = 5;
-localparam READ_LO = 6;
+localparam WRITE = 3;
 localparam HALT = 7; 
 reg [3:0] state = FETCH;
 
 `define SIGNED24(d) {{8{d[23]}}, d[23:0]}
+`define SIGNED27(d) {{5{d[26]}}, d[26:0]}
 `define UNSIGNED24(d) {{8{1'b0}}, d[23:0]}
 
 always @ (posedge cpu_clk) begin
@@ -131,32 +132,30 @@ always @ (posedge cpu_clk) begin
 		end
 	end else case (state)
 		FETCH: begin
-			// Erase state variable for safety
-			cpu_read = 1'b0; 
-			cpu_write = 1'b0;
-			cpu_ds <= 2'd0;
-			access32 <= 0;
 			// TODO: fetch from memory (instr <= mem[PC])
 			case (REGS[PC][7:0])
 				'h00 : instr <= {MOVIU, R0, 24'h00_0000}; // address
 				'h01 : instr <= {MOVIU, R1, 24'h00_0000}; // data
-				'h02 : instr <= {MOVIU, R3, 24'h00_0100}; // count = 0x1000000 (16MB)
+				'h02 : instr <= {MOVIU, R3, 24'h00_0100}; // count = 0x01000000 (16MB)
 				'h03 : instr <= {MOVIU, SP, 24'h00_0000};
 				'h04 : instr <= {ADDI, SP, 24'h80}; // Stack starts at 0x80
-				'h05 : instr <= {STORE,(R0), R1, SIZE_16, 18'h0};
-				'h06 : instr <= {LOAD,  R2, (R0), SIZE_16, 18'h0};
-				'h07 : instr <= {ADDI,  R0, 24'sh2}; // +2 for 16-bit word address
-				'h08 : instr <= {ADDI,  R1, 24'sh1};
-				'h09 : instr <= {CMP, R0, R3, 21'd0};
-				'h0a : instr <= {JLI, 3'b0, -24'd5};
-				'h0b : instr <= {NOP, 27'd0};
-				'h0c : instr <= {MOVIU, R3, 8'h00, 16'h5678};
-				'h0d : instr <= {ADDI, R3, 24'h1234};
-				'h0e : instr <= {SWAP, R3, 24'd0};
-				'h0f : instr <= {PUSH, R3, 24'd0};
-				'h10 : instr <= {POP, R4, 24'd0};
-				'h11 : instr <= {STORE, (R5), R3, SIZE_32, 18'h0};
-				'h12 : instr <= {LOAD, R6, (R5), SIZE_32, 18'h0};
+				'h05 : instr <= {STORE, (R0), R1, SIZE_16, 18'h0};
+				'h06 : instr <= {NOP, 27'd0};
+				'h07 : instr <= {LOAD,  R2, (R0), SIZE_16, 18'h0};
+				'h08 : instr <= {CMP, R2, R1, 21'd0};
+				'h09 : instr <= {NOP, 27'd0};//{JNE, 27'hc0baad - 27'h09}; // pc < "c0baad" 
+				'h0a : instr <= {ADDI,  R0, 24'sh2}; // +2 for 16-bit word address
+				'h0b : instr <= {ADDI,  R1, 24'sh2};
+				'h0c : instr <= {CMP, R0, R3, 21'd0};
+				'h0d : instr <= {JL, -27'd7};
+				'h0e : instr <= {NOP, 27'd0};
+				'h0f : instr <= {MOVIU, R3, 8'h00, 16'h5678};
+				'h10 : instr <= {ADDI, R3, 24'h1234};
+				'h11 : instr <= {SWAP, R3, 24'd0};
+				'h12 : instr <= {PUSH, R3, 24'd0};
+				'h13 : instr <= {POP, R4, 24'd0};
+				'h14 : instr <= {STORE, (R5), R3, SIZE_32, 18'h0};
+				'h15 : instr <= {LOAD, R6, (R5), SIZE_32, 18'h0};
 //				'h13 : instr <= {MOVIU, R0, 24'h0};
 //				'h14 : instr <= {MOV, R1, R0, 21'h0};
 //				'h15 : instr <= {ADDIU, R0, 24'h123456};
@@ -179,15 +178,12 @@ always @ (posedge cpu_clk) begin
 					state <= FETCH;
 				end
 				STORE: begin
-					cpu_addr <= REGS[dstReg][ADDR_WIDTH-1:0];
-					cpu_data <= REGS[srcReg];
 					REGS[PC] <= REGS[PC] + 32'd1;
-					state <= (opSize == SIZE_32) ? WRITE_HI : WRITE_LO;
+					state <= WRITE;
 				end
 				LOAD: begin
-					cpu_addr <= REGS[dstReg][ADDR_WIDTH-1:0];
 					REGS[PC] <= REGS[PC] + 32'd1;
-					state <= (opSize == SIZE_32) ? READ_HI : READ_LO;
+					state <= READ;
 				end
 				ADDI: begin
 					{carry, REGS[dstReg]} <= {1'b0, REGS[dstReg]} + {1'b0,`SIGNED24(data24)};
@@ -233,26 +229,27 @@ always @ (posedge cpu_clk) begin
 					REGS[PC] <= REGS[PC] + 32'd1;
 					state <= FETCH;
 				end
-				JLI: begin
-					REGS[PC] <= REGS[PC] + (lt ? `SIGNED24(data24) : (32'd1));
+				JL: begin
+					REGS[PC] <= REGS[PC] + (lt ? `SIGNED27(data27) : (32'd1));
+					state <= FETCH;
+				end
+				JNE: begin
+					REGS[PC] <= REGS[PC] + (!eq ? `SIGNED27(data27) : (32'd1));
 					state <= FETCH;
 				end
 				JR: begin
-					REGS[PC] <= REGS[dstReg] + `SIGNED24(data24);
+					REGS[PC] <= REGS[dstReg] + `SIGNED27(data27);
 					state <= FETCH;
 				end
 				PUSH: begin
-					cpu_data <= REGS[dstReg];
-					cpu_addr <= REGS[SP][ADDR_WIDTH-1:0] - 24'd4;
 					REGS[PC] <= REGS[PC] + 32'd1;
 					REGS[SP] <= REGS[SP] - 32'd4; // stack grows downward
-					state <= WRITE_HI;
+					state <= FETCH;
 				end
 				POP: begin
-					cpu_addr <= REGS[SP][ADDR_WIDTH-1:0];
 					REGS[PC] <= REGS[PC] + 32'd1;
 					REGS[SP] <= REGS[SP] + 32'd4;
-					state <= READ_HI;
+					state <= FETCH;
 				end
 				NOP: begin
 					REGS[PC] <= REGS[PC] + 32'd1;
@@ -269,28 +266,11 @@ always @ (posedge cpu_clk) begin
 				end
 			endcase
 		end
-		READ_HI: begin
-			access32 <= 1;
-			cpu_ds <= 2'b11; // both lanes
-			cpu_read <= 1'b1;
-			REGS[dstReg][31:16] <= cpu_data_in;
-			state <= READ_LO;
-		end
-		READ_LO: begin
-			access32 <= 0;
-			cpu_addr <= cpu_addr + 24'd2;
-			REGS[dstReg][15:0] <= cpu_data_in;
+		READ: begin
+			REGS[dstReg] <= {16'd0, cpu_data_in};
 			state <= FETCH;
 		end
-		WRITE_HI: begin
-			access32 <= 1;
-			cpu_ds <= 2'b11; // both lanes
-			cpu_write <= 1'b1;
-			state <= WRITE_LO;
-		end
-		WRITE_LO: begin
-			access32 <= 0;
-			cpu_addr <= cpu_addr + 24'd2;
+		WRITE: begin
 			state <= FETCH;
 		end
 		HALT: begin

@@ -79,7 +79,7 @@ applicable agreement for further details.
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
 		"ADDR_WIDTH"
-		"10"
+		"8"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(drawing
