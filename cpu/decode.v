@@ -20,7 +20,9 @@ module cpu_decode(
 			dstReg <= instr[26:24];
 			srcReg <= instr[23:21];
 			opSize <= instr[20:18]; // TODO: only defined for LOAD/STORE
-			isAluOp <= _opCode >= AND && _opCode <= DIV || _opCode == ADDI || _opCode == ADDIU;
+			isAluOp <= _opCode >= AND && _opCode <= DIV
+				|| _opCode == ADDI || _opCode == ADDIU
+				|| _opCode == CMPIU || _opCode == SHIFT;
 			isMemReadOp <= _opCode == LOAD || _opCode == POP;
 			isMemWriteOp <= _opCode == STORE || _opCode == PUSH;
 			isImmOp <= _opCode >= MOVIU && _opCode <= SHIFT;
@@ -32,7 +34,7 @@ module cpu_decode(
 				end
 				
 				// Format24: [op][dst][data24]
-				JR, JSR, ADDI: begin
+				JR, JSR, ADDI, SHIFT: begin
 					immData <= `SIGNED24(instr);
 				end
 				ADDIU, CMPIU: begin

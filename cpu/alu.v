@@ -20,10 +20,14 @@ module cpu_alu(
 				SUB:	{carry, aluResultA} <= {1'b0, a} - {1'b0, b};
 				MULT:	{aluResultA, aluResultB} <= a * b; 
 				// DIV:	{ aluResultA, aluResultB } <= a / b;
-				CMP: begin
+				CMP, CMPIU: begin
 					lt <= a < b;
 					gt <= a > b;
 					eq <= a == b;
+				end
+				SHIFT: begin
+					// TODO: implement shift right
+					{carry, aluResultA} <= {1'b0, a} << b[4:0];
 				end
 				default: begin
 					aluResultA <= aluResultA; 
