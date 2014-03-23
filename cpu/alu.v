@@ -1,0 +1,35 @@
+module cpu_alu(
+	input wire clk,
+	input wire en,
+	input wire [OPCODE_WIDTH-1:0] opCode,
+	input wire [REG_WIDTH-1:0] a,
+	input wire [REG_WIDTH-1:0] b,
+	output reg carry, lt, gt, eq,
+	output reg [REG_WIDTH-1:0] aluResultA, aluResultB
+	);
+	`include "defines.v"
+	always @ (posedge clk) begin
+		if (en) begin
+			case (opCode)
+				AND: 	aluResultA <= a & b;
+				OR:	aluResultA <= a | b;
+				XOR:	aluResultA <= a ^ b;
+				NOT:	aluResultA <= ~a;
+				ADD,ADDI,ADDIU:	{carry, aluResultA} <= {1'b0, a} + {1'b0, b};
+				ADC: 	{carry, aluResultA} <= {1'b0, a} + {1'b0, b} + carry;
+				SUB:	{carry, aluResultA} <= {1'b0, a} - {1'b0, b};
+				MULT:	{aluResultA, aluResultB} <= a * b; 
+				// DIV:	{ aluResultA, aluResultB } <= a / b;
+				CMP: begin
+					lt <= a < b;
+					gt <= a > b;
+					eq <= a == b;
+				end
+				default: begin
+					aluResultA <= aluResultA; 
+					aluResultB <= aluResultB;
+				end
+			endcase
+		end
+	end
+endmodule

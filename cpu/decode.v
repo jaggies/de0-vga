@@ -1,0 +1,52 @@
+module cpu_decode(
+	input wire clk,
+	input wire en,
+	input wire [INSTR_WIDTH-1:0] instr,
+	output reg [OPCODE_WIDTH-1:0] opCode,
+	output reg [OP_SRC_WIDTH-1:0] srcReg,
+	output reg [OP_DST_WIDTH-1:0] dstReg,
+	output reg [OP_SIZE_WIDTH-1:0] opSize,
+	output reg isAluOp, isMemReadOp, isMemWriteOp, isImmOp, isRegOp,
+	output reg [REG_WIDTH-1:0] immData
+	);
+	`include "defines.v"
+
+	wire [OPCODE_WIDTH-1:0] _opCode;
+	assign _opCode = instr[31:27];
+	
+	always @ (posedge clk) begin
+		if (en) begin
+			opCode <= _opCode;
+			dstReg <= instr[26:24];
+			srcReg <= instr[23:21];
+			opSize <= instr[20:18]; // TODO: only defined for LOAD/STORE
+			isAluOp <= _opCode >= AND && _opCode <= DIV || _opCode == ADDI || _opCode == ADDIU;
+			isMemReadOp <= _opCode == LOAD || _opCode == POP;
+			isMemWriteOp <= _opCode == STORE || _opCode == PUSH;
+			isImmOp <= _opCode >= MOVIU && _opCode <= SHIFT;
+			isRegOp <= _opCode >= CMP && _opCode <= MOV;
+			case (_opCode)
+				// Format16: [op][dst][src][00][data16]
+				MOVIU: begin
+					immData <= {instr[15:0], 16'd0};
+				end
+				
+				// Format24: [op][dst][data24]
+				JR, JSR, ADDI: begin
+					immData <= `SIGNED24(instr);
+				end
+				ADDIU, CMPIU: begin
+					immData <= `UNSIGNED24(instr);
+				end
+				
+				// Format27: [op][data27]
+				JL, JNE: begin
+					immData <= `SIGNED27(instr);
+				end
+				
+				default: 
+					immData <= 32'hdeadbeef;
+			endcase
+		end
+	end
+endmodule

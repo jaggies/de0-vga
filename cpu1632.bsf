@@ -20,9 +20,9 @@ applicable agreement for further details.
 */
 (header "symbol" (version "1.1"))
 (symbol
-	(rect 16 16 400 320)
+	(rect 16 16 448 288)
 	(text "cpu1632" (rect 5 0 36 12)(font "Arial" ))
-	(text "inst" (rect 8 288 20 300)(font "Arial" ))
+	(text "inst" (rect 8 256 20 268)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -40,122 +40,108 @@ applicable agreement for further details.
 	(port
 		(pt 0 64)
 		(input)
-		(text "cpu_data_in[DATA_WIDTH-1..0]" (rect 0 0 138 12)(font "Arial" ))
-		(text "cpu_data_in[DATA_WIDTH-1..0]" (rect 21 59 159 71)(font "Arial" ))
+		(text "cpu_data_in[DATA_BUS_WIDTH-1..0]" (rect 0 0 162 12)(font "Arial" ))
+		(text "cpu_data_in[DATA_BUS_WIDTH-1..0]" (rect 21 59 183 71)(font "Arial" ))
 		(line (pt 0 64)(pt 16 64)(line_width 3))
 	)
 	(port
-		(pt 384 32)
+		(pt 432 32)
 		(output)
-		(text "cpu_data_out[DATA_WIDTH-1..0]" (rect 0 0 143 12)(font "Arial" ))
-		(text "cpu_data_out[DATA_WIDTH-1..0]" (rect 220 27 363 39)(font "Arial" ))
-		(line (pt 384 32)(pt 368 32)(line_width 3))
+		(text "cpu_data_out[DATA_BUS_WIDTH-1..0]" (rect 0 0 168 12)(font "Arial" ))
+		(text "cpu_data_out[DATA_BUS_WIDTH-1..0]" (rect 243 27 411 39)(font "Arial" ))
+		(line (pt 432 32)(pt 416 32)(line_width 3))
 	)
 	(port
-		(pt 384 48)
+		(pt 432 48)
 		(output)
-		(text "cpu_addr_out[ADDR_WIDTH-1..0]" (rect 0 0 146 12)(font "Arial" ))
-		(text "cpu_addr_out[ADDR_WIDTH-1..0]" (rect 217 43 363 55)(font "Arial" ))
-		(line (pt 384 48)(pt 368 48)(line_width 3))
+		(text "cpu_addr_out[ADDR_BUS_WIDTH-1..0]" (rect 0 0 171 12)(font "Arial" ))
+		(text "cpu_addr_out[ADDR_BUS_WIDTH-1..0]" (rect 240 43 411 55)(font "Arial" ))
+		(line (pt 432 48)(pt 416 48)(line_width 3))
 	)
 	(port
-		(pt 384 64)
+		(pt 432 64)
 		(output)
 		(text "cpu_ds[1..0]" (rect 0 0 48 12)(font "Arial" ))
-		(text "cpu_ds[1..0]" (rect 315 59 363 71)(font "Arial" ))
-		(line (pt 384 64)(pt 368 64)(line_width 3))
+		(text "cpu_ds[1..0]" (rect 363 59 411 71)(font "Arial" ))
+		(line (pt 432 64)(pt 416 64)(line_width 3))
 	)
 	(port
-		(pt 384 80)
+		(pt 432 80)
 		(output)
 		(text "cpu_read" (rect 0 0 37 12)(font "Arial" ))
-		(text "cpu_read" (rect 326 75 363 87)(font "Arial" ))
-		(line (pt 384 80)(pt 368 80)(line_width 1))
+		(text "cpu_read" (rect 374 75 411 87)(font "Arial" ))
+		(line (pt 432 80)(pt 416 80)(line_width 1))
 	)
 	(port
-		(pt 384 96)
+		(pt 432 96)
 		(output)
 		(text "cpu_write" (rect 0 0 37 12)(font "Arial" ))
-		(text "cpu_write" (rect 326 91 363 103)(font "Arial" ))
-		(line (pt 384 96)(pt 368 96)(line_width 1))
+		(text "cpu_write" (rect 374 91 411 103)(font "Arial" ))
+		(line (pt 432 96)(pt 416 96)(line_width 1))
 	)
 	(port
-		(pt 384 112)
+		(pt 432 112)
 		(output)
 		(text "_r0[REG_WIDTH-1..0]" (rect 0 0 96 12)(font "Arial" ))
-		(text "_r0[REG_WIDTH-1..0]" (rect 267 107 363 119)(font "Arial" ))
-		(line (pt 384 112)(pt 368 112)(line_width 3))
+		(text "_r0[REG_WIDTH-1..0]" (rect 315 107 411 119)(font "Arial" ))
+		(line (pt 432 112)(pt 416 112)(line_width 3))
 	)
 	(port
-		(pt 384 128)
+		(pt 432 128)
 		(output)
 		(text "_r1[REG_WIDTH-1..0]" (rect 0 0 95 12)(font "Arial" ))
-		(text "_r1[REG_WIDTH-1..0]" (rect 268 123 363 135)(font "Arial" ))
-		(line (pt 384 128)(pt 368 128)(line_width 3))
+		(text "_r1[REG_WIDTH-1..0]" (rect 316 123 411 135)(font "Arial" ))
+		(line (pt 432 128)(pt 416 128)(line_width 3))
 	)
 	(port
-		(pt 384 144)
+		(pt 432 144)
 		(output)
 		(text "_r2[REG_WIDTH-1..0]" (rect 0 0 96 12)(font "Arial" ))
-		(text "_r2[REG_WIDTH-1..0]" (rect 267 139 363 151)(font "Arial" ))
-		(line (pt 384 144)(pt 368 144)(line_width 3))
+		(text "_r2[REG_WIDTH-1..0]" (rect 315 139 411 151)(font "Arial" ))
+		(line (pt 432 144)(pt 416 144)(line_width 3))
 	)
 	(port
-		(pt 384 160)
+		(pt 432 160)
 		(output)
 		(text "_r3[REG_WIDTH-1..0]" (rect 0 0 96 12)(font "Arial" ))
-		(text "_r3[REG_WIDTH-1..0]" (rect 267 155 363 167)(font "Arial" ))
-		(line (pt 384 160)(pt 368 160)(line_width 3))
+		(text "_r3[REG_WIDTH-1..0]" (rect 315 155 411 167)(font "Arial" ))
+		(line (pt 432 160)(pt 416 160)(line_width 3))
 	)
 	(port
-		(pt 384 176)
+		(pt 432 176)
 		(output)
 		(text "_r4[REG_WIDTH-1..0]" (rect 0 0 97 12)(font "Arial" ))
-		(text "_r4[REG_WIDTH-1..0]" (rect 266 171 363 183)(font "Arial" ))
-		(line (pt 384 176)(pt 368 176)(line_width 3))
+		(text "_r4[REG_WIDTH-1..0]" (rect 314 171 411 183)(font "Arial" ))
+		(line (pt 432 176)(pt 416 176)(line_width 3))
 	)
 	(port
-		(pt 384 192)
+		(pt 432 192)
 		(output)
 		(text "_r5[REG_WIDTH-1..0]" (rect 0 0 96 12)(font "Arial" ))
-		(text "_r5[REG_WIDTH-1..0]" (rect 267 187 363 199)(font "Arial" ))
-		(line (pt 384 192)(pt 368 192)(line_width 3))
+		(text "_r5[REG_WIDTH-1..0]" (rect 315 187 411 199)(font "Arial" ))
+		(line (pt 432 192)(pt 416 192)(line_width 3))
 	)
 	(port
-		(pt 384 208)
+		(pt 432 208)
 		(output)
 		(text "_r6[REG_WIDTH-1..0]" (rect 0 0 96 12)(font "Arial" ))
-		(text "_r6[REG_WIDTH-1..0]" (rect 267 203 363 215)(font "Arial" ))
-		(line (pt 384 208)(pt 368 208)(line_width 3))
+		(text "_r6[REG_WIDTH-1..0]" (rect 315 203 411 215)(font "Arial" ))
+		(line (pt 432 208)(pt 416 208)(line_width 3))
 	)
 	(port
-		(pt 384 224)
+		(pt 432 224)
 		(output)
 		(text "_r7[REG_WIDTH-1..0]" (rect 0 0 96 12)(font "Arial" ))
-		(text "_r7[REG_WIDTH-1..0]" (rect 267 219 363 231)(font "Arial" ))
-		(line (pt 384 224)(pt 368 224)(line_width 3))
-	)
-	(port
-		(pt 384 240)
-		(output)
-		(text "_state[REG_WIDTH-1..0]" (rect 0 0 107 12)(font "Arial" ))
-		(text "_state[REG_WIDTH-1..0]" (rect 256 235 363 247)(font "Arial" ))
-		(line (pt 384 240)(pt 368 240)(line_width 3))
-	)
-	(port
-		(pt 384 256)
-		(output)
-		(text "status[7..0]" (rect 0 0 43 12)(font "Arial" ))
-		(text "status[7..0]" (rect 320 251 363 263)(font "Arial" ))
-		(line (pt 384 256)(pt 368 256)(line_width 3))
+		(text "_r7[REG_WIDTH-1..0]" (rect 315 219 411 231)(font "Arial" ))
+		(line (pt 432 224)(pt 416 224)(line_width 3))
 	)
 	(parameter
-		"DATA_WIDTH"
+		"DATA_BUS_WIDTH"
 		"16"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
-		"ADDR_WIDTH"
+		"ADDR_BUS_WIDTH"
 		"24"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
@@ -164,8 +150,283 @@ applicable agreement for further details.
 		"32"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"OPCODE_WIDTH"
+		"5"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"REG_INDEX_WIDTH"
+		"3"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"OP_SRC_WIDTH"
+		""
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"OP_DST_WIDTH"
+		""
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"OP_SIZE_WIDTH"
+		""
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"GP_NREGS"
+		""
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"INSTR_WIDTH"
+		"32"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"SIZE_8"
+		"000"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"SIZE_16"
+		"001"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"SIZE_32"
+		"010"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"R0"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R1"
+		"1"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R2"
+		"2"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R3"
+		"3"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R4"
+		"4"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R5"
+		"5"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R6"
+		"6"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R7"
+		"7"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"SP"
+		""
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"PC"
+		""
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_RESET"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_FETCH"
+		"1"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_DECODE"
+		"2"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_ALU"
+		"3"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_MEMORY"
+		"4"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_FINALIZE"
+		"5"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_HALT"
+		"6"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_INDEX_WIDTH"
+		"3"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"AND"
+		"00000"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"OR"
+		"00001"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"XOR"
+		"00010"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"NOT"
+		"00011"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"ADD"
+		"00100"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"ADC"
+		"00101"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"SUB"
+		"00110"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"MULT"
+		"00111"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"DIV"
+		"01000"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"CMP"
+		"01001"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"XCHG"
+		"01010"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"MOV"
+		"01011"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"LOAD"
+		"01100"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"STORE"
+		"01101"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"PUSH"
+		"01110"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"POP"
+		"01111"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"MOVIU"
+		"10000"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"ADDI"
+		"10001"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"ADDIU"
+		"10010"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"CMPIU"
+		"10011"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"SHIFT"
+		"10100"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"JL"
+		"10101"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"JNE"
+		"10110"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"JR"
+		"10111"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"JSR"
+		"11000"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"RSR"
+		"11001"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"HLT"
+		"11111"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
 	(drawing
-		(rectangle (rect 16 16 368 288)(line_width 1))
+		(rectangle (rect 16 16 416 256)(line_width 1))
 	)
-	(annotation_block (parameter)(rect 400 -64 500 16))
+	(annotation_block (parameter)(rect 448 -64 548 16))
 )

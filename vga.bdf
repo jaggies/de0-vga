@@ -34,7 +34,6 @@ applicable agreement for further details.
 		(line (pt 117 12)(pt 121 8))
 	)
 	(text "VCC" (rect 136 7 157 17)(font "Arial" (font_size 6)))
-	(annotation_block (location)(rect -304 8 -248 24))
 )
 (pin
 	(input)
@@ -51,7 +50,6 @@ applicable agreement for further details.
 		(line (pt 117 12)(pt 121 8))
 	)
 	(text "VCC" (rect 136 7 157 17)(font "Arial" (font_size 6)))
-	(annotation_block (location)(rect -424 136 -368 152))
 )
 (pin
 	(input)
@@ -68,7 +66,6 @@ applicable agreement for further details.
 		(line (pt 117 12)(pt 121 8))
 	)
 	(text "VCC" (rect 136 7 157 17)(font "Arial" (font_size 6)))
-	(annotation_block (location)(rect -304 368 -248 384))
 )
 (pin
 	(input)
@@ -85,7 +82,6 @@ applicable agreement for further details.
 		(line (pt 117 12)(pt 121 8))
 	)
 	(text "VCC" (rect 136 7 157 17)(font "Arial" (font_size 6)))
-	(annotation_block (location)(rect -304 304 -248 320))
 )
 (pin
 	(output)
@@ -102,7 +98,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 776 392 840 408))
 )
 (pin
 	(output)
@@ -119,7 +114,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 744 136 800 152))
 )
 (pin
 	(output)
@@ -136,7 +130,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 744 152 800 168))
 )
 (pin
 	(output)
@@ -153,7 +146,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 744 88 800 104))
 )
 (pin
 	(output)
@@ -170,7 +162,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 744 104 800 120))
 )
 (pin
 	(output)
@@ -187,7 +178,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 744 120 800 136))
 )
 (pin
 	(output)
@@ -204,7 +194,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 744 184 800 200))
 )
 (pin
 	(output)
@@ -221,7 +210,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 744 200 800 216))
 )
 (pin
 	(output)
@@ -238,7 +226,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 744 216 800 232))
 )
 (pin
 	(output)
@@ -255,7 +242,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 744 232 800 248))
 )
 (pin
 	(output)
@@ -272,7 +258,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 744 248 800 264))
 )
 (pin
 	(output)
@@ -289,7 +274,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 744 264 800 280))
 )
 (pin
 	(output)
@@ -306,7 +290,6 @@ applicable agreement for further details.
 		(line (pt 82 8)(pt 78 12))
 		(line (pt 78 12)(pt 82 8))
 	)
-	(annotation_block (location)(rect 744 280 800 296))
 )
 (pin
 	(output)
@@ -340,7 +323,6 @@ applicable agreement for further details.
 		(line (pt 52 8)(pt 56 12))
 	)
 	(text "VCC" (rect 4 7 25 17)(font "Arial" (font_size 6)))
-	(annotation_block (location)(rect 744 168 800 184))
 )
 (symbol
 	(rect 8 264 152 344)
@@ -357,7 +339,7 @@ applicable agreement for further details.
 		(pt 144 32)
 		(output)
 		(text "out[3..0]" (rect 0 0 40 11)(font "Arial" ))
-		(text "out[3..0]" (rect 90 27 130 38)(font "Arial" ))
+		(text "out[3..0]" (rect 90 27 123 38)(font "Arial" ))
 		(line (pt 144 32)(pt 128 32)(line_width 3))
 	)
 	(drawing
@@ -379,7 +361,7 @@ applicable agreement for further details.
 		(pt 120 32)
 		(output)
 		(text "result[LPM_WIDTH-1..0]" (rect 83 19 221 32)(font "Arial" (font_size 8)))
-		(text "result[]" (rect 83 19 121 32)(font "Arial" (font_size 8)))
+		(text "result[]" (rect 83 19 115 32)(font "Arial" (font_size 8)))
 		(line (pt 71 32)(pt 120 32)(line_width 3))
 	)
 	(parameter
@@ -488,7 +470,7 @@ applicable agreement for further details.
 		(pt 256 32)
 		(output)
 		(text "videoOut" (rect 0 0 46 11)(font "Arial" ))
-		(text "videoOut" (rect 197 27 243 38)(font "Arial" ))
+		(text "videoOut" (rect 197 27 235 38)(font "Arial" ))
 		(line (pt 256 32)(pt 240 32))
 	)
 	(parameter
@@ -666,7 +648,7 @@ applicable agreement for further details.
 		(pt 336 32)
 		(output)
 		(text "dataOut[DATA_WIDTH-1..0]" (rect 0 0 139 11)(font "Arial" ))
-		(text "dataOut[DATA_WIDTH-1..0]" (rect 198 27 337 38)(font "Arial" ))
+		(text "dataOut[DATA_WIDTH-1..0]" (rect 198 27 315 38)(font "Arial" ))
 		(line (pt 336 32)(pt 320 32)(line_width 3))
 	)
 	(parameter
@@ -685,9 +667,9 @@ applicable agreement for further details.
 	(annotation_block (parameter)(rect -104 752 86 791))
 )
 (symbol
-	(rect -144 440 240 744)
+	(rect -256 440 176 712)
 	(text "cpu1632" (rect 5 0 48 11)(font "Arial" ))
-	(text "inst4" (rect 8 288 32 299)(font "Arial" ))
+	(text "inst4" (rect 8 256 32 267)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -705,115 +687,391 @@ applicable agreement for further details.
 	(port
 		(pt 0 64)
 		(input)
-		(text "cpu_data_in[DATA_WIDTH-1..0]" (rect 0 0 160 11)(font "Arial" ))
-		(text "cpu_data_in[DATA_WIDTH-1..0]" (rect 21 59 181 70)(font "Arial" ))
+		(text "cpu_data_in[DATA_BUS_WIDTH-1..0]" (rect 0 0 188 11)(font "Arial" ))
+		(text "cpu_data_in[DATA_BUS_WIDTH-1..0]" (rect 21 59 209 70)(font "Arial" ))
 		(line (pt 0 64)(pt 16 64)(line_width 3))
 	)
 	(port
-		(pt 384 32)
+		(pt 432 32)
 		(output)
-		(text "cpu_data_out[DATA_WIDTH-1..0]" (rect 0 0 166 11)(font "Arial" ))
-		(text "cpu_data_out[DATA_WIDTH-1..0]" (rect 223 27 389 38)(font "Arial" ))
-		(line (pt 384 32)(pt 368 32)(line_width 3))
+		(text "cpu_data_out[DATA_BUS_WIDTH-1..0]" (rect 0 0 195 11)(font "Arial" ))
+		(text "cpu_data_out[DATA_BUS_WIDTH-1..0]" (rect 246 27 411 38)(font "Arial" ))
+		(line (pt 432 32)(pt 416 32)(line_width 3))
 	)
 	(port
-		(pt 384 48)
+		(pt 432 48)
 		(output)
-		(text "cpu_addr_out[ADDR_WIDTH-1..0]" (rect 0 0 168 11)(font "Arial" ))
-		(text "cpu_addr_out[ADDR_WIDTH-1..0]" (rect 221 43 389 54)(font "Arial" ))
-		(line (pt 384 48)(pt 368 48)(line_width 3))
+		(text "cpu_addr_out[ADDR_BUS_WIDTH-1..0]" (rect 0 0 198 11)(font "Arial" ))
+		(text "cpu_addr_out[ADDR_BUS_WIDTH-1..0]" (rect 244 43 411 54)(font "Arial" ))
+		(line (pt 432 48)(pt 416 48)(line_width 3))
 	)
 	(port
-		(pt 384 64)
+		(pt 432 64)
 		(output)
 		(text "cpu_ds[1..0]" (rect 0 0 60 11)(font "Arial" ))
-		(text "cpu_ds[1..0]" (rect 313 59 373 70)(font "Arial" ))
-		(line (pt 384 64)(pt 368 64)(line_width 3))
+		(text "cpu_ds[1..0]" (rect 361 59 411 70)(font "Arial" ))
+		(line (pt 432 64)(pt 416 64)(line_width 3))
 	)
 	(port
-		(pt 384 80)
+		(pt 432 80)
 		(output)
 		(text "cpu_read" (rect 0 0 47 11)(font "Arial" ))
-		(text "cpu_read" (rect 324 75 371 86)(font "Arial" ))
-		(line (pt 384 80)(pt 368 80))
+		(text "cpu_read" (rect 372 75 411 86)(font "Arial" ))
+		(line (pt 432 80)(pt 416 80))
 	)
 	(port
-		(pt 384 96)
+		(pt 432 96)
 		(output)
 		(text "cpu_write" (rect 0 0 48 11)(font "Arial" ))
-		(text "cpu_write" (rect 323 91 371 102)(font "Arial" ))
-		(line (pt 384 96)(pt 368 96))
+		(text "cpu_write" (rect 371 91 411 102)(font "Arial" ))
+		(line (pt 432 96)(pt 416 96))
 	)
 	(port
-		(pt 384 112)
+		(pt 432 112)
 		(output)
 		(text "_r0[REG_WIDTH-1..0]" (rect 0 0 110 11)(font "Arial" ))
-		(text "_r0[REG_WIDTH-1..0]" (rect 270 107 380 118)(font "Arial" ))
-		(line (pt 384 112)(pt 368 112)(line_width 3))
+		(text "_r0[REG_WIDTH-1..0]" (rect 318 107 411 118)(font "Arial" ))
+		(line (pt 432 112)(pt 416 112)(line_width 3))
 	)
 	(port
-		(pt 384 128)
+		(pt 432 128)
 		(output)
 		(text "_r1[REG_WIDTH-1..0]" (rect 0 0 110 11)(font "Arial" ))
-		(text "_r1[REG_WIDTH-1..0]" (rect 270 123 380 134)(font "Arial" ))
-		(line (pt 384 128)(pt 368 128)(line_width 3))
+		(text "_r1[REG_WIDTH-1..0]" (rect 318 123 411 134)(font "Arial" ))
+		(line (pt 432 128)(pt 416 128)(line_width 3))
 	)
 	(port
-		(pt 384 144)
+		(pt 432 144)
 		(output)
 		(text "_r2[REG_WIDTH-1..0]" (rect 0 0 110 11)(font "Arial" ))
-		(text "_r2[REG_WIDTH-1..0]" (rect 270 139 380 150)(font "Arial" ))
-		(line (pt 384 144)(pt 368 144)(line_width 3))
+		(text "_r2[REG_WIDTH-1..0]" (rect 318 139 411 150)(font "Arial" ))
+		(line (pt 432 144)(pt 416 144)(line_width 3))
 	)
 	(port
-		(pt 384 160)
+		(pt 432 160)
 		(output)
 		(text "_r3[REG_WIDTH-1..0]" (rect 0 0 110 11)(font "Arial" ))
-		(text "_r3[REG_WIDTH-1..0]" (rect 270 155 380 166)(font "Arial" ))
-		(line (pt 384 160)(pt 368 160)(line_width 3))
+		(text "_r3[REG_WIDTH-1..0]" (rect 318 155 411 166)(font "Arial" ))
+		(line (pt 432 160)(pt 416 160)(line_width 3))
 	)
 	(port
-		(pt 384 176)
+		(pt 432 176)
 		(output)
 		(text "_r4[REG_WIDTH-1..0]" (rect 0 0 110 11)(font "Arial" ))
-		(text "_r4[REG_WIDTH-1..0]" (rect 270 171 380 182)(font "Arial" ))
-		(line (pt 384 176)(pt 368 176)(line_width 3))
+		(text "_r4[REG_WIDTH-1..0]" (rect 318 171 411 182)(font "Arial" ))
+		(line (pt 432 176)(pt 416 176)(line_width 3))
 	)
 	(port
-		(pt 384 192)
+		(pt 432 192)
 		(output)
 		(text "_r5[REG_WIDTH-1..0]" (rect 0 0 110 11)(font "Arial" ))
-		(text "_r5[REG_WIDTH-1..0]" (rect 270 187 380 198)(font "Arial" ))
-		(line (pt 384 192)(pt 368 192)(line_width 3))
+		(text "_r5[REG_WIDTH-1..0]" (rect 318 187 411 198)(font "Arial" ))
+		(line (pt 432 192)(pt 416 192)(line_width 3))
 	)
 	(port
-		(pt 384 208)
+		(pt 432 208)
 		(output)
 		(text "_r6[REG_WIDTH-1..0]" (rect 0 0 110 11)(font "Arial" ))
-		(text "_r6[REG_WIDTH-1..0]" (rect 270 203 380 214)(font "Arial" ))
-		(line (pt 384 208)(pt 368 208)(line_width 3))
+		(text "_r6[REG_WIDTH-1..0]" (rect 318 203 411 214)(font "Arial" ))
+		(line (pt 432 208)(pt 416 208)(line_width 3))
 	)
 	(port
-		(pt 384 224)
+		(pt 432 224)
 		(output)
 		(text "_r7[REG_WIDTH-1..0]" (rect 0 0 110 11)(font "Arial" ))
-		(text "_r7[REG_WIDTH-1..0]" (rect 270 219 380 230)(font "Arial" ))
-		(line (pt 384 224)(pt 368 224)(line_width 3))
+		(text "_r7[REG_WIDTH-1..0]" (rect 318 219 411 230)(font "Arial" ))
+		(line (pt 432 224)(pt 416 224)(line_width 3))
 	)
-	(port
-		(pt 384 240)
-		(output)
-		(text "_state[REG_WIDTH-1..0]" (rect 0 0 125 11)(font "Arial" ))
-		(text "_state[REG_WIDTH-1..0]" (rect 258 235 383 246)(font "Arial" ))
-		(line (pt 384 240)(pt 368 240)(line_width 3))
-	)
-	(port
-		(pt 384 256)
-		(output)
-		(text "status[7..0]" (rect 0 0 54 11)(font "Arial" ))
-		(text "status[7..0]" (rect 318 251 372 262)(font "Arial" ))
-		(line (pt 384 256)(pt 368 256)(line_width 3))
-	)
+	(parameter
+		"DATA_BUS_WIDTH"
+		"16"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"ADDR_BUS_WIDTH"
+		"24"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"REG_WIDTH"
+		"32"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"OPCODE_WIDTH"
+		"5"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"REG_INDEX_WIDTH"
+		"3"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"OP_SRC_WIDTH"
+		""
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"OP_DST_WIDTH"
+		""
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"OP_SIZE_WIDTH"
+		""
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"GP_NREGS"
+		""
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"INSTR_WIDTH"
+		"32"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"SIZE_8"
+		"000"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"SIZE_16"
+		"001"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"SIZE_32"
+		"010"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"R0"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R1"
+		"1"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R2"
+		"2"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R3"
+		"3"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R4"
+		"4"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R5"
+		"5"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R6"
+		"6"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"R7"
+		"7"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"SP"
+		""
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"PC"
+		""
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_RESET"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_FETCH"
+		"1"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_DECODE"
+		"2"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_ALU"
+		"3"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_MEMORY"
+		"4"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_FINALIZE"
+		"5"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_HALT"
+		"6"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"STATE_INDEX_WIDTH"
+		"3"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"AND"
+		"00000"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"OR"
+		"00001"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"XOR"
+		"00010"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"NOT"
+		"00011"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"ADD"
+		"00100"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"ADC"
+		"00101"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"SUB"
+		"00110"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"MULT"
+		"00111"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"DIV"
+		"01000"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"CMP"
+		"01001"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"XCHG"
+		"01010"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"MOV"
+		"01011"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"LOAD"
+		"01100"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"STORE"
+		"01101"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"PUSH"
+		"01110"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"POP"
+		"01111"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"MOVIU"
+		"10000"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"ADDI"
+		"10001"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"ADDIU"
+		"10010"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"CMPIU"
+		"10011"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"SHIFT"
+		"10100"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"JL"
+		"10101"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"JNE"
+		"10110"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"JR"
+		"10111"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"JSR"
+		"11000"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"RSR"
+		"11001"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"HLT"
+		"11111"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
 	(parameter
 		"DATA_WIDTH"
 		"16"
@@ -824,15 +1082,10 @@ applicable agreement for further details.
 		"24"
 		""
 		(type "PARAMETER_SIGNED_DEC")	)
-	(parameter
-		"REG_WIDTH"
-		"32"
-		""
-		(type "PARAMETER_SIGNED_DEC")	)
 	(drawing
-		(rectangle (rect 16 16 368 288))
+		(rectangle (rect 16 16 416 256))
 	)
-	(annotation_block (parameter)(rect 240 384 432 440))
+	(annotation_block (parameter)(rect -16 384 176 440))
 )
 (symbol
 	(rect 232 16 560 320)
@@ -912,98 +1165,98 @@ applicable agreement for further details.
 		(pt 328 32)
 		(output)
 		(text "x[11..0]" (rect 0 0 36 11)(font "Arial" ))
-		(text "x[11..0]" (rect 277 27 313 38)(font "Arial" ))
+		(text "x[11..0]" (rect 277 27 307 38)(font "Arial" ))
 		(line (pt 328 32)(pt 312 32)(line_width 3))
 	)
 	(port
 		(pt 328 48)
 		(output)
 		(text "y[11..0]" (rect 0 0 36 11)(font "Arial" ))
-		(text "y[11..0]" (rect 277 43 313 54)(font "Arial" ))
+		(text "y[11..0]" (rect 277 43 307 54)(font "Arial" ))
 		(line (pt 328 48)(pt 312 48)(line_width 3))
 	)
 	(port
 		(pt 328 64)
 		(output)
 		(text "red[COLOR_DEPTH-1..0]" (rect 0 0 127 11)(font "Arial" ))
-		(text "red[COLOR_DEPTH-1..0]" (rect 200 59 327 70)(font "Arial" ))
+		(text "red[COLOR_DEPTH-1..0]" (rect 200 59 307 70)(font "Arial" ))
 		(line (pt 328 64)(pt 312 64)(line_width 3))
 	)
 	(port
 		(pt 328 80)
 		(output)
 		(text "grn[COLOR_DEPTH-1..0]" (rect 0 0 127 11)(font "Arial" ))
-		(text "grn[COLOR_DEPTH-1..0]" (rect 200 75 327 86)(font "Arial" ))
+		(text "grn[COLOR_DEPTH-1..0]" (rect 200 75 307 86)(font "Arial" ))
 		(line (pt 328 80)(pt 312 80)(line_width 3))
 	)
 	(port
 		(pt 328 96)
 		(output)
 		(text "blu[COLOR_DEPTH-1..0]" (rect 0 0 126 11)(font "Arial" ))
-		(text "blu[COLOR_DEPTH-1..0]" (rect 201 91 327 102)(font "Arial" ))
+		(text "blu[COLOR_DEPTH-1..0]" (rect 201 91 307 102)(font "Arial" ))
 		(line (pt 328 96)(pt 312 96)(line_width 3))
 	)
 	(port
 		(pt 328 112)
 		(output)
 		(text "hsync" (rect 0 0 30 11)(font "Arial" ))
-		(text "hsync" (rect 282 107 312 118)(font "Arial" ))
+		(text "hsync" (rect 282 107 307 118)(font "Arial" ))
 		(line (pt 328 112)(pt 312 112))
 	)
 	(port
 		(pt 328 128)
 		(output)
 		(text "vsync" (rect 0 0 29 11)(font "Arial" ))
-		(text "vsync" (rect 283 123 312 134)(font "Arial" ))
+		(text "vsync" (rect 283 123 307 134)(font "Arial" ))
 		(line (pt 328 128)(pt 312 128))
 	)
 	(port
 		(pt 328 160)
 		(output)
 		(text "sd_addr[12..0]" (rect 0 0 70 11)(font "Arial" ))
-		(text "sd_addr[12..0]" (rect 248 155 318 166)(font "Arial" ))
+		(text "sd_addr[12..0]" (rect 248 155 307 166)(font "Arial" ))
 		(line (pt 328 160)(pt 312 160)(line_width 3))
 	)
 	(port
 		(pt 328 176)
 		(output)
 		(text "sd_dqm[1..0]" (rect 0 0 63 11)(font "Arial" ))
-		(text "sd_dqm[1..0]" (rect 254 171 317 182)(font "Arial" ))
+		(text "sd_dqm[1..0]" (rect 254 171 307 182)(font "Arial" ))
 		(line (pt 328 176)(pt 312 176)(line_width 3))
 	)
 	(port
 		(pt 328 192)
 		(output)
 		(text "sd_ba[1..0]" (rect 0 0 55 11)(font "Arial" ))
-		(text "sd_ba[1..0]" (rect 261 187 316 198)(font "Arial" ))
+		(text "sd_ba[1..0]" (rect 261 187 307 198)(font "Arial" ))
 		(line (pt 328 192)(pt 312 192)(line_width 3))
 	)
 	(port
 		(pt 328 208)
 		(output)
 		(text "sd_cs" (rect 0 0 30 11)(font "Arial" ))
-		(text "sd_cs" (rect 282 203 312 214)(font "Arial" ))
+		(text "sd_cs" (rect 282 203 307 214)(font "Arial" ))
 		(line (pt 328 208)(pt 312 208))
 	)
 	(port
 		(pt 328 224)
 		(output)
 		(text "sd_we" (rect 0 0 33 11)(font "Arial" ))
-		(text "sd_we" (rect 280 219 313 230)(font "Arial" ))
+		(text "sd_we" (rect 280 219 307 230)(font "Arial" ))
 		(line (pt 328 224)(pt 312 224))
 	)
 	(port
 		(pt 328 240)
 		(output)
 		(text "sd_ras" (rect 0 0 34 11)(font "Arial" ))
-		(text "sd_ras" (rect 279 235 313 246)(font "Arial" ))
+		(text "sd_ras" (rect 279 235 307 246)(font "Arial" ))
 		(line (pt 328 240)(pt 312 240))
 	)
 	(port
 		(pt 328 256)
 		(output)
 		(text "sd_cas" (rect 0 0 36 11)(font "Arial" ))
-		(text "sd_cas" (rect 277 251 313 262)(font "Arial" ))
+		(text "sd_cas" (rect 277 251 307 262)(font "Arial" ))
 		(line (pt 328 256)(pt 312 256))
 	)
 	(port
@@ -1127,16 +1380,6 @@ applicable agreement for further details.
 	(pt 184 0)
 	(pt 48 0)
 	(bus)
-)
-(connector
-	(text "rst" (rect -182 456 -168 467)(font "Arial" ))
-	(pt -144 472)
-	(pt -184 472)
-)
-(connector
-	(text "cpu_clk" (rect -182 472 -144 483)(font "Arial" ))
-	(pt -144 488)
-	(pt -184 488)
 )
 (connector
 	(pt 568 80)
@@ -1277,80 +1520,6 @@ applicable agreement for further details.
 	(pt 312 488)
 )
 (connector
-	(text "cpu_read" (rect 250 504 297 515)(font "Arial" ))
-	(pt 240 520)
-	(pt 280 520)
-)
-(connector
-	(text "cpu_write" (rect 250 520 298 531)(font "Arial" ))
-	(pt 240 536)
-	(pt 280 536)
-)
-(connector
-	(pt 240 552)
-	(pt 352 552)
-	(bus)
-)
-(connector
-	(pt 240 568)
-	(pt 352 568)
-	(bus)
-)
-(connector
-	(pt 240 584)
-	(pt 352 584)
-	(bus)
-)
-(connector
-	(pt 240 600)
-	(pt 352 600)
-	(bus)
-)
-(connector
-	(pt 352 616)
-	(pt 240 616)
-	(bus)
-)
-(connector
-	(pt 240 632)
-	(pt 352 632)
-	(bus)
-)
-(connector
-	(pt 352 648)
-	(pt 240 648)
-	(bus)
-)
-(connector
-	(pt 240 664)
-	(pt 352 664)
-	(bus)
-)
-(connector
-	(text "cpu_ds[1..0]" (rect 240 488 300 499)(font "Arial" ))
-	(pt 240 504)
-	(pt 280 504)
-	(bus)
-)
-(connector
-	(text "cpu_data_in[15..0]" (rect -184 488 -94 499)(font "Arial" ))
-	(pt -144 504)
-	(pt -184 504)
-	(bus)
-)
-(connector
-	(text "cpu_data_out[15..0]" (rect 250 456 347 467)(font "Arial" ))
-	(pt 240 472)
-	(pt 280 472)
-	(bus)
-)
-(connector
-	(text "cpu_addr[23..0]" (rect 250 472 326 483)(font "Arial" ))
-	(pt 240 488)
-	(pt 280 488)
-	(bus)
-)
-(connector
 	(text "cpu_read" (rect -158 880 -111 891)(font "Arial" ))
 	(pt -104 896)
 	(pt -160 896)
@@ -1384,25 +1553,6 @@ applicable agreement for further details.
 	(pt -152 832)
 )
 (connector
-	(pt -80 360)
-	(pt -72 360)
-	(bus)
-)
-(connector
-	(text "sw[3..0]" (rect -30 344 8 355)(font "Arial" ))
-	(pt -72 360)
-	(pt 16 360)
-	(bus)
-)
-(connector
-	(pt -80 296)
-	(pt -72 296)
-)
-(connector
-	(pt -72 296)
-	(pt 8 296)
-)
-(connector
 	(pt -192 128)
 	(pt -176 128)
 )
@@ -1431,6 +1581,109 @@ applicable agreement for further details.
 	(text "dotclk" (rect 554 328 584 339)(font "Arial" ))
 	(pt 600 344)
 	(pt 544 344)
+)
+(connector
+	(pt -80 360)
+	(pt -72 360)
+	(bus)
+)
+(connector
+	(text "sw[3..0]" (rect -30 344 8 355)(font "Arial" ))
+	(pt -72 360)
+	(pt 16 360)
+	(bus)
+)
+(connector
+	(pt -80 296)
+	(pt -72 296)
+)
+(connector
+	(pt -72 296)
+	(pt 8 296)
+)
+(connector
+	(text "rst" (rect -294 456 -280 467)(font "Arial" ))
+	(pt -256 472)
+	(pt -296 472)
+)
+(connector
+	(text "cpu_clk" (rect -294 472 -256 483)(font "Arial" ))
+	(pt -256 488)
+	(pt -296 488)
+)
+(connector
+	(text "cpu_data_in[15..0]" (rect -296 488 -206 499)(font "Arial" ))
+	(pt -256 504)
+	(pt -296 504)
+	(bus)
+)
+(connector
+	(pt 352 552)
+	(pt 176 552)
+	(bus)
+)
+(connector
+	(pt 352 568)
+	(pt 176 568)
+	(bus)
+)
+(connector
+	(pt 352 584)
+	(pt 176 584)
+	(bus)
+)
+(connector
+	(pt 352 600)
+	(pt 176 600)
+	(bus)
+)
+(connector
+	(pt 352 616)
+	(pt 176 616)
+	(bus)
+)
+(connector
+	(pt 352 632)
+	(pt 176 632)
+	(bus)
+)
+(connector
+	(pt 352 648)
+	(pt 176 648)
+	(bus)
+)
+(connector
+	(pt 352 664)
+	(pt 176 664)
+	(bus)
+)
+(connector
+	(text "cpu_data_out[15..0]" (rect 186 456 283 467)(font "Arial" ))
+	(pt 176 472)
+	(pt 216 472)
+	(bus)
+)
+(connector
+	(text "cpu_addr[23..0]" (rect 186 472 262 483)(font "Arial" ))
+	(pt 176 488)
+	(pt 216 488)
+	(bus)
+)
+(connector
+	(text "cpu_ds[1..0]" (rect 176 488 236 499)(font "Arial" ))
+	(pt 176 504)
+	(pt 216 504)
+	(bus)
+)
+(connector
+	(text "cpu_read" (rect 186 504 233 515)(font "Arial" ))
+	(pt 176 520)
+	(pt 216 520)
+)
+(connector
+	(text "cpu_write" (rect 186 520 234 531)(font "Arial" ))
+	(pt 176 536)
+	(pt 216 536)
 )
 (junction (pt -72 296))
 (junction (pt -72 360))
