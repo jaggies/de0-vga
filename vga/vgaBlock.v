@@ -18,6 +18,8 @@ module vgaBlock(
 	output reg [COLOR_DEPTH-1:0] blu,
 	output wire hsync,
 	output wire vsync,
+	output wire blank_n,
+	output wire sync_n,
 
 	// SDRAM interface
 	input wire sd_clk,
@@ -48,12 +50,14 @@ module vgaBlock(
 	// TODO: Make these CPU-accessible registers
 	wire [11:0] hpix, hstart, hend, htotal;
 	wire [11:0] vpix, vstart, vend, vtotal;
-	reg [ZOOM_SIZE-1:0] hzoom = 8'h40;
-	reg [ZOOM_SIZE-1:0] vzoom = 8'h40;
+	reg [ZOOM_SIZE-1:0] hzoom = 8'hff;
+	reg [ZOOM_SIZE-1:0] vzoom = 8'hff;
 
 	reg visible; // synchronous version of visibility
 	wire visible_w;
 	wire textOverlay;
+	assign blank_n = visible;
+	assign sync_n = 1'b0;//hsync ^ vsync; // composite sync for ADV7125 (disabled)
 
 	defparam mem.COLOR_DEPTH = COLOR_DEPTH;
 	defparam mem.ADDR_SIZE = ADDR_SIZE;
@@ -63,7 +67,7 @@ module vgaBlock(
 	always @(posedge vsync) begin
 		if (hzoom == 0) zincr = 8'b1;
 		else if (hzoom == 8'hff) zincr = -8'b1;
-		if (test > 0) begin
+		if (test > 15) begin
 			hzoom <= hzoom + zincr;
 			vzoom <= vzoom + zincr;
 		end
