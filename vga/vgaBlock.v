@@ -36,7 +36,7 @@ module vgaBlock(
 	input [3:0] test
 );
 	parameter COLOR_DEPTH = 8;
-	parameter [2:0] VGA_MODE = 3'd5;
+	parameter VGA_MODE = 5;
 	parameter ADDR_SIZE = 24;
 	parameter WORD_SIZE = 16;
 	parameter ZOOM_SIZE = 8; // number of zoom bits
@@ -57,7 +57,7 @@ module vgaBlock(
 	wire visible_w;
 	wire textOverlay;
 	assign blank_n = visible;
-	assign sync_n = 1'b0;//hsync ^ vsync; // composite sync for ADV7125 (disabled)
+	assign sync_n = 1'b0;//(hsync ^ vsync); // composite sync for ADV7125 (0 = disabled)
 
 	defparam mem.COLOR_DEPTH = COLOR_DEPTH;
 	defparam mem.ADDR_SIZE = ADDR_SIZE;

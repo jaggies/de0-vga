@@ -22,16 +22,24 @@ set_input_delay -clock CLOCK_50 -min 3.2 [get_ports sd_data*]
 #**************************************************************
 # Set Output Delay
 #**************************************************************
-set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -max 1.5 [get_ports sd_*]
-set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -min -0.8 [get_ports sd_*]
+set_output_delay -clock CLOCK_50 -max 1.5 [get_ports sd_*]
+set_output_delay -clock CLOCK_50 -min -0.8 [get_ports sd_*]
+
 set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -max 1.5 [get_ports VGA_RED*]
 set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -max 1.5 [get_ports VGA_GRN*]
 set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -max 1.5 [get_ports VGA_BLU*]
 set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -max 1.5 [get_ports VGA_HSYNC]
 set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -max 1.5 [get_ports VGA_VSYNC]
+set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -max 1.5 [get_ports VGA_BLANK_N]
+set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -max 1.5 [get_ports VGA_SYNC_N]
+set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -max 1.5 [get_ports VGA_DOTCLK]
+
 set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -min -0.8 [get_ports VGA_RED*]
 set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -min -0.8 [get_ports VGA_GRN*]
 set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -min -0.8 [get_ports VGA_BLU*]
 set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -min -0.8 [get_ports VGA_HSYNC]
 set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -min -0.8 [get_ports VGA_VSYNC]
+set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -min -0.8 [get_ports VGA_BLANK_N]
+set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -min -0.8 [get_ports VGA_SYNC_N]
+set_output_delay -clock [get_clocks {inst|altpll_component|auto_generated|pll1|clk[0]}] -min -0.8 [get_ports VGA_DOTCLK]
 

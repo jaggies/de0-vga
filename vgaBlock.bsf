@@ -219,9 +219,9 @@ applicable agreement for further details.
 		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
 		"VGA_MODE"
-		"101"
+		"5"
 		""
-		(type "PARAMETER_UNSIGNED_BIN")	)
+		(type "PARAMETER_SIGNED_DEC")	)
 	(parameter
 		"ADDR_SIZE"
 		"24"
