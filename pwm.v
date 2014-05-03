@@ -10,7 +10,7 @@ module pwm(
 		if (reset) begin
 			counter <= {WIDTH{1'b0}};
 		end else begin
-			counter <= counter + 1;
+			counter <= counter +  {{(WIDTH-1){1'b0}}, 1'b1};
 		end
 		pwm <= counter < VALUE;
 	end
