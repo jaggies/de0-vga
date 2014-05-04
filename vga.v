@@ -88,7 +88,8 @@ wire	[31:0] cpu_r5;
 wire	[31:0] cpu_r6;
 wire	[31:0] cpu_r7;
 
-debug	debug_cpu (
+wire cpu_overlay;
+debug debug_cpu (
 	.clk(dotclk),
 	.en(SW[0]),
 	.data0(cpu_r0),
@@ -101,10 +102,39 @@ debug	debug_cpu (
 	.data7(cpu_r7),
 	.rasterX(column),
 	.rasterY(row),
-	.videoOut(overlay));
+	.videoOut(cpu_overlay));
 	defparam	debug_cpu.REGISTER_WIDTH = 32;
 	defparam	debug_cpu.X = 8;
 	defparam	debug_cpu.Y = 8;
+
+reg [11:0] maxRow = 0;
+reg [11:0] maxCol = 0;
+
+always @ (posedge dotclk) begin
+	if (maxCol < column) maxCol <= column;
+	if (maxRow < row) maxRow <= row;
+end
+
+wire raster_overlay;
+debug debug_raster (
+	.clk(dotclk),
+	.en(SW[0]),
+	.data0({20'd0, maxCol}),
+	.data1({20'd0, maxRow}),
+	.data2(sd_addr),
+	.data3(sd_data),
+	.data4(32'b0),
+	.data5(32'b0),
+	.data6(32'b0),
+	.data7(32'b0),
+	.rasterX(column),
+	.rasterY(row),
+	.videoOut(raster_overlay));
+	defparam	debug_raster.REGISTER_WIDTH = 32;
+	defparam	debug_raster.X = 96;
+	defparam	debug_raster.Y = 8;
+
+assign overlay = cpu_overlay | raster_overlay;
 
 pll	inst(
 	.inclk0(CLOCK_50),
@@ -113,7 +143,7 @@ pll	inst(
 	.c2(cpu_clk),
 	.c3(dotclk_adj));
     
-mode	vgaMode(
+mode vgaMode(
 	.clk(MODE),
 	.out(test));
 
