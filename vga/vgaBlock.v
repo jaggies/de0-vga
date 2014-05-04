@@ -125,14 +125,14 @@ module vgaBlock(
 		.vsync(vsync_int)
 		);
 	
-	vgaText textCtl(
+	vgaText text (
 		.dotclk(dotclk),
-		.cpu_clk(dotclk),
-		.addr(0),
-		//.data(cpu_data),
+		.cpu_clk(cpu_clk),
+		.addr(cpu_addr),
+		.data(cpu_data),
 		.cs(0),
-		.we(0),
-		.oe(0),
+		.we(cpu_we),
+		.oe(cpu_oe),
 		.test(test == 4'b1100),
 		.rasterX(x),
 		.rasterY(y),

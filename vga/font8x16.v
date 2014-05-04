@@ -3,22 +3,23 @@ module font8x16(
 	input [7:0] char,
 	input wire [11:0] rasterX,
 	input wire [11:0] rasterY,
-	output reg fontBit);
+	output wire fontBit);
 
 reg [11:0] addr;
-reg [7:0] q; 
+reg [7:0] q, q1, cdly;
+reg [11:0] rdly;
 
-always @ (rasterY or char) begin
-	addr <= {char[7:4], rasterY[3:0], char[3:0]};
-end
+assign fontBit = ~q1[~(rdly[2:0]+3'd1)];
 
-always @ (q or rasterX) begin
-	// TODO: eliminate -1 from this expression
-	fontBit <= ~q[~(rasterX[2:0]-1)]; 
+always @ (rasterY or cdly) begin
+	addr <= {cdly[7:4], rasterY[3:0], cdly[3:0]};
 end
 
 // For this to be inferred to a RAM element, it must be synchronous.
 always @ (posedge clk) begin
+	q1 <= q;
+	rdly <= rasterX;
+	cdly <= char;
     case (addr)
         12'h0 : q <= #1 8'hff;
         12'h1 : q <= #1 8'hff;
