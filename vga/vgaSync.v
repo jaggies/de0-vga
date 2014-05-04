@@ -22,42 +22,38 @@ assign count = position[TOTAL_BITS-1:FRACTION_SIZE];
 wire [TOTAL_BITS-1:0] increment;
 assign increment[TOTAL_BITS - 1 : 0] = {{COUNTER_SIZE{1'b0}}, zoom};
 
-always @ (dotCount or lineend)
+always @ (dotCount or lineend) begin
 	tc <= (dotCount == lineend);
+end
 
-always @ (dotCount or npixels)
-	visible <= dotCount < npixels;
+always @ (dotCount or npixels) begin
+    reg vdly;
+	visible <= vdly;
+    vdly <= dotCount <= npixels;
+end
+
+always @ (posedge dotclk) begin
+    if (reset) begin
+        dotCount <= 0;
+        position <= 0;
+    end else if (enable) begin
+        dotCount <= dotCount == lineend ? 0 : (dotCount + one);
+        position <= dotCount < npixels ? (position + increment + {{TOTAL_BITS-1{1'b0}}, 1'b1}) : 0;
+    end
+end
 
 always @(posedge dotclk or posedge reset) begin
 	if (reset) begin
-		dotCount <= 0;
-		position <= 0;
 		sync <= 1'b0;
 	end else if (enable) begin
-		if (dotCount == npixels) begin	// end of visible region
-			sync <= 1'b0;
-			dotCount <= dotCount + one;
-		end else if (dotCount == s_start) begin // sync start
-			sync <= 1'b1;
-			dotCount <= dotCount + one;
-		end else if (dotCount == s_end) begin	// sync end
-			sync <= 1'b0;
-			dotCount <= dotCount + one;
-		end else if (dotCount == lineend) begin // line end
-			sync <= 1'b0;
-			dotCount <= 0;
-			position <= 0; // TODO: allow offset for zooming
-		end else begin
-			sync <= sync;
-			dotCount <= dotCount + one;
-			// Real value is 1 + zoom to avoid roundoff error. Zoom factor is 1.0 by default
-			position <= position + increment + {{TOTAL_BITS-1{1'b0}}, 1'b1} ; // + 1 to avoid roundoff error in LSB of zoom
-		end
-	end else begin
-		sync <= sync;
-		dotCount <= dotCount;
-		position <= position;
-	end
+        case (dotCount)
+            npixels: sync <= 1'b0;
+            s_start: sync <= 1'b1;
+            s_end: sync <= 1'b0;
+            lineend: sync <= 1'b0;
+            default: sync <= sync;
+        endcase
+    end
 end
 endmodule
 
