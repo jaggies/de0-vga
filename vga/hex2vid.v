@@ -22,7 +22,7 @@ module hex2vid(
 	reg [6:0] addr;
 	reg [12:0] xdelayed;
 
-	always @ (rasterX or rasterY or data) begin
+	always @ (rasterX or rasterY or data or en) begin
 		xpos = rasterX - XSTART;
 		ypos = rasterY - YSTART;
 		case (xpos[5:3])
@@ -36,7 +36,7 @@ module hex2vid(
 			4'h7: fontData = data[3:0];
 		endcase
 		addr = {fontData[3:0], ypos[2:0]};
-		visible = (rasterX >= XSTART && rasterY >= YSTART 
+		visible = en && (rasterX >= XSTART && rasterY >= YSTART 
 				&& (rasterX < (XSTART + (BITS>>2) * FONTWIDTH)) 
 				&& (rasterY < (YSTART + FONTHEIGHT))
 				);
