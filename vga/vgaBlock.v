@@ -40,6 +40,7 @@ module vgaBlock(
 	parameter ADDR_SIZE = 24;
 	parameter WORD_SIZE = 16;
 	parameter ZOOM_SIZE = 8; // number of zoom bits
+	parameter SYNC_ON_GREEN = 0;
 
 	localparam [COLOR_DEPTH-1:0] COLOR_BLACK = {COLOR_DEPTH{1'b0}};
 	localparam [COLOR_DEPTH-1:0] COLOR_WHITE = {COLOR_DEPTH{1'b1}};
@@ -50,6 +51,9 @@ module vgaBlock(
 	// TODO: Make these CPU-accessible registers
 	wire [11:0] hpix, hstart, hend, htotal;
 	wire [11:0] vpix, vstart, vend, vtotal;
+	wire hsync_int;
+	wire vsync_int;
+
 	reg [ZOOM_SIZE-1:0] hzoom = 8'hff;
 	reg [ZOOM_SIZE-1:0] vzoom = 8'hff;
 
@@ -57,14 +61,16 @@ module vgaBlock(
 	wire visible_w;
 	wire textOverlay;
 	assign blank_n = visible;
-	assign sync_n = 1'b0;//(hsync ^ vsync); // composite sync for ADV7125 (0 = disabled)
+	assign sync_n = SYNC_ON_GREEN ? !(hsync_int ^ vsync_int) : 1'b0; // composite sync for ADV7125 (0 = disabled)
+	assign hsync = SYNC_ON_GREEN ? 1'b0 : hsync_int;
+	assign vsync = SYNC_ON_GREEN ? 1'b0 : vsync_int;
 
 	defparam mem.COLOR_DEPTH = COLOR_DEPTH;
 	defparam mem.ADDR_SIZE = ADDR_SIZE;
 	defparam mem.WORD_SIZE = WORD_SIZE;
 
 	reg [ZOOM_SIZE-1:0] zincr = 1;
-	always @(posedge vsync) begin
+	always @(posedge vsync_int) begin
 		if (hzoom == 0) zincr = 8'b1;
 		else if (hzoom == 8'hff) zincr = -8'b1;
 		if (test > 15) begin
@@ -98,7 +104,7 @@ module vgaBlock(
 		.grn(frameGrn),
 		.blu(frameBlu)
 		);
-		
+
 	vgaTiming timing(
 		.dotclk(dotclk), 
 		.reset(reset),
@@ -115,8 +121,8 @@ module vgaBlock(
 		.x(x), 
 		.y(y), 
 		.visible(visible_w), 
-		.hsync(hsync),
-		.vsync(vsync)
+		.hsync(hsync_int),
+		.vsync(vsync_int)
 		);
 	
 	vgaText textCtl(

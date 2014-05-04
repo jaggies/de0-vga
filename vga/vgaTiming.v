@@ -10,7 +10,7 @@ module vgaTiming(dotclk, reset,
 	input reset;
 	input wire [ZOOM_SIZE-1:0] hzoom, vzoom;
 	output wire [11:0] x;
-   output wire [11:0] y;
+	output wire [11:0] y;
 	output wire visible;
 	output wire hsync, vsync;
 
