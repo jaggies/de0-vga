@@ -21,7 +21,7 @@ always @ (posedge clk) begin
 	q2 <= q1;
 	ch1 <= char;
 	ch2 <= ch1;
-	fontBit <= ~q2[~(x2[2:0])];
+	fontBit <= ~q2[~(x2[2:0]) - 1];
 end
 
 // For this to be inferred to a RAM element, it must be synchronous.
