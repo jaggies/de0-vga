@@ -38,7 +38,7 @@ always @ (posedge dotclk) begin
         position <= 0;
     end else if (enable) begin
         dotCount <= dotCount == lineend ? 0 : (dotCount + one);
-        position <= dotCount < npixels ? (position + increment + {{TOTAL_BITS-1{1'b0}}, 1'b1}) : 0;
+        position <= (dotCount < npixels) ? (position + increment + {{TOTAL_BITS-1{1'b0}}, 1'b1}) : 0;
     end
 end
 
