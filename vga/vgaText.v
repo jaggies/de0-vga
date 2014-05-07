@@ -16,14 +16,15 @@ parameter WORD_SIZE = 8;
 
 reg [WORD_SIZE-1:0] char;
 
+// TODO: Move address calculation to font file...
 always @ (posedge dotclk) begin
-	re_addr <= {rasterY[10:4], rasterX[10:3]};
+	re_addr <= {rasterY[10:4], rasterX[11:4]};
 end
 
 reg [7:0] data_in;
 wire [7:0] data_out;
-reg [ADDR_SIZE-1:0] wr_addr;
-reg [ADDR_SIZE-1:0] re_addr;
+reg [ADDR_SIZE-1:0] wr_addr = 0;
+reg [ADDR_SIZE-1:0] re_addr = 0;
 reg write;
 
 dual_clock_ram ram(
@@ -90,7 +91,7 @@ function [7:0] charAt(input wire [ADDR_SIZE-1:0] idx);
 	endcase
 endfunction
 
-font8x16 text(
+font16x16 text(
 	.clk(dotclk), 
 	.char(char), 
 	.rasterX(rasterX), 

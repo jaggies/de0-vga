@@ -125,7 +125,7 @@ module vgaBlock(
 		.vsync(vsync_int)
 		);
 	
-	vgaText text (
+	vgaText text(
 		.dotclk(dotclk),
 		.cpu_clk(cpu_clk),
 		.addr(cpu_addr),
@@ -139,7 +139,7 @@ module vgaBlock(
 		.videoOut(textOverlay));
 
 	// This should be replaced with register storage. Right now it's used to declare modelines...
-	vgaModes	vgaMode(
+	vgaModes vgaMode(
 		.mode(VGA_MODE),
 		.hpix(hpix),
 		.hstart(hstart),

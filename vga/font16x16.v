@@ -5,21 +5,40 @@ module font16x16(
 	input wire [11:0] rasterY,
 	output reg fontBit);
 
-reg [12:0] addr;
-reg [15:0] q; 
+//reg [12:0] addr;
+//reg [15:0] q; 
+//
+//always @ (rasterY or char) begin
+//	addr <= {char[7:4], rasterY[3:0], char[3:0], 1'b0};
+//end
+//
+//always @ (q or rasterX) begin
+//	fontBit <= ~q[~(rasterX[3:0])];
+//end
 
-always @ (rasterY or char) begin
-	addr <= {char[7:4], rasterY[3:0], char[3:0], 1'b0};
+reg [12:0] addr;
+reg [11:0] x1, x2;
+reg [15:0] q, q1, q2;
+reg [7:0] ch1, ch2;
+
+always @ (rasterY or ch2) begin
+	addr <= {ch2[7:4], rasterY[3:0], ch2[3:0]};
 end
 
-always @ (q or rasterX) begin
-	fontBit <= ~q[~(rasterX[3:0])];
+always @ (posedge clk) begin
+	x1 <= rasterX;
+	x2 <= x1;
+	q1 <= q;
+	q2 <= q1;
+	ch1 <= char;
+	ch2 <= ch1;
+	fontBit <= ~q2[~(x2[3:0]) - 1];
 end
 
 // For this to be inferred to a RAM element, it must be synchronous.
 // Currently uses logic blocks instead of RAM.
 always @ (posedge clk) begin
-    case (addr)
+    case (addr<<1)
         13'h0 : q <= #1 16'hffff;
         13'h2 : q <= #1 16'hffff;
         13'h4 : q <= #1 16'hffff;
@@ -4119,3 +4138,5 @@ always @ (posedge clk) begin
     endcase
 end
 endmodule
+
+
