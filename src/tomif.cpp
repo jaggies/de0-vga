@@ -4,6 +4,8 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 
+const int wordSize = 2; // number of bytes
+
 void printHeader(const char* inputfilename, int width, int depth)
 {
 	printf("-- Memory Initialization file\n");
@@ -19,16 +21,22 @@ int main(int argc, char **argv)
 	struct stat st;
 	if ((argc > 1) && (stat(argv[1], &st) != -1)) {
 		FILE *fp = fopen(argv[1], "rb");
-		printHeader(argv[1], 8, st.st_size);
-		unsigned char buff[st.st_size+1];
+		printHeader(argv[1], 8 * wordSize, st.st_size / wordSize);
+		unsigned char buff[st.st_size];
 		if (st.st_size != fread(buff, 1, st.st_size, fp)) {
 			fprintf(stderr, "Short read\n");
 			exit(-1);
 		}
 		printf("CONTENT\n");
 		printf("BEGIN\n");
-		for (int i = 0; i < st.st_size; i++) {
-			printf("%04x : %02x;\n", i, buff[i]);
+		for (int i = 0; i < st.st_size; i+=wordSize) {
+			switch(wordSize) {
+				case 1: printf("%04x : %02x;\n", i, buff[i]);
+					break;
+				case 2: printf("%04x : %04x;\n", i/wordSize,
+						*(unsigned short*) (buff+i));
+					break;
+			}
 		}
 		printf("END;\n");
 	} else {
