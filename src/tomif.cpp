@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -33,8 +34,11 @@ int main(int argc, char **argv)
 			switch(wordSize) {
 				case 1: printf("%04x : %02x;\n", i, buff[i]);
 					break;
-				case 2: printf("%04x : %04x;\n", i/wordSize,
-						*(unsigned short*) (buff+i));
+				case 2: printf("%04x : %04x;\n", i/wordSize, *(uint16_t*) (buff+i));
+					break;
+				case 4: printf("%04x : %08x;\n", i/wordSize, *(uint32_t*) (buff+i));
+					break;
+				case 8: printf("%04x : %08lx;\n", i/wordSize, *(uint64_t*) (buff+i));
 					break;
 			}
 		}
