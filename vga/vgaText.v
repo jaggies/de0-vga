@@ -18,6 +18,9 @@ reg [WORD_SIZE-1:0] char;
 
 // TODO: Move address calculation to font file...
 always @ (posedge dotclk) begin
+	// 8 x 16 font
+	//re_addr <= {rasterY[10:4], rasterX[10:3]};
+	// 16 x 16 font
 	re_addr <= {rasterY[10:4], rasterX[11:4]};
 end
 
@@ -92,6 +95,7 @@ function [7:0] charAt(input wire [ADDR_SIZE-1:0] idx);
 endfunction
 
 font16x16 text(
+//font8x16 text(
 	.clk(dotclk), 
 	.char(char), 
 	.rasterX(rasterX), 
