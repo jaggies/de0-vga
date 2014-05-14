@@ -1,0 +1,2 @@
+LINK = g++ ;
+Main tomif : tomif.cpp ;
