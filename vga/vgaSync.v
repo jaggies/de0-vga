@@ -26,8 +26,8 @@ always @ (dotCount or lineend) begin
 	tc <= (dotCount == lineend);
 end
 
-always @ (dotCount or npixels) begin
-    reg vdly;
+reg vdly;
+always @ (dotCount or npixels or vdly) begin
 	visible <= vdly;
     vdly <= dotCount <= npixels;
 end
@@ -37,8 +37,8 @@ always @ (posedge dotclk) begin
         dotCount <= 0;
         position <= 0;
     end else if (enable) begin
-        dotCount <= dotCount == lineend ? 0 : (dotCount + one);
-        position <= (dotCount < npixels) ? (position + increment + {{TOTAL_BITS-1{1'b0}}, 1'b1}) : 0;
+        dotCount <= dotCount == lineend ? {COUNTER_SIZE{1'b0}} : (dotCount + one);
+        position <= (dotCount < npixels) ? (position + increment + {{TOTAL_BITS-1{1'b0}}, 1'b1}) : {TOTAL_BITS{1'b0}};
     end
 end
 

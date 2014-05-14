@@ -141,6 +141,7 @@ set_location_assignment PIN_T11 -to VGA_DOTCLK
 set_location_assignment PIN_K16 -to VGA_SYNC_N
 set_location_assignment PIN_R12 -to VGA_HSYNC
 set_location_assignment PIN_R13 -to VGA_VSYNC
+set_global_assignment -name VERILOG_FILE pwm.v
 set_global_assignment -name VERILOG_FILE vga.v
 set_global_assignment -name VERILOG_FILE topsim.v
 set_global_assignment -name VERILOG_FILE vga/vgaTiming.v

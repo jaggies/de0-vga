@@ -56,10 +56,10 @@ always @ (posedge cpu_clk) begin
 			2: begin
 				write <= 0;
 				state <= 0;
-				wr_addr <= wr_addr + 1;
+				wr_addr <= wr_addr + {{(ADDR_SIZE-1){1'b0}},1'b1};
 			end
 		endcase
-		if (wr_addr > 14'hc) init <= 1;
+		if (wr_addr > 14'h0f) init <= 1;
 	end
 end
 
