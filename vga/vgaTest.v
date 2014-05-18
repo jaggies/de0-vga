@@ -93,6 +93,11 @@ always @(posedge clk) begin
 			grn <= (x == 0 || y == 0 || x == xres-1 || y == yres-1) ? COLOR_WHITE : COLOR_BLACK;
 			blu <= (x == 0 || y == 0 || x == xres-1 || y == yres-1) ? COLOR_WHITE : COLOR_BLACK;	
 		end
+		4'b1101 : begin
+			red <= (x[3:0] == 4'b0 || y[3:0] == 4'b0) ? COLOR_WHITE : COLOR_BLACK;
+			grn <= COLOR_BLACK;
+			blu <= COLOR_BLACK;
+		end
 		default : begin
 			red <= COLOR_BLACK;
 			grn <= COLOR_BLACK;
