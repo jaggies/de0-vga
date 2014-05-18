@@ -105,7 +105,7 @@ debug debug_cpu (
 	.videoOut(cpu_overlay));
 	defparam	debug_cpu.REGISTER_WIDTH = 32;
 	defparam	debug_cpu.X = 8;
-	defparam	debug_cpu.Y = 8;
+	defparam	debug_cpu.Y = 32;
 
 reg [11:0] maxRow = 0;
 reg [11:0] maxCol = 0;
@@ -132,7 +132,7 @@ debug debug_raster (
 	.videoOut(raster_overlay));
 	defparam	debug_raster.REGISTER_WIDTH = 32;
 	defparam	debug_raster.X = 96;
-	defparam	debug_raster.Y = 8;
+	defparam	debug_raster.Y = 32;
 
 assign overlay = cpu_overlay | raster_overlay;
 

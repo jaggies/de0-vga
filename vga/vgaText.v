@@ -17,17 +17,13 @@ parameter WORD_SIZE = 8;
 reg [WORD_SIZE-1:0] char;
 
 // TODO: Move address calculation to font file...
-always @ (posedge dotclk) begin
-	// 8 x 16 font
-	//re_addr <= {rasterY[10:4], rasterX[10:3]};
-	// 16 x 16 font
-	re_addr <= {rasterY[10:4], rasterX[11:4]};
-end
+//assign re_addr = {rasterY[10:4], rasterX[10:3]}; // 8 x 16 font
+assign re_addr = {rasterY[10:4], rasterX[11:4]}; // 16 x 16 font
 
 reg [7:0] data_in;
 wire [7:0] data_out;
 reg [ADDR_SIZE-1:0] wr_addr = 0;
-reg [ADDR_SIZE-1:0] re_addr = 0;
+wire [ADDR_SIZE-1:0] re_addr;
 reg write;
 
 dual_clock_ram ram(
@@ -114,7 +110,6 @@ module dual_clock_ram(
 parameter ADDR_SIZE;
 parameter WORD_SIZE;
 
-reg [ADDR_SIZE-1:0] read_address_reg;
 reg [7:0] mem [0 : (1<<ADDR_SIZE) - 1];
 
 always @ (posedge clk1) begin
@@ -122,8 +117,7 @@ always @ (posedge clk1) begin
 end
 
 always @ (posedge clk2) begin
-	q <= mem[read_address_reg];
-	read_address_reg <= read_address;
+	q <= mem[read_address];
 end
 
 endmodule

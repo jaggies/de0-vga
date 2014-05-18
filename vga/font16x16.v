@@ -5,24 +5,18 @@ module font16x16(
 	input wire [3:0] rasterY,
 	output reg fontBit);
 
-reg [11:0] addr;
-reg [3:0] x1, x2;
-reg [15:0] q1, q2;
-reg [7:0] ch1, ch2;
+reg [3:0] x1,x2;
+reg [15:0] q1;
 reg [15:0] rom [0:4095] /* synthesis ram_init_file = "vga/font16x16.mif" */;
 
-always @ (rasterY or ch2) begin
-	addr <= {ch2[7:4], rasterY, ch2[3:0]};
-end
+wire [11:0] char_addr = {char[7:4], rasterY, char[3:0]};
 
 always @ (posedge clk) begin
 	x1 <= rasterX;
 	x2 <= x1;
-	q1 <= rom[addr];
-	q2 <= q1;
-	ch1 <= char;
-	ch2 <= ch1;
-	fontBit <= ~q2[~(x2) - 1];
+	// Swizzle bits since font is stored in little-endian format.
+	{q1[7:0],q1[15:8]} <= rom[char_addr];
+	fontBit <= ~q1[~x2];
 end
 
 endmodule
