@@ -18,7 +18,7 @@ module cpu_control(
 				end
 				
 				STATE_FETCH: begin
-					state <= STATE_DECODE;
+					state <= stall ? state : STATE_DECODE;
 				end
 				
 				STATE_DECODE: begin
@@ -30,8 +30,7 @@ module cpu_control(
 				end
 				
 				STATE_MEMORY: begin
-					// this is the only state that cares about stall
-					state <= !stall ? STATE_FINALIZE : STATE_MEMORY;
+					state <= stall ? state : STATE_FINALIZE;
 				end
 				
 				STATE_FINALIZE: begin

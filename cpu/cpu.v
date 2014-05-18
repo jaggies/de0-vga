@@ -21,6 +21,7 @@ module cpu1632(
 );
 
 `include "defines.v"
+wor stall;
 
 // Debugging
 assign _r0 = REGS[0];
@@ -38,7 +39,6 @@ reg [REG_WIDTH-1:0] REGS [GP_NREGS-1:0];
 //
 // CPU Control
 //
-wire stall = 1'b0;
 wire enable = 1'b1;
 wire [STATE_INDEX_WIDTH-1:0] state;
 cpu_control control1(cpu_clk, enable, reset, stall, state);
@@ -47,7 +47,7 @@ cpu_control control1(cpu_clk, enable, reset, stall, state);
 // Instruction fetch
 //
 wire [INSTR_WIDTH-1:0] instr;
-cpu_fetch fetch1(cpu_clk, state == STATE_FETCH, REGS[PC], instr);
+cpu_fetch fetch1(cpu_clk, state == STATE_FETCH, REGS[PC], instr, stall);
 
 //
 // Instruction decode
