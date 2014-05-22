@@ -1,0 +1,11 @@
+PS2 Keyboard stuff
+- send LSB to MSB
+
+Scan codes:
+http://jpbachy.free.fr/Projets2005/PIC/Sixtem/Connection%20over%20PS2%20port%20-%20HW%20server%20-%20scan%20code,break%20code,mouse,request-to-send,keyboard,communicarion,connection,ps2,ps-2,device-to-host,device,host,start%20bit,stop%20bit_fichiers/codes.jpg
+
+'A' 0001 1100 001 0x438
+'B' 0010 0110 001 0x464
+'C' 0100 0010 011 0x642
+'D' 0110 0010 001 0x446
+...
