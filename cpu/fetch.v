@@ -20,6 +20,10 @@ module cpu_fetch(
 	generate
 		for (i = 0; i < 1024; i = i + 1) begin:dummy
 			case (i)
+				// Verify PC is stable:
+				// 'h00 : assign iram[i] = {ADDI, R0, 24'h01};
+
+				// Memory test
 				'h00 : assign iram[i] = {MOVIU, R0, 24'h00_0000}; // address
 				'h01 : assign iram[i] = {MOVIU, R1, 24'h00_0000}; // data
 				'h02 : assign iram[i] = {MOVIU, R3, 24'h00_0100}; // count = 0x01000000 (16MB)
