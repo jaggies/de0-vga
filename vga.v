@@ -210,7 +210,7 @@ vgaBlock	vga_block_inst(
 	.y(row));
 	defparam	vga_block_inst.ADDR_SIZE = 24;
 	defparam	vga_block_inst.COLOR_DEPTH = 8;
-	defparam	vga_block_inst.VGA_MODE = 5;
+	defparam	vga_block_inst.VGA_MODE = 6;
 	defparam	vga_block_inst.WORD_SIZE = 16;
 	defparam	vga_block_inst.ZOOM_SIZE = 8;
 

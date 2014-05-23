@@ -36,9 +36,9 @@ module vgaBlock(
 	input [3:0] test
 );
 	parameter COLOR_DEPTH = 8;
-	parameter VGA_MODE = 5;
-	parameter ADDR_SIZE = 24;
-	parameter WORD_SIZE = 16;
+	parameter VGA_MODE;
+	parameter ADDR_SIZE;
+	parameter WORD_SIZE;
 	parameter ZOOM_SIZE = 8; // number of zoom bits
 	parameter SYNC_ON_GREEN = 0;
 
