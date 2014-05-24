@@ -80,7 +80,6 @@ cpu_branch branch1(cpu_clk, state == STATE_MEMORY, carry, lt, gt, eq, opCode, im
 reg [REG_WIDTH-1:0] memoryDataOut;
 reg [REG_WIDTH-1:0] memoryDataIn;
 reg [ADDR_BUS_WIDTH-1:0] addrIn;
-//cpu_bus bus1(cpu_clk, stall, state == STATE_MEMORY, isMemReadOp, isMemWriteOp, addrIn, memoryDataIn, memoryDataOut, cpu_read, cpu_write, cpu_data_in, cpu_data_out, cpu_addr_out);
 
 always @ (posedge cpu_clk) begin
 	if (state == STATE_RESET) begin

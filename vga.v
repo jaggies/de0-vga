@@ -180,17 +180,6 @@ pwm	fanctl(
 	defparam	fanctl.VALUE = 96;
 	defparam	fanctl.WIDTH = 8;
 
-ram	ram1(
-	.clk(cpu_clk),
-	.oe(cpu_read),
-	.we(cpu_write),
-	.addr(cpu_addr[14:1]),
-	.dataIn(cpu_data_out),
-	.ds(cpu_ds),
-	.dataOut(cpu_data_in));
-	defparam	ram1.ADDR_WIDTH = 14;
-	defparam	ram1.DATA_WIDTH = 16;
-
 vgaBlock	vga_block_inst(
 	.cpu_clk(cpu_clk),
 	.cpu_we(cpu_write),
