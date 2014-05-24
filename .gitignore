@@ -1,0 +1,18 @@
+.trash
+.qsys_edit
+.library_mapping.xml
+.project
+*.bak
+db
+incremental_db
+output_files
+PLLJ_PLLSPE_INFO.txt
+simulation
+greybox_tmp
+bitmaps
+# symbolic link to current device (DE0 or DE2)
+vga.qsf
+# ??
+vga.qws
+# simulation parameters
+vga.stp
