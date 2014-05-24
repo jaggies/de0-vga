@@ -7,7 +7,7 @@ module cpu_alu(
 	output reg carry, lt, gt, eq,
 	output reg [REG_WIDTH-1:0] aluResultA, aluResultB
 	);
-	`include "defines.v"
+	`include "cpu_defs.v"
 	always @ (posedge clk) begin
 		if (en) begin
 			case (opCode)

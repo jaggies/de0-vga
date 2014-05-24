@@ -6,7 +6,7 @@ module cpu_control(
 	output reg [STATE_INDEX_WIDTH-1:0] state
 	);
 
-	`include "defines.v"
+	`include "cpu_defs.v"
 	
 	always @ (posedge clk) begin
 		if (reset) begin

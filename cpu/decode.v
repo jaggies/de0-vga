@@ -9,7 +9,7 @@ module cpu_decode(
 	output reg isAluOp, isMemReadOp, isMemWriteOp, isImmOp, isRegOp,
 	output reg [REG_WIDTH-1:0] immData
 	);
-	`include "defines.v"
+	`include "cpu_defs.v"
 
 	wire [OPCODE_WIDTH-1:0] _opCode;
 	assign _opCode = instr[31:27];

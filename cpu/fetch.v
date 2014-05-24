@@ -5,7 +5,7 @@ module cpu_fetch(
 	output reg[INSTR_WIDTH-1:0] instr,
 	output wire stall);
 
-	`include "defines.v"
+	`include "cpu_defs.v"
 
 	reg [19:0] counter;
 	wire [31:0] iram [0:1023];

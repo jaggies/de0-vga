@@ -6,7 +6,7 @@ module cpu_branch(
 	input [REG_WIDTH-1:0] immIn,
 	output reg [REG_WIDTH-1:0] pcIncrement
 	);
-	`include "defines.v"
+	`include "cpu_defs.v"
 	always @ (posedge clk) begin
 		if (en) begin
 			case (opCode)

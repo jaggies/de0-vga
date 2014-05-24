@@ -20,7 +20,7 @@ module cpu1632(
 	output [REG_WIDTH-1:0] _r7
 );
 
-`include "defines.v"
+`include "cpu_defs.v"
 wor stall;
 
 // Debugging

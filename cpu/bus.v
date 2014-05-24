@@ -9,6 +9,6 @@ module cpu_bus(
 	output [DATA_BUS_WIDTH-1:0] cpu_data_out, 
 	output [ADDR_BUS_WIDTH-1:0] cpu_addr_out);
 
-`include "defines.v"
+`include "cpu_defs.v"
 	
 endmodule
