@@ -65,7 +65,7 @@ output wire	[7:0] VGA_GRN;
 output wire	[7:0] VGA_RED;
 
 wire	[11:0] column;
-wire	[23:0] cpu_addr;
+wire	[31:0] cpu_addr;
 wire	cpu_clk;
 wire	[15:0] cpu_data_in;
 wire	[15:0] cpu_data_out;
@@ -114,6 +114,14 @@ always @ (posedge dotclk) begin
 	if (maxCol < column) maxCol <= column;
 	if (maxRow < row) maxRow <= row;
 end
+
+wire cs_ram;
+wire cs_lut;
+wire cs_config;
+wire cs_gfx_control;
+wire cs_flash;
+
+device_decode memmap(cpu_addr, cs_ram, cs_lut, cs_config, cs_gfx_control, cs_flash);
 
 wire raster_overlay;
 debug debug_raster (
