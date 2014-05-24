@@ -1,0 +1,2 @@
+parameter MEMORY_DATA_BUS_WIDTH = 16;
+parameter MEMORY_ADDR_BUS_WIDTH = 32;
