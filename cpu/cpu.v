@@ -3,11 +3,11 @@ module cpu1632(
 	input wire reset,
 	input wire cpu_clk,
 	input [DATA_BUS_WIDTH-1:0] cpu_data_in,
-	output [DATA_BUS_WIDTH-1:0] cpu_data_out,
-	output [ADDR_BUS_WIDTH-1:0] cpu_addr_out,
-	output [1:0] cpu_ds,
-	output cpu_read,
-	output cpu_write,
+	output reg [DATA_BUS_WIDTH-1:0] cpu_data_out,
+	output reg [ADDR_BUS_WIDTH-1:0] cpu_addr_out,
+	output reg [3:0] cpu_ds,
+	output reg cpu_read,
+	output reg cpu_write,
 	
 	// For debugging purposes. TODO: Remove these someday...
 	output [REG_WIDTH-1:0] _r0,
@@ -55,9 +55,10 @@ cpu_fetch fetch1(cpu_clk, state == STATE_FETCH, REGS[PC], instr, stall);
 wire [OPCODE_WIDTH-1:0] opCode;
 wire [REG_INDEX_WIDTH-1:0] srcReg, dstReg;
 wire [OP_SIZE_WIDTH-1:0] opSize;
-wire isAluOp, isMemReadOp, isMemWriteOp, isMemOp, isImmOp, isRegOp;
+wire isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isMemOp, isImmOp, isRegOp;
 wire [REG_WIDTH-1:0] immData;
-cpu_decode decode1(cpu_clk, state == STATE_DECODE, instr, opCode, srcReg, dstReg, opSize, isAluOp, isMemReadOp, isMemWriteOp, isImmOp, isRegOp, immData);
+cpu_decode decode1(cpu_clk, state == STATE_DECODE, instr, opCode, srcReg, dstReg,
+		opSize, isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isImmOp, isRegOp, immData);
 
 //
 // ALU
@@ -74,33 +75,48 @@ cpu_alu alu1(cpu_clk, state == STATE_ALU, opCode, arg1, arg2, carry, lt, gt, eq,
 wire [REG_WIDTH-1:0] pcIncrement;
 cpu_branch branch1(cpu_clk, state == STATE_MEMORY, carry, lt, gt, eq, opCode, immData, pcIncrement);
 
-//
-// Bus control 
-//
-reg [REG_WIDTH-1:0] memoryDataOut;
-reg [REG_WIDTH-1:0] memoryDataIn;
-reg [ADDR_BUS_WIDTH-1:0] addrIn;
-
 always @ (posedge cpu_clk) begin
 	if (state == STATE_RESET) begin
 		integer i;
 		for (i = 0; i < GP_NREGS; i = i + 1) begin
 			REGS[i] <= 0;
 		end
+		cpu_addr_out <= 0;
+		cpu_data_out <= 0;
+		cpu_read <= 1'b0;
+		cpu_write <= 1'b0;
+	end else if (state == STATE_FETCH) begin
+		cpu_addr_out <= REGS[PC]; // instruction fetch
+		cpu_read <= 1'b1;
+	end else if (state == STATE_MEMORY) begin
+		cpu_ds <= 4'b1111; // All byte lanes enabled: TODO use size argument
+		if (isMemReadOp) begin
+			cpu_addr_out <= REGS[srcReg] + immData;
+			cpu_read <= 1'b1;
+		end else if (isMemWriteOp) begin
+			cpu_addr_out <= REGS[dstReg] + immData;
+			cpu_data_out <= REGS[srcReg];
+			cpu_write <= 1'b1;
+		end
 	end else if (state == STATE_FINALIZE) begin
 		// FIXME: This is requires because CMP/CMPIU are ALU ops
 		if (opCode != CMP && opCode != CMPIU) begin 
 			if (isRegOp) begin
 				REGS[dstReg] <= REGS[srcReg];
+			end else if (isAluOp64) begin
+				REGS[dstReg] <= aluResultA;
+				REGS[srcReg] <= aluResultB;
 			end else if (isAluOp) begin
 				REGS[dstReg] <= aluResultA;
 			end else if (isMemReadOp) begin
-				REGS[dstReg] <= memoryDataIn;
+				REGS[dstReg] <= cpu_data_in;
 			end else if (isImmOp) begin
 				REGS[dstReg] <= immData;
 			end 
 		end
 		REGS[PC] <= REGS[PC] + pcIncrement;
+		cpu_read <= 1'b0;
+		cpu_write <= 1'b0;
 	end
 end
 

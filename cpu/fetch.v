@@ -13,7 +13,7 @@ module cpu_fetch(
 	assign stall = 0 && counter != 0;
 
 	always @ (posedge clk) begin
-		counter <= counter + 1;
+		counter <= counter + 20'b1;
 	end
 
 	genvar i;
@@ -43,6 +43,7 @@ module cpu_fetch(
 				'h10 : assign iram[i] = {POP, R4, 24'd0};
 				'h11 : assign iram[i] = {STORE, (R5), R3, SIZE_32, 18'h0};
 				'h12 : assign iram[i] = {LOAD, R6, (R5), SIZE_32, 18'h0};
+				'h13 : assign iram[i] = {MULT, R0, R3, 21'd0};
 				default: assign iram[i] = {HLT, 27'd0};
 			endcase
 		end

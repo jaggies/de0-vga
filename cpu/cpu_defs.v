@@ -1,6 +1,6 @@
 // General CPU parameters
-parameter DATA_BUS_WIDTH = 16;
-parameter ADDR_BUS_WIDTH = 24;
+parameter DATA_BUS_WIDTH = 32;
+parameter ADDR_BUS_WIDTH = 32;
 parameter REG_WIDTH = 32;
 parameter OPCODE_WIDTH = 5;
 parameter REG_INDEX_WIDTH = 3;
@@ -75,6 +75,7 @@ parameter RSR		= 5'h19; // RSR Rx : pc <= Rx
 parameter HLT		= 5'h1f; // HALT
 
 `define SIGNED16(d) {{16{d[15]}}, d[15:0]}
+`define SIGNED18(d) {{14{d[17]}}, d[17:0]}
 `define SIGNED24(d) {{8{d[23]}}, d[23:0]}
 `define SIGNED27(d) {{5{d[26]}}, d[26:0]}
 `define UNSIGNED24(d) {{8{1'b0}}, d[23:0]}

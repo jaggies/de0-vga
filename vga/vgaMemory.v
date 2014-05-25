@@ -44,26 +44,8 @@ wire cs_ram;
 reg [31:0] ram [255:0];
 reg [23:0] lut [255:0];
 reg [23:0] videoAddr = 0;
-
-assign cs_ram = cpu_addr >= FRAME_BASE && cpu_addr < FRAME_END;
-assign cs_lut = cpu_addr >= LUT_BASE && cpu_addr < LUT_END;
-
-// For testing...
-always @ (posedge cpu_clk) begin
-//	if (cs_ram && cpu_we) begin
-//		if (cpu_addr[1] == 1'b0)
-//			ram[cpu_addr[9:1]][15:0] <= cpu_data;
-//		else
-//			ram[cpu_addr[9:1]][31:16] <= cpu_data;
-//	end else if (cs_lut && cpu_we) begin
-//		if (cpu_addr[1] == 1'b0)
-//			lut[cpu_addr[8:1]][15:0] <= cpu_data;
-//		else
-//			lut[cpu_addr[8:1]][23:16] <= cpu_data[7:0];
-//	end
-end
-
 reg [63:0] data;
+
 sdram sd(
 	.reset(reset),
 	.cpu_clk(cpu_clk),

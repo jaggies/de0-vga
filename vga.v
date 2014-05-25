@@ -64,11 +64,12 @@ output wire	[7:0] VGA_BLU;
 output wire	[7:0] VGA_GRN;
 output wire	[7:0] VGA_RED;
 
+`include "cpu/cpu_defs.v"
 wire	[11:0] column;
-wire	[31:0] cpu_addr;
 wire	cpu_clk;
-wire	[15:0] cpu_data_in;
-wire	[15:0] cpu_data_out;
+wire	[ADDR_BUS_WIDTH-1:0] cpu_addr;
+wire	[DATA_BUS_WIDTH-1:0] cpu_data_in;
+wire	[DATA_BUS_WIDTH-1:0] cpu_data_out;
 wire	[1:0] cpu_ds;
 wire	cpu_read;
 wire	cpu_write;
@@ -132,9 +133,9 @@ debug debug_raster (
 	.data2(sd_addr),
 	.data3(sd_data),
 	.data4(32'b0),
-	.data5(32'b0),
-	.data6(32'b0),
-	.data7(32'b0),
+	.data5({cpu_ds, cpu_read, cpu_write}),
+	.data6(cpu_addr),
+	.data7(cpu_data_out),
 	.rasterX(column),
 	.rasterY(row),
 	.videoOut(raster_overlay));
@@ -207,7 +208,7 @@ vgaBlock	vga_block_inst(
 	.y(row));
 	defparam	vga_block_inst.ADDR_SIZE = 24;
 	defparam	vga_block_inst.COLOR_DEPTH = 8;
-	defparam	vga_block_inst.VGA_MODE = 6;
+	defparam	vga_block_inst.VGA_MODE = 5;
 	defparam	vga_block_inst.WORD_SIZE = 16;
 	defparam	vga_block_inst.ZOOM_SIZE = 8;
 
