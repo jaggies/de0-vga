@@ -103,7 +103,6 @@ set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST ON -section_id eda_s
 set_location_assignment PIN_F25 -to VGA_BLANK_N
 set_location_assignment PIN_D27 -to VGA_DOTCLK
 set_location_assignment PIN_AH20 -to VGA_SYNC_N
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to CLOCK_50
 set_location_assignment PIN_AF28 -to FAN_CTL
 set_global_assignment -name VERILOG_FILE vga.v
 set_global_assignment -name VERILOG_FILE system/device_decode.v
@@ -115,7 +114,6 @@ set_global_assignment -name VERILOG_FILE vga/vgaTest.v
 set_global_assignment -name VERILOG_FILE vga/vgaSync.v
 set_global_assignment -name VERILOG_FILE vga/vgaMux.v
 set_global_assignment -name VERILOG_FILE vga/vgaModes.v
-set_global_assignment -name VERILOG_FILE vga/vgaMemory.v
 set_global_assignment -name VERILOG_FILE vga/vgaBlock.v
 set_global_assignment -name VERILOG_FILE vga/lut256.v
 set_global_assignment -name VERILOG_FILE vga/hex2vid.v

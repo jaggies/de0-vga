@@ -1,12 +1,20 @@
 module vgaBlock(
 	input reset,
 
-	// CPU interface
-	input cpu_clk,
-	input cpu_we,
-	input cpu_oe,
-	input [ADDR_SIZE-1:0] cpu_addr,
-	input [WORD_SIZE-1:0] cpu_data,
+	// CPU interface for registers and text memory
+	input cpuClk,
+	input cpuEn,
+	input [ADDR_SIZE-1:0] cpuAddr,
+	input [WORD_SIZE-1:0] cpuDataIn, // from CPU
+	output [WORD_SIZE-1:0] cpuDataOut, // to CPU
+	input cpuRead,
+	input cpuWrite,
+
+	// Memory interface
+	output reg [ADDR_SIZE-1:0] videoAddr,
+	input wire [WORD_SIZE-1:0] videoData,
+	output wire videoRead,
+	input wire stall,
 
 	// Video interface
 	input dotclk,
@@ -20,17 +28,6 @@ module vgaBlock(
 	output wire vsync,
 	output wire blank_n,
 	output wire sync_n,
-
-	// SDRAM interface
-	input wire sd_clk,
-	inout wire [15:0] sd_data,
-	output wire [12:0] sd_addr,
-	output wire [1:0] sd_dqm,
-	output wire [1:0] sd_ba,
-	output wire sd_cs,
-	output wire sd_we,
-	output wire sd_ras,
-	output wire sd_cas,
 
 	// Testing
 	input [3:0] test
@@ -47,6 +44,12 @@ module vgaBlock(
 
 	wire [COLOR_DEPTH-1:0] testRed, testGrn, testBlu; // test pattern color
 	wire [COLOR_DEPTH-1:0] frameRed, frameGrn, frameBlu; // framebuffer color
+
+	assign frameRed = 8'd10; // TODO
+	assign frameGrn = 8'd10; // TODO
+	assign frameBlu = 8'd80; // TODO
+	assign cpuDataOut = 32'd0; // TODO
+	assign videoRead = 1'd1; // TODO: should be 1 only to fill the video FIFO
 
 	// TODO: Make these CPU-accessible registers
 	wire [11:0] hpix, hstart, hend, htotal;
@@ -65,10 +68,6 @@ module vgaBlock(
 	assign hsync = SYNC_ON_GREEN ? 1'b0 : hsync_int;
 	assign vsync = SYNC_ON_GREEN ? 1'b0 : vsync_int;
 
-	defparam mem.COLOR_DEPTH = COLOR_DEPTH;
-	defparam mem.ADDR_SIZE = ADDR_SIZE;
-	defparam mem.WORD_SIZE = WORD_SIZE;
-
 	reg [ZOOM_SIZE-1:0] zincr = 1;
 	always @(posedge vsync_int) begin
 		if (hzoom == 0) zincr = 8'b1;
@@ -79,31 +78,11 @@ module vgaBlock(
 		end
 	end
 
-	vgaMemory mem(
-		.reset(reset),
-		.dotclk(dotclk),
-		.cpu_clk(cpu_clk),
-		.cpu_we(cpu_we),
-		.cpu_oe(cpu_oe),
-		.cpu_addr(cpu_addr),
-		.cpu_data(cpu_data),
-		.sd_clk(sd_clk),
-		.sd_data(sd_data),
-		.sd_addr(sd_addr),
-		.sd_dqm(sd_dqm),
-		.sd_ba(sd_ba),
-		.sd_cs(sd_cs),
-		.sd_we(sd_we),
-		.sd_ras(sd_ras),
-		.sd_cas(sd_cas),
-		.rasterX(x),
-		.rasterY(y),
-		.visible(visible),
-		.newFrame(vsync),
-		.red(frameRed),
-		.grn(frameGrn),
-		.blu(frameBlu)
-		);
+	always @ (posedge dotclk) begin
+		// TODO: reset videoAddr ealier; this adds one extra clock delay
+		if (x == 0 && y == 0) videoAddr <= 32'd0;
+		else if (!blank_n) videoAddr <= videoAddr + 32'd1; // TODO: increment this based on BPP
+	end
 
 	vgaTiming timing(
 		.dotclk(dotclk), 
@@ -127,12 +106,12 @@ module vgaBlock(
 	
 	vgaText text(
 		.dotclk(dotclk),
-		.cpu_clk(cpu_clk),
-		.addr(cpu_addr),
-		.data(cpu_data),
-		.cs(0),
-		.we(cpu_we),
-		.oe(cpu_oe),
+		.cpu_clk(cpuClk),
+		.addr(cpuAddr),
+		.data(cpuDataIn), // TODO: wire up read
+		.cs(cpuEn),
+		.we(cpuWrite),
+		.oe(cpuRead),
 		.test(test == 4'b1100),
 		.rasterX(x),
 		.rasterY(y),

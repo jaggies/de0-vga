@@ -64,6 +64,15 @@ output wire	[7:0] VGA_BLU;
 output wire	[7:0] VGA_GRN;
 output wire	[7:0] VGA_RED;
 
+// TODO: hook up SDRAM
+assign sd_ba = 0;
+assign sd_dqm = 0;
+assign sd_cs = 0;
+assign sd_we = 0;
+assign sd_ras = 0;
+assign sd_cas = 0;
+assign sd_addr = 0;
+
 `include "cpu/cpu_defs.v"
 wire	[11:0] column;
 wire	cpu_clk;
@@ -132,7 +141,7 @@ debug debug_raster (
 	.data1({20'd0, maxRow}),
 	.data2(sd_addr),
 	.data3(sd_data),
-	.data4(32'b0),
+	.data4(videoAddr),
 	.data5({cpu_ds, cpu_read, cpu_write}),
 	.data6(cpu_addr),
 	.data7(cpu_data_out),
@@ -181,35 +190,39 @@ pwm	fanctl(
 	defparam	fanctl.VALUE = 96;
 	defparam	fanctl.WIDTH = 8;
 
+wire [ADDR_BUS_WIDTH-1:0] videoAddr;
+wire [DATA_BUS_WIDTH-1:0] videoData;
+wire videoRead;
+wire videoStall;
 vgaBlock	vga_block_inst(
-	.cpu_clk(cpu_clk),
-	.cpu_we(cpu_write),
-	.cpu_oe(cpu_read),
+	//.reset(rst),
+	.cpuClk(cpu_clk),
+	.cpuEn(cs_gfx_control),
+	.cpuAddr(cpu_addr),
+	.cpuDataOut(cpu_data_in),
+	.cpuDataIn(cpu_data_out),
+	.cpuRead(cpu_read),
+	.cpuWrite(cpu_write),
+	.videoAddr(videoAddr),
+	.videoData(videoData),
+	.videoRead(videoRead),
+	.stall(videoStall),
 	.dotclk(dotclk),
 	.overlay(overlay),
-	.sd_clk(sdram_clk),
-	.sd_data(sd_data),
-	.test(test),
+	.x(column),
+	.y(row),
+	.red(VGA_RED),
+	.grn(VGA_GRN),
+	.blu(VGA_BLU),
 	.hsync(VGA_HSYNC),
 	.vsync(VGA_VSYNC),
 	.blank_n(VGA_BLANK_N),
 	.sync_n(VGA_SYNC_N),
-	.sd_cs(sd_cs),
-	.sd_we(sd_we),
-	.sd_ras(sd_ras),
-	.sd_cas(sd_cas),
-	.blu(VGA_BLU),
-	.grn(VGA_GRN),
-	.red(VGA_RED),
-	.sd_addr(sd_addr),
-	.sd_ba(sd_ba),
-	.sd_dqm(sd_dqm),
-	.x(column),
-	.y(row));
-	defparam	vga_block_inst.ADDR_SIZE = 24;
+	.test(test));
+	defparam	vga_block_inst.ADDR_SIZE = ADDR_BUS_WIDTH;
 	defparam	vga_block_inst.COLOR_DEPTH = 8;
 	defparam	vga_block_inst.VGA_MODE = 5;
-	defparam	vga_block_inst.WORD_SIZE = 16;
+	defparam	vga_block_inst.WORD_SIZE = DATA_BUS_WIDTH;
 	defparam	vga_block_inst.ZOOM_SIZE = 8;
 
 assign	VGA_DOTCLK = dotclk_adj;

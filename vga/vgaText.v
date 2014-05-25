@@ -10,7 +10,7 @@ module vgaText(
 	input [11:0] rasterX,
 	input [11:0] rasterY,
 	output videoOut);
-parameter ADDR_SIZE = 14;
+parameter ADDR_SIZE = 15;
 parameter FONT_HEIGHT = 16;
 parameter WORD_SIZE = 8;
 
