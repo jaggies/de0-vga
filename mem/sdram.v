@@ -23,11 +23,16 @@ module sdram (
     output sd_cas
 );
 
-// TODO: Make these configurable
-localparam RAS_CAS_DELAY = 3'd3;  // RAS -> CAS delay in sd_clk cycles
-localparam INITIAL_DELAY = 5'h1f;  // sd_clk cycles to initialize SDRAM (min 200us)
+// Mode register definition (IS42S16160B, p.24)
+parameter BURST_MODE_WRITE = 1'b1; // Write burst (0) Programmable, (1) Single location
+parameter LATENCY_MODE = 3'd3; // CAS latency (sd_clk cycles). Only 3'd2 and 3'd3 are valid
+parameter BURST_TYPE = 1'b0;   // (0) Sequential, (1) Interleaved
+parameter BURST_LENGTH = 3'b010; // 000=1, 001=2, 010=4, 011=8, 111=full page
+parameter MODE = { 3'b000, BURST_MODE_WRITE, 2'b00, LATENCY_MODE, BURST_TYPE, BURST_LENGTH };
+parameter RAS_CAS_DELAY = 3'd3;  // RAS -> CAS delay in sd_clk cycles
+parameter INITIAL_DELAY = 5'h1f;  // sd_clk cycles to initialize SDRAM (min 200us)
 
-// SDRAM commands (IS42S16160B, p.8)
+// SDRAM commands {sd_cs, sd_ras, sd_cas, sd_we} - see (IS42S16160B, p.8)
 localparam SDRAM_CMD_LOAD_MODE = 4'b0000;
 localparam SDRAM_CMD_AUTO_REFRESH = 4'b0001;
 localparam SDRAM_CMD_PRECHARGE = 4'b0010;
@@ -37,13 +42,6 @@ localparam SDRAM_CMD_READ = 4'b0101;
 localparam SDRAM_CMD_TERM_BURST = 4'b0110;
 localparam SDRAM_CMD_NOP = 4'b0111;
 localparam SDRAM_CMD_INH = 4'b1111;
-
-// Mode register definition (IS42S16160B, p.24) (TODO: Make configurable?)
-localparam BURST_MODE_WRITE = 1'b1; // Write burst (0) Programmable, (1) Single location
-localparam LATENCY_MODE = 3'd3; // CAS latency (sd_clk cycles)
-localparam BURST_TYPE = 1'b0;   // (0) Sequential, (1) Interleaved
-localparam BURST_LENGTH = 3'b010; // 000=1, 001=2, 010=4, 011=8, 111=full page
-localparam MODE = { 3'b000, BURST_MODE_WRITE, 2'b00, LATENCY_MODE, BURST_TYPE, BURST_LENGTH };
 
 localparam STATE_FIRST     = 4'd0;
 localparam STATE_CMD_START = 4'd1;
