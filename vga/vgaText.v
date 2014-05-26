@@ -10,15 +10,16 @@ module vgaText(
 	input [11:0] rasterX,
 	input [11:0] rasterY,
 	output videoOut);
-parameter ADDR_SIZE = 15;
+parameter ADDR_SIZE = 14;
 parameter FONT_HEIGHT = 16;
 parameter WORD_SIZE = 8;
+localparam MEM_SIZE = 120*75; // enough for 120x75 == 1920x1200
 
 reg [WORD_SIZE-1:0] char;
 
 // TODO: Move address calculation to font file...
 //assign re_addr = {rasterY[10:4], rasterX[10:3]}; // 8 x 16 font
-assign re_addr = {rasterY[10:4], rasterX[11:4]}; // 16 x 16 font
+assign re_addr = {rasterY[10:4], rasterX[10:4]}; // 16 x 16 font
 
 reg [7:0] data_in;
 wire [7:0] data_out;
@@ -36,6 +37,7 @@ dual_clock_ram ram(
 	.clk2(dotclk));
 	defparam ram.ADDR_SIZE = ADDR_SIZE;
 	defparam ram.WORD_SIZE = WORD_SIZE;
+	defparam ram.MEM_SIZE = MEM_SIZE;
 
 // Test for memory block write
 always @ (posedge cpu_clk) begin
@@ -109,8 +111,9 @@ module dual_clock_ram(
 );
 parameter ADDR_SIZE;
 parameter WORD_SIZE;
+parameter MEM_SIZE;
 
-reg [7:0] mem [0 : (1<<ADDR_SIZE) - 1];
+reg [7:0] mem [0 : MEM_SIZE];
 
 always @ (posedge clk1) begin
 	if (we) mem[write_address] <= d;
