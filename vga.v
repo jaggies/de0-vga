@@ -17,52 +17,36 @@
 // CREATED		"Sat May  3 01:46:22 2014"
 
 module vga(
-	RESET,
-	CLOCK_50,
-	MODE,
-	SW,
-	VGA_HSYNC,
-	VGA_VSYNC,
-	sd_cs,
-	sd_we,
-	sd_ras,
-	sd_cas,
-	VGA_BLANK_N,
-	VGA_DOTCLK,
-	VGA_SYNC_N,
-	FAN_CTL,
-	LED,
-	sd_addr,
-	sd_ba,
-	sd_data,
-	sd_dqm,
-	VGA_BLU,
-	VGA_GRN,
-	VGA_RED
-);
+	// Buttons, switches and clocks
+	input wire RESET,
+	input wire CLOCK_50,
+	input wire MODE,
+	input wire [3:0] SW,
 
-input wire	RESET;
-input wire	CLOCK_50;
-input wire	MODE;
-input wire	[3:0] SW;
-output wire	VGA_HSYNC;
-output wire	VGA_VSYNC;
-output wire	sd_cs;
-output wire	sd_we;
-output wire	sd_ras;
-output wire	sd_cas;
-output wire	VGA_BLANK_N;
-output wire	VGA_DOTCLK;
-output wire	VGA_SYNC_N;
-output wire	FAN_CTL;
-output wire	[7:0] LED;
-output wire	[12:0] sd_addr;
-output wire	[1:0] sd_ba;
-inout wire	[15:0] sd_data;
-output wire	[1:0] sd_dqm;
-output wire	[7:0] VGA_BLU;
-output wire	[7:0] VGA_GRN;
-output wire	[7:0] VGA_RED;
+	// SDRAM interface
+	output wire	sd_cs,
+	output wire	sd_we,
+	output wire	sd_ras,
+	output wire	sd_cas,
+	output wire	[12:0] sd_addr,
+	output wire	[1:0] sd_ba,
+	inout wire [15:0] sd_data,
+	output wire	[1:0] sd_dqm,
+
+	// Video output interface
+	output wire	VGA_HSYNC,
+	output wire	VGA_VSYNC,
+	output wire	VGA_BLANK_N,
+	output wire	VGA_DOTCLK,
+	output wire	VGA_SYNC_N,
+	output wire	[7:0] VGA_BLU,
+	output wire	[7:0] VGA_GRN,
+	output wire	[7:0] VGA_RED,
+
+	// Blinky lights and misc
+	output wire	FAN_CTL,
+	output wire	[7:0] LED
+);
 
 // TODO: hook up SDRAM
 assign sd_ba = 0;
@@ -72,6 +56,7 @@ assign sd_we = 0;
 assign sd_ras = 0;
 assign sd_cas = 0;
 assign sd_addr = 0;
+assign sd_data = 16'd0;
 
 `include "cpu/cpu_defs.v"
 wire	[11:0] column;
@@ -154,7 +139,7 @@ debug debug_raster (
 
 assign overlay = cpu_overlay | raster_overlay;
 
-pll	inst(
+pll inst(
 	.inclk0(CLOCK_50),
 	.c0(dotclk),
 	.c1(sdram_clk),
@@ -162,10 +147,11 @@ pll	inst(
 	.c3(dotclk_adj));
     
 mode vgaMode(
-	.clk(MODE),
+	.clk(cpu_clk),
+	.in(!MODE),
 	.out(test));
 
-cpu1632	cpu (
+cpu1632 cpu (
 	.reset(rst),
 	.cpu_clk(cpu_clk),
 	.cpu_data_in(cpu_data_in),
@@ -183,7 +169,7 @@ cpu1632	cpu (
 	.cpu_data_out(cpu_data_out),
 	.cpu_ds(cpu_ds));
 	
-pwm	fanctl(
+pwm fanctl(
 	.clk(cpu_clk),
 	.reset(rst),
 	.pwm(FAN_CTL));
@@ -194,7 +180,7 @@ wire [ADDR_BUS_WIDTH-1:0] videoAddr;
 wire [DATA_BUS_WIDTH-1:0] videoData;
 wire videoRead;
 wire videoStall;
-vgaBlock	vga_block_inst(
+vgaBlock vga_block_inst(
 	//.reset(rst),
 	.cpuClk(cpu_clk),
 	.cpuEn(cs_gfx_control),
@@ -221,7 +207,7 @@ vgaBlock	vga_block_inst(
 	.test(test));
 	defparam	vga_block_inst.ADDR_SIZE = ADDR_BUS_WIDTH;
 	defparam	vga_block_inst.COLOR_DEPTH = 8;
-	defparam	vga_block_inst.VGA_MODE = 5;
+	defparam	vga_block_inst.VGA_MODE = 6;
 	defparam	vga_block_inst.WORD_SIZE = DATA_BUS_WIDTH;
 	defparam	vga_block_inst.ZOOM_SIZE = 8;
 
