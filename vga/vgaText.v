@@ -69,7 +69,7 @@ end
 always @ (posedge dotclk) begin
 	case (test)
 		1'b0: char <= data_out;
-		1'b1: char <= {rasterY[7:4], rasterX[6:3]};
+		1'b1: char <= {rasterY[7:4], rasterX[7:4]};
 	endcase
 end
 
