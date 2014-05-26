@@ -87,6 +87,16 @@ always @(posedge clk) begin
 			grn <= COLOR_BLACK;
 			blu <= COLOR_BLACK;
 		end
+		4'b1110 : begin // horizontal lines
+			red <= y[0] ? COLOR_WHITE : COLOR_BLACK;
+			grn <= y[0] ? COLOR_WHITE : COLOR_BLACK;
+			blu <= y[0] ? COLOR_WHITE : COLOR_BLACK;
+		end
+		4'b1111 : begin // vertical lines
+			red <= x[0] ? COLOR_WHITE : COLOR_BLACK;
+			grn <= x[0] ? COLOR_WHITE : COLOR_BLACK;
+			blu <= x[0] ? COLOR_WHITE : COLOR_BLACK;
+		end
 		default : begin
 			red <= COLOR_BLACK;
 			grn <= COLOR_BLACK;
