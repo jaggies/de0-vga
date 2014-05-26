@@ -104,8 +104,8 @@ font16x16 text(
 endmodule
 
 module dual_clock_ram(
-	output reg [7:0] q,
-	input [7:0] d,
+	output reg [WORD_SIZE-1:0] q,
+	input [WORD_SIZE-1:0] d,
 	input [ADDR_SIZE-1:0] write_address, read_address,
 	input we, clk1, clk2
 );
@@ -113,7 +113,7 @@ parameter ADDR_SIZE;
 parameter WORD_SIZE;
 parameter MEM_SIZE;
 
-reg [7:0] mem [0 : MEM_SIZE];
+reg [WORD_SIZE-1:0] mem [0 : MEM_SIZE-1];
 
 always @ (posedge clk1) begin
 	if (we) mem[write_address] <= d;
