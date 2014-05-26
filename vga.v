@@ -69,7 +69,6 @@ wire	cpu_read;
 wire	cpu_write;
 wire	dotclk;
 wire	dotclk_adj;
-wire	overlay;
 wire	[11:0] row;
 wire	rst;
 wire	sdram_clk;
@@ -137,8 +136,6 @@ debug debug_raster (
 	defparam	debug_raster.X = 96;
 	defparam	debug_raster.Y = 32;
 
-assign overlay = cpu_overlay | raster_overlay;
-
 pll inst(
 	.inclk0(CLOCK_50),
 	.c0(dotclk),
@@ -194,7 +191,7 @@ vgaBlock vga_block_inst(
 	.videoRead(videoRead),
 	.stall(videoStall),
 	.dotclk(dotclk),
-	.overlay(overlay),
+	.overlay({cpu_overlay, raster_overlay}),
 	.x(column),
 	.y(row),
 	.red(VGA_RED),

@@ -18,7 +18,7 @@ module vgaBlock(
 
 	// Video interface
 	input dotclk,
-	input overlay,
+	input [1:0] overlay,
 	output wire [11:0] x,
 	output wire [11:0] y,
 	output reg [COLOR_DEPTH-1:0] red,
@@ -45,10 +45,6 @@ module vgaBlock(
 	wire [COLOR_DEPTH-1:0] testRed, testGrn, testBlu; // test pattern color
 	wire [COLOR_DEPTH-1:0] frameRed, frameGrn, frameBlu; // framebuffer color
 
-	assign frameRed = 8'd10; // TODO
-	assign frameGrn = 8'd10; // TODO
-	assign frameBlu = 8'd80; // TODO
-	assign cpuDataOut = 32'd0; // TODO
 	assign videoRead = 1'd1; // TODO: should be 1 only to fill the video FIFO
 
 	// TODO: Make these CPU-accessible registers
@@ -79,10 +75,25 @@ module vgaBlock(
 	end
 
 	always @ (posedge dotclk) begin
-		// TODO: reset videoAddr ealier; this adds one extra clock delay
-		if (x == 0 && y == 0) videoAddr <= 32'd0;
-		else if (!blank_n) videoAddr <= videoAddr + 32'd1; // TODO: increment this based on BPP
+		if (x == hpix && y == vpix) videoAddr <= 32'd0;
+		else if (visible) videoAddr <= videoAddr + 32'd1; // TODO: increment this based on BPP
 	end
+
+	lut256(
+		.cpuClk(cpuClk),
+		.en(cpuEn),
+		.cpuAddr(cpuAddr[7:0]),
+		.cpuDataIn(cpuDataIn),
+		.cpuDataOut(cpuDataOut),
+		.cpuRead(cpuRead),
+		.cpuWrite(cpuWrite),
+		.dotclk(dotclk),
+		.index(videoAddr[7:0]), // TODO
+		.overlay(textOverlay ? 2'd3 : overlay),
+		.red(frameRed),
+		.grn(frameGrn),
+		.blu(frameBlu)
+	);
 
 	vgaTiming timing(
 		.dotclk(dotclk), 
@@ -103,7 +114,7 @@ module vgaBlock(
 		.hsync(hsync_int),
 		.vsync(vsync_int)
 		);
-	
+
 	vgaText text(
 		.dotclk(dotclk),
 		.cpu_clk(cpuClk),
@@ -129,7 +140,7 @@ module vgaBlock(
 		.vend(vend),
 		.vtotal(vtotal)
 		);
-		
+
 	defparam test1.COLOR_DEPTH = COLOR_DEPTH;
 	vgaTest test1(
 		.clk(dotclk),
@@ -144,9 +155,9 @@ module vgaBlock(
 		);
 
 	always @(posedge dotclk) begin
-		red <= visible ? ((overlay||textOverlay) ? COLOR_WHITE : (test == 4'b0 ? frameRed : testRed)) : COLOR_BLACK;
-		grn <= visible ? ((overlay||textOverlay) ? COLOR_WHITE : (test == 4'b0 ? frameGrn : testGrn)) : COLOR_BLACK;
-		blu <= visible ? ((overlay||textOverlay) ? COLOR_WHITE : (test == 4'b0 ? frameBlu : testBlu)) : COLOR_BLACK;
+		red <= visible ? ((test == 4'b0 ? frameRed : testRed)) : COLOR_BLACK;
+		grn <= visible ? ((test == 4'b0 ? frameGrn : testGrn)) : COLOR_BLACK;
+		blu <= visible ? ((test == 4'b0 ? frameBlu : testBlu)) : COLOR_BLACK;
 		visible <= visible_w;
 	end
 
