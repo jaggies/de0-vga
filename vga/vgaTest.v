@@ -22,78 +22,67 @@ assign b = blu;
 
 always @(posedge clk) begin
 	case (testMode)
-		4'b0001 : begin
-			// Decreasing grey ramp
+		4'b0001 : begin // Decreasing grey ramp
 			red <= ~x[COLOR_DEPTH:1]; 
 			grn <= ~x[COLOR_DEPTH:1]; 
 			blu <= ~x[COLOR_DEPTH:1];
 		end
-		4'b0010 : begin	
-			// Checkerboard 
+		4'b0010 : begin	// Checkerboard fine
 			red <= {COLOR_DEPTH{x[0]^y[0]}}; 
 			grn <= {COLOR_DEPTH{x[0]^y[0]}}; 
 			blu <= {COLOR_DEPTH{x[0]^y[0]}}; 
 		end
-		4'b0011 : begin	
-			// Checkerboard 
+		4'b0011 : begin	// Checkerboard course
 			red <= {COLOR_DEPTH{x[5]^y[5]}}; 
 			grn <= {COLOR_DEPTH{x[5]^y[5]}}; 
 			blu <= {COLOR_DEPTH{x[5]^y[5]}}; 
 		end
-		4'b0100 : begin
-			// Color ramp 
+		4'b0100 : begin // 2D Color ramp
 			red <= x[COLOR_DEPTH:1];
 			grn <= y[COLOR_DEPTH:1];
 			blu <= y[COLOR_DEPTH+3:4];	
 		end
-		4'b0101 : begin
-			// Color ramp 
+		4'b0101 : begin // Red color ramp
 			red <= x[COLOR_DEPTH:1];
 			grn <= 0;
 			blu <= 0;	
 		end
-		4'b0110 : begin
-			// Color ramp 
+		4'b0110 : begin // Green color ramp
 			red <= 0;
 			grn <= x[COLOR_DEPTH:1];
 			blu <= 0;	
 		end
-		4'b0111 : begin
-			// Color ramp 
+		4'b0111 : begin // Blue color ramp
 			red <= 0;
 			grn <= 0;
 			blu <= x[COLOR_DEPTH:1];	
 		end
-		4'b1000 : begin
-			// LSB red
+		4'b1000 : begin // LSB red
 			red <= x[5]^y[5] ? LSB_TEST_HIGH : LSB_TEST_LOW;
 			grn <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
 			blu <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
 		end
-		4'b1001 : begin
-			// LSB green 
+		4'b1001 : begin // LSB green
 			red <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
 			grn <= x[5]^y[5] ? LSB_TEST_HIGH : LSB_TEST_LOW;
 			blu <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
 		end
-		4'b1010 : begin
-			// LSB blue 
+		4'b1010 : begin // LSB blue
 			red <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
 			grn <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
 			blu <= x[5]^y[5] ? LSB_TEST_HIGH : LSB_TEST_LOW;
 		end
-		4'b1011 : begin
-			// white
+		4'b1011 : begin // All white
 			red <= COLOR_WHITE;
 			grn <= COLOR_WHITE;
 			blu <= COLOR_WHITE;
 		end
-		4'b1100 : begin
+		4'b1100 : begin // Border test
 			red <= (x == 0 || y == 0 || x == xres-1 || y == yres-1) ? COLOR_WHITE : COLOR_BLACK;
 			grn <= (x == 0 || y == 0 || x == xres-1 || y == yres-1) ? COLOR_WHITE : COLOR_BLACK;
 			blu <= (x == 0 || y == 0 || x == xres-1 || y == yres-1) ? COLOR_WHITE : COLOR_BLACK;	
 		end
-		4'b1101 : begin
+		4'b1101 : begin // 16x16 grid test
 			red <= (x[3:0] == 4'b0 || y[3:0] == 4'b0) ? COLOR_WHITE : COLOR_BLACK;
 			grn <= COLOR_BLACK;
 			blu <= COLOR_BLACK;
