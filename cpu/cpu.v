@@ -37,17 +37,25 @@ assign _r7 = REGS[7];
 reg [REG_WIDTH-1:0] REGS [GP_NREGS-1:0];
 
 //
+// Exception triggers and vector
+//
+wire isIllegal, isUnaligned, isBadAccess;
+wire [EXCEPTION_VECTOR_WIDTH-1:0] exceptionVector;
+
+//
 // CPU Control
 //
 wire enable = 1'b1;
 wire [STATE_INDEX_WIDTH-1:0] state;
-cpu_control control1(cpu_clk, enable, reset, stall, state);
+cpu_control control1(reset, cpu_clk, enable, stall, isIllegal, isUnaligned, isBadAccess,
+	exceptionVector, state);
 
 //
 // Instruction fetch
 //
 wire [INSTR_WIDTH-1:0] instr;
-cpu_fetch fetch1(cpu_clk, state == STATE_FETCH, REGS[PC], instr, stall);
+cpu_fetch fetch1(reset, cpu_clk, state == STATE_FETCH, REGS[PC], instr, stall, isUnaligned,
+	isBadAccess);
 
 //
 // Instruction decode
@@ -57,8 +65,9 @@ wire [REG_INDEX_WIDTH-1:0] srcReg, dstReg;
 wire [OP_SIZE_WIDTH-1:0] opSize;
 wire isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isMemOp, isImmOp, isRegOp;
 wire [REG_WIDTH-1:0] immData;
-cpu_decode decode1(cpu_clk, state == STATE_DECODE, instr, opCode, srcReg, dstReg,
-		opSize, isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isImmOp, isRegOp, immData);
+cpu_decode decode1(reset, cpu_clk, state == STATE_DECODE, instr, opCode, srcReg, dstReg,
+		opSize, isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isImmOp, isRegOp, isIllegal,
+		immData);
 
 //
 // ALU
@@ -115,6 +124,10 @@ always @ (posedge cpu_clk) begin
 			end 
 		end
 		REGS[PC] <= REGS[PC] + pcIncrement; // TODO: this doesn't work for JR Rx
+		cpu_read <= 1'b0;
+		cpu_write <= 1'b0;
+	end else if (state == STATE_EXCEPTION) begin
+		REGS[PC] <= exceptionVector;
 		cpu_read <= 1'b0;
 		cpu_write <= 1'b0;
 	end

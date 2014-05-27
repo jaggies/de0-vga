@@ -28,6 +28,8 @@ parameter SP = R6;
 parameter PC = R7;
 
 // Pipeline states
+parameter STATE_INDEX_WIDTH = 3;
+
 parameter STATE_RESET = 3'd0;
 parameter STATE_FETCH = 3'd1;
 parameter STATE_DECODE = 3'd2;
@@ -35,7 +37,7 @@ parameter STATE_ALU = 3'd3;
 parameter STATE_MEMORY = 3'd4;
 parameter STATE_FINALIZE = 3'd5;
 parameter STATE_HALT = 3'd6;
-parameter STATE_INDEX_WIDTH = 3;
+parameter STATE_EXCEPTION = 3'd7;
 
 // Reg-Reg operations
 parameter AND		= 5'h00; // AND Rx, Ry : Rx <= Rx & Ry
@@ -73,6 +75,12 @@ parameter JSR		= 5'h18; // JSR Rx, data24 : Rx <= pc, pc <= pc + SIGNED(data24)
 parameter RSR		= 5'h19; // RSR Rx : pc <= Rx
 parameter JMP		= 5'h1a; // JMP data27s
 parameter HLT		= 5'h1f; // HALT
+
+// Exception vectors
+parameter EXCEPTION_VECTOR_WIDTH = 8;
+parameter EXCEPTION_ILLEGAL = 8'h04; // illegal instruction
+parameter EXCEPTION_UNALIGNED = 8'h08; // accessing memory that's not aligned to 32-bits
+parameter EXCEPTION_BAD_ACCESS = 8'h0c; // accessing memory that doesn't exist
 
 `define SIGNED16(d) {{16{d[15]}}, d[15:0]}
 `define SIGNED18(d) {{14{d[17]}}, d[17:0]}

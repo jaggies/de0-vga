@@ -1,4 +1,5 @@
 module cpu_decode(
+	input wire reset,
 	input wire clk,
 	input wire en,
 	input wire [INSTR_WIDTH-1:0] instr,
@@ -6,7 +7,7 @@ module cpu_decode(
 	output reg [OP_SRC_WIDTH-1:0] srcReg,
 	output reg [OP_DST_WIDTH-1:0] dstReg,
 	output reg [OP_SIZE_WIDTH-1:0] opSize,
-	output reg isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isImmOp, isRegOp,
+	output reg isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isImmOp, isRegOp, isIllegal,
 	output reg [REG_WIDTH-1:0] immData
 	);
 	`include "cpu_defs.v"
@@ -15,7 +16,9 @@ module cpu_decode(
 	assign _opCode = instr[31:27];
 	
 	always @ (posedge clk) begin
-		if (en) begin
+		if (reset) begin
+			{isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isImmOp, isRegOp, isIllegal} <= 7'b0;
+		end else if (en) begin
 			opCode <= _opCode;
 			dstReg <= instr[26:24];
 			srcReg <= instr[23:21];
@@ -35,7 +38,7 @@ module cpu_decode(
 				end
 
 				// Format18: [op][dst][src][size][data18s]
-				LOAD, STORE: begin
+				AND, OR, XOR, NOT, ADD, ADC, SUB, MULT, CMP, XCHG, MOV, LOAD, STORE: begin
 					immData <= `SIGNED18(instr);
 				end
 
@@ -48,17 +51,18 @@ module cpu_decode(
 				end
 
 				// Format24(unsigned): [op][dst][data24]
-				ADDIU, CMPIU: begin
+				PUSH, POP, ADDIU, CMPIU: begin
 					immData <= `UNSIGNED24(instr);
 				end
 
 				// Format27: [op][data27s]
-				JL, JNE, JMP: begin
+				HLT, JL, JNE, JMP: begin
 					immData <= `PCSIGNED27(instr);
 				end
 
-				default: 
-					immData <= 32'hdeadbeef;
+				default: begin
+					isIllegal <= 1;
+				end
 			endcase
 		end
 	end

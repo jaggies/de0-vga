@@ -1,19 +1,22 @@
 module cpu_fetch(
+	input wire reset,
 	input wire clk, 
 	input wire en, 
 	input wire [REG_WIDTH-1:0] pc, 
 	output reg[INSTR_WIDTH-1:0] instr,
-	output wire stall);
+	output wire stall,
+	output reg isUnaligned,
+	output reg isBadAccess);
 
 	`include "cpu_defs.v"
 
-	reg [19:0] counter;
+	reg [20:0] counter;
 	wire [31:0] iram [0:1023];
 
 	assign stall = 0 && counter != 0;
 
 	always @ (posedge clk) begin
-		counter <= counter + 20'b1;
+		counter <= counter + 21'b1;
 	end
 
 	genvar i;
@@ -25,8 +28,8 @@ module cpu_fetch(
 
 				// Vector table
 				'h00 : assign iram[i] = {JMP, (27'h00_0100) >> 2};
-				'h01 : assign iram[i] = {JMP, {27'h00_0200) >> 2};
-				'h02 : assign iram[i] = {JMP, {27'h00_0300) >> 2};
+				'h01 : assign iram[i] = {JMP, {27'h00_0200} >> 2};
+				'h02 : assign iram[i] = {JMP, {27'h00_0300} >> 2};
 
 				// Reset starts at 0x100 (0x40 word address)
 				'h40 : assign iram[i] = {MOVIU, R0, 24'h00_0000}; // address
@@ -62,11 +65,20 @@ module cpu_fetch(
 	endgenerate
 
 	always @ (posedge clk) begin
-		if (en) begin
+		if (reset) begin
+			isUnaligned <= 1'b0;
+			isBadAccess <= 1'b0;
+		end else if (en) begin
 			if (pc[1:0] != 2'b00) begin
-				// Illegal address
-			end else if (pc < 1024) instr <= iram[pc[11:2]];
-			else instr <= {HLT, 27'd0};
+				isUnaligned <= 1'b1;
+				instr <= iram[pc[11:2]]; // TODO: remove this
+			end else if (pc < 1024) begin
+				isUnaligned <= 1'b0;
+				instr <= iram[pc[11:2]];
+			end else begin
+				isBadAccess <= 1'b0;
+				instr <= {HLT, 27'd0};
+			end
 		end else begin
 			instr <= instr;
 		end
