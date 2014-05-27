@@ -71,14 +71,12 @@ parameter DEBUG = 0;
 			isUnaligned <= 1'b0;
 			isBadAccess <= 1'b0;
 		end else if (en) begin
-			if (exceptionVector != 8'd0) begin
-				// clear causes
-				isUnaligned <= 1'b0;
-				isBadAccess <= 1'b0;
-			end else if (pc[1:0] != 2'b00) begin
+			if (pc[1:0] != 2'b00) begin
 				isUnaligned <= 1'b1;
 				instr <= iram[pc[11:2]]; // TODO: remove this
 			end else if (pc < 1024) begin
+				isUnaligned <= 1'b0; // clear cause registers
+				isBadAccess <= 1'b0;
 				instr <= iram[pc[11:2]];
 			end else begin
 				isBadAccess <= 1'b0;
