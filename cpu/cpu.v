@@ -95,9 +95,13 @@ always @ (posedge cpu_clk) begin
 		cpu_data_out <= 0;
 		cpu_read <= 1'b0;
 		cpu_write <= 1'b0;
+	// TODO: Move read/write signal generation into control.v
 	end else if (state == STATE_FETCH) begin
 		cpu_addr_out <= REGS[PC]; // instruction fetch
 		cpu_read <= 1'b1;
+	end else if (state == STATE_DECODE) begin
+		cpu_read <= 1'b0;
+		cpu_write <= 1'b0;
 	end else if (state == STATE_MEMORY) begin
 		cpu_ds <= 4'b1111; // All byte lanes enabled: TODO use size argument
 		if (isMemReadOp) begin
@@ -108,6 +112,9 @@ always @ (posedge cpu_clk) begin
 			cpu_data_out <= REGS[srcReg];
 			cpu_write <= 1'b1;
 		end
+	end else if (state == STATE_ALU) begin
+		cpu_read <= 1'b0;
+		cpu_write <= 1'b0;
 	end else if (state == STATE_FINALIZE) begin
 		// FIXME: This is requires because CMP/CMPIU are ALU ops
 		if (opCode != CMP && opCode != CMPIU) begin 
