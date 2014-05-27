@@ -1,2 +1,3 @@
 LINK = g++ ;
-Main tomif : tomif.cpp ;
+Main tomif : tomif.cpp mif.cpp ;
+Main rgb332 : rgb332.cpp mif.cpp ;
