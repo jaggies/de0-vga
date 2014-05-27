@@ -24,37 +24,50 @@ module lut256(
 	end
 
 	// TODO: support reading LUT
-//	dual_clock_ram lutRam(
-//		.d(cpuDataIn[23:0]),
-//		.q({red, grn, blu}),
-//		.write_address(cpuAddr),
-//		.read_address(index),
-//		.we(cpuWrite && en),
-//		.clk1(cpuClk),
-//		.clk2(dotclk));
-//		defparam lutRam.ADDR_SIZE = 8;
-//		defparam lutRam.WORD_SIZE = 24;
-//		defparam lutRam.MEM_SIZE = 256;
-
-	// Create initial LUT for testing...
-	wire [23:0] mem[256];
+	wire [7:0] rlut, glut, blut;
 	wire [23:0] ovl[4];
 	assign ovl[0] = 24'hff0000; // unused
 	assign ovl[1] = 24'h00ff00;
-	assign ovl[2] = 24'h0000ff;
+	assign ovl[2] = 24'hffff00;
 	assign ovl[3] = 24'hffffff;
-	genvar i;
-	generate
-		for (i = 0; i < 256; i = i + 1) begin:dummy
-			// assign mem[i] = {i[7:0], i[7:0], i[7:0]}; // gray ramp
-			assign mem[i] = { {i[7:5], 5'd0}, {i[4:2], 5'd0}, {i[1:0], 6'd0}}; // RGB 332
-		end
-	endgenerate
+	LutRam lutRam(
+		.d(cpuDataIn[23:0]),
+		.q({rlut, glut, blut}),
+		.write_address(cpuAddr),
+		.read_address(index),
+		.we(cpuWrite && en),
+		.clk1(cpuClk),
+		.clk2(dotclk));
+		defparam lutRam.ADDR_SIZE = 8;
+		defparam lutRam.WORD_SIZE = 24;
+		defparam lutRam.MEM_SIZE = 256;
 
 	reg [23:0] value;
 	assign {red, grn, blu} = value;
 	always @ (posedge dotclk) begin
-		value <= (overlay != 2'b0) ? ovl[overlay] : mem[index];
+		value <= (overlay != 2'b0) ? ovl[overlay] : {rlut, glut, blut};
 	end
+
+endmodule
+
+module LutRam(
+	output reg [WORD_SIZE-1:0] q,
+	input [WORD_SIZE-1:0] d,
+	input [ADDR_SIZE-1:0] write_address, read_address,
+	input we, clk1, clk2
+);
+parameter ADDR_SIZE;
+parameter WORD_SIZE;
+parameter MEM_SIZE;
+
+reg [WORD_SIZE-1:0] mem [0 : MEM_SIZE-1] /* synthesis ram_init_file = "vga/rgb332.mif" */;
+
+always @ (posedge clk1) begin
+	if (we) mem[write_address] <= d;
+end
+
+always @ (posedge clk2) begin
+	q <= mem[read_address];
+end
 
 endmodule

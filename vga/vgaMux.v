@@ -38,7 +38,7 @@ lut256(
 	.cpuWrite(cpuWrite),
 	.dotclk(dotclk),
 	.index(index),
-	.overlay(textOverlay ? 2'd3 : overlay),
+	.overlay(overlay),
 	.red(lutRed),
 	.grn(lutGrn),
 	.blu(lutBlu)
