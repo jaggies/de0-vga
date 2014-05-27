@@ -114,7 +114,7 @@ always @ (posedge cpu_clk) begin
 				REGS[dstReg] <= immData;
 			end 
 		end
-		REGS[PC] <= REGS[PC] + pcIncrement;
+		REGS[PC] <= REGS[PC] + pcIncrement; // TODO: this doesn't work for JR Rx
 		cpu_read <= 1'b0;
 		cpu_write <= 1'b0;
 	end

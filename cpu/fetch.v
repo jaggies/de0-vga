@@ -23,27 +23,39 @@ module cpu_fetch(
 				// Verify PC is stable:
 				// 'h00 : assign iram[i] = {ADDI, R0, 24'h01};
 
-				// Memory test
-				'h00 : assign iram[i] = {MOVIU, R0, 24'h00_0000}; // address
-				'h01 : assign iram[i] = {MOVIU, R1, 24'h00_0000}; // data
-				'h02 : assign iram[i] = {MOVIU, R3, 24'h00_0100}; // count = 0x01000000 (16MB)
-				'h03 : assign iram[i] = {SHIFT, R3, 24'h00_0001};
-				'h04 : assign iram[i] = {ADDI, SP, 24'h80}; // Stack starts at 0x80
-				'h05 : assign iram[i] = {STORE, (R0), R1, SIZE_16, 18'h0};
-				'h06 : assign iram[i] = {LOAD,  R2, (R0), SIZE_16, 18'h0};
-				'h07 : assign iram[i] = {CMP, R2, R1, 21'd0};
-				'h08 : assign iram[i] = {AND, R0, R0, 21'd0};// {JNE, 27'hc0baad - 27'h09}; // pc < "c0baad" 
-				'h09 : assign iram[i] = {ADDI, R0, 24'sh2}; // +2 for 16-bit word address
-				'h0a : assign iram[i] = {ADDI, R1, 24'sh2};
-				'h0b : assign iram[i] = {CMPIU, R0, 24'h800000};
-				'h0c : assign iram[i] = {JL, -27'd7};
-				'h0d : assign iram[i] = {MOVIU, R3, 8'h00, 16'h1234};
-				'h0e : assign iram[i] = {ADDI, R3, 24'h5678};
-				'h0f : assign iram[i] = {PUSH, R3, 24'd0};
-				'h10 : assign iram[i] = {POP, R4, 24'd0};
-				'h11 : assign iram[i] = {STORE, (R5), R3, SIZE_32, 18'h0};
-				'h12 : assign iram[i] = {LOAD, R6, (R5), SIZE_32, 18'h0};
-				'h13 : assign iram[i] = {MULT, R0, R3, 21'd0};
+				// Vector table
+				'h00 : assign iram[i] = {JMP, (27'h00_0100) >> 2};
+				'h01 : assign iram[i] = {JMP, {27'h00_0200) >> 2};
+				'h02 : assign iram[i] = {JMP, {27'h00_0300) >> 2};
+
+				// Reset starts at 0x100 (0x40 word address)
+				'h40 : assign iram[i] = {MOVIU, R0, 24'h00_0000}; // address
+				'h41 : assign iram[i] = {MOVIU, R1, 24'h00_0000}; // data
+				'h42 : assign iram[i] = {MOVIU, R3, 24'h00_0100}; // count = 0x01000000 (16MB)
+				'h43 : assign iram[i] = {SHIFT, R3, 24'h00_0001};
+				'h44 : assign iram[i] = {ADDI, SP, 24'h80}; // Stack starts at 0x80
+				'h45 : assign iram[i] = {STORE, (R0), R1, SIZE_16, 18'h0};
+				'h46 : assign iram[i] = {LOAD,  R2, (R0), SIZE_16, 18'h0};
+				'h47 : assign iram[i] = {CMP, R2, R1, 21'd0};
+				'h48 : assign iram[i] = {AND, R0, R0, 21'd0};// {JNE, 27'hc0baad - 27'h09}; // pc < "c0baad" 
+				'h49 : assign iram[i] = {ADDI, R0, 24'sh2}; // +2 for 16-bit word address
+				'h4a : assign iram[i] = {ADDI, R1, 24'sh2};
+				'h4b : assign iram[i] = {CMPIU, R0, 24'h800000};
+				'h4c : assign iram[i] = {JL, -27'd7};
+				'h4d : assign iram[i] = {MOVIU, R3, 8'h00, 16'h1234};
+				'h4e : assign iram[i] = {ADDI, R3, 24'h5678};
+				'h4f : assign iram[i] = {PUSH, R3, 24'd0};
+				'h50 : assign iram[i] = {POP, R4, 24'd0};
+				'h51 : assign iram[i] = {STORE, (R5), R3, SIZE_32, 18'h0};
+				'h52 : assign iram[i] = {LOAD, R6, (R5), SIZE_32, 18'h0};
+				'h53 : assign iram[i] = {MULT, R0, R3, 21'd0};
+
+				// Illegal instruction 0x200
+				'h80 : assign iram[i] = {HLT, 27'd0};
+
+				// Unaligned access 0x300
+				'hc0 : assign iram[i] = {HLT, 27'd0};
+
 				default: assign iram[i] = {HLT, 27'd0};
 			endcase
 		end
@@ -51,7 +63,9 @@ module cpu_fetch(
 
 	always @ (posedge clk) begin
 		if (en) begin
-			if (pc < 1024) instr <= iram[pc[9:0]];
+			if (pc[1:0] != 2'b00) begin
+				// Illegal address
+			end else if (pc < 1024) instr <= iram[pc[11:2]];
 			else instr <= {HLT, 27'd0};
 		end else begin
 			instr <= instr;

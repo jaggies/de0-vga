@@ -7,22 +7,23 @@ module cpu_branch(
 	output reg [REG_WIDTH-1:0] pcIncrement
 	);
 	`include "cpu_defs.v"
+	localparam PCINC = 32'd4; // advance to next word boundary
 	always @ (posedge clk) begin
 		if (en) begin
 			case (opCode)
 				JL: begin
-					pcIncrement <= lt ? immIn : 32'd1;
+					pcIncrement <= lt ? immIn : PCINC;
 				end
 				JNE: begin
-					pcIncrement <= !eq ? immIn : 32'd1;
+					pcIncrement <= !eq ? immIn : PCINC;
 				end
-				JR: begin
+				JR, JSR, JMP: begin
 					pcIncrement <= immIn;
 				end
 				HLT: begin
 					pcIncrement <= 0;
 				end
-				default: pcIncrement <= 1; // TODO: increment with proper addr width
+				default: pcIncrement <= PCINC;
 			endcase
 		end
 	end

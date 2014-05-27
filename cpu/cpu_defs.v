@@ -71,7 +71,7 @@ parameter JNE		= 5'h16; // JNE data27 : pc <= eq ? (pc + 4) : (pc + (SIGNED(sdat
 parameter JR		= 5'h17; // JR Rx, data24 : pc <= Rx + data24
 parameter JSR		= 5'h18; // JSR Rx, data24 : Rx <= pc, pc <= pc + SIGNED(data24)
 parameter RSR		= 5'h19; // RSR Rx : pc <= Rx
-
+parameter JMP		= 5'h1a; // JMP data27s
 parameter HLT		= 5'h1f; // HALT
 
 `define SIGNED16(d) {{16{d[15]}}, d[15:0]}
@@ -79,3 +79,7 @@ parameter HLT		= 5'h1f; // HALT
 `define SIGNED24(d) {{8{d[23]}}, d[23:0]}
 `define SIGNED27(d) {{5{d[26]}}, d[26:0]}
 `define UNSIGNED24(d) {{8{1'b0}}, d[23:0]}
+
+// Used for PC address calculation (always points to a word)
+`define PCSIGNED24(d) {{6{d[23]}}, d[23:0], 2'b00}
+`define PCSIGNED27(d) {{3{d[26]}}, d[26:0], 2'b00}

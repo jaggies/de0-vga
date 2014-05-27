@@ -40,7 +40,10 @@ module cpu_decode(
 				end
 
 				// Format24(signed): [op][dst][data24s]
-				JR, JSR, ADDI, SHIFT: begin
+				JR, JSR: begin
+					immData <= `PCSIGNED24(instr);
+				end
+				ADDI, SHIFT: begin
 					immData <= `SIGNED24(instr);
 				end
 
@@ -50,8 +53,8 @@ module cpu_decode(
 				end
 
 				// Format27: [op][data27s]
-				JL, JNE: begin
-					immData <= `SIGNED27(instr);
+				JL, JNE, JMP: begin
+					immData <= `PCSIGNED27(instr);
 				end
 
 				default: 
