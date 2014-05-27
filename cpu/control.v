@@ -20,7 +20,7 @@ module cpu_control(
 			case (state)
 				STATE_RESET: begin
 					state <= STATE_FETCH;
-					exceptionVector <= 8'h00;
+					exceptionVector <= 8'd0;
 				end
 
 				STATE_FETCH: begin
@@ -28,14 +28,24 @@ module cpu_control(
 				end
 
 				STATE_DECODE: begin
-					state <= STATE_ALU;
+					// TODO: Find a cleaner place to put exception handling
+					if (isUnaligned || isBadAccess) begin
+						exceptionVector <= isUnaligned ? EXCEPTION_UNALIGNED 
+							: EXCEPTION_BAD_ACCESS;
+						state <= STATE_EXCEPTION;
+					end else begin
+						state <= STATE_ALU;
+					end
 				end
 
 				STATE_ALU: begin
+					// TODO: Find a cleaner place to put exception handling
 					if (isIllegal) begin
 						exceptionVector <= EXCEPTION_ILLEGAL;
 						state <= STATE_EXCEPTION;
-					end else state <= STATE_MEMORY;
+					end else begin
+						state <= STATE_MEMORY;
+					end
 				end
 
 				STATE_MEMORY: begin
@@ -51,9 +61,7 @@ module cpu_control(
 				end
 
 				STATE_EXCEPTION: begin
-					if (isIllegal) exceptionVector <= EXCEPTION_ILLEGAL;
-					else if (isUnaligned) exceptionVector <= EXCEPTION_UNALIGNED;
-					else if (isBadAccess) exceptionVector <= EXCEPTION_BAD_ACCESS;
+					exceptionVector <= 8'd0; // instruction decoded before we get here
 					state <= STATE_FETCH;
 				end
 			endcase

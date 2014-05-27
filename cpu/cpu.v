@@ -53,9 +53,10 @@ cpu_control control1(reset, cpu_clk, enable, stall, isIllegal, isUnaligned, isBa
 //
 // Instruction fetch
 //
+// TODO: move is* to memory handler
 wire [INSTR_WIDTH-1:0] instr;
-cpu_fetch fetch1(reset, cpu_clk, state == STATE_FETCH, REGS[PC], instr, stall, isUnaligned,
-	isBadAccess);
+cpu_fetch fetch1(reset, cpu_clk, state == STATE_FETCH || state == STATE_EXCEPTION,
+	REGS[PC], exceptionVector, instr, stall, isUnaligned, isBadAccess);
 
 //
 // Instruction decode
@@ -63,11 +64,11 @@ cpu_fetch fetch1(reset, cpu_clk, state == STATE_FETCH, REGS[PC], instr, stall, i
 wire [OPCODE_WIDTH-1:0] opCode;
 wire [REG_INDEX_WIDTH-1:0] srcReg, dstReg;
 wire [OP_SIZE_WIDTH-1:0] opSize;
-wire isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isMemOp, isImmOp, isRegOp;
+wire isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isMemOp, isImmOp, isRegOp, isJmp;
 wire [REG_WIDTH-1:0] immData;
 cpu_decode decode1(reset, cpu_clk, state == STATE_DECODE, instr, opCode, srcReg, dstReg,
 		opSize, isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isImmOp, isRegOp, isIllegal,
-		immData);
+		isJmp, immData);
 
 //
 // ALU
@@ -123,10 +124,12 @@ always @ (posedge cpu_clk) begin
 				REGS[dstReg] <= immData;
 			end 
 		end
-		REGS[PC] <= REGS[PC] + pcIncrement; // TODO: this doesn't work for JR Rx
+		// TODO: this doesn't work for JR Rx
+		REGS[PC] <= (isJmp ? 32'd0 : REGS[PC]) + pcIncrement;
 		cpu_read <= 1'b0;
 		cpu_write <= 1'b0;
 	end else if (state == STATE_EXCEPTION) begin
+		REGS[FP] <= REGS[PC]; // TODO: preserve FP on stack
 		REGS[PC] <= exceptionVector;
 		cpu_read <= 1'b0;
 		cpu_write <= 1'b0;

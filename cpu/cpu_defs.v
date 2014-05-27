@@ -24,6 +24,7 @@ parameter R4 = 3'd4;
 parameter R5 = 3'd5;
 parameter R6 = 3'd6;
 parameter R7 = 3'd7;
+parameter FP = R5;
 parameter SP = R6;
 parameter PC = R7;
 
