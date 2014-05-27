@@ -27,8 +27,8 @@ module lut256(
 	wire [7:0] rlut, glut, blut;
 	wire [23:0] ovl[4];
 	assign ovl[0] = 24'hff0000; // unused
-	assign ovl[1] = 24'h00ff00;
-	assign ovl[2] = 24'hffff00;
+	assign ovl[1] = 24'hff0000;
+	assign ovl[2] = 24'h00ff00;
 	assign ovl[3] = 24'hffffff;
 	LutRam lutRam(
 		.d(cpuDataIn[23:0]),
