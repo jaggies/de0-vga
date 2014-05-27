@@ -88,7 +88,7 @@ module vgaBlock(
 		.cpuRead(cpuRead),
 		.cpuWrite(cpuWrite),
 		.dotclk(dotclk),
-		.index(videoAddr[7:0]), // TODO
+		.index(0), // videoAddr[7:0]), // TODO
 		.overlay(textOverlay ? 2'd3 : overlay),
 		.red(frameRed),
 		.grn(frameGrn),
