@@ -28,7 +28,7 @@ module cpu_control(
 				end
 
 				STATE_DECODE: begin
-					// TODO: Find a cleaner place to put exception handling
+					// TODO: Find a cleaner place to catch exception
 					if (isUnaligned || isBadAccess) begin
 						exceptionVector <= isUnaligned ? EXCEPTION_UNALIGNED 
 							: EXCEPTION_BAD_ACCESS;
@@ -39,7 +39,7 @@ module cpu_control(
 				end
 
 				STATE_ALU: begin
-					// TODO: Find a cleaner place to put exception handling
+					// TODO: Find a cleaner place to catch exception
 					if (isIllegal) begin
 						exceptionVector <= EXCEPTION_ILLEGAL;
 						state <= STATE_EXCEPTION;

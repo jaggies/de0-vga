@@ -11,9 +11,10 @@ module cpu_fetch(
 
 `include "cpu_defs.v"
 parameter DEBUG = 0;
+parameter MEM_SIZE = 1024;
 
 	reg [20:0] counter;
-	wire [31:0] iram [0:1023];
+	wire [31:0] iram [MEM_SIZE];
 
 	assign stall = DEBUG && counter != 0;
 
@@ -30,8 +31,9 @@ parameter DEBUG = 0;
 
 				// Vector table
 				'h00 : assign iram[i] = {JMP, (27'h00_0100) >> 2};
-				'h01 : assign iram[i] = {JMP, {27'h00_0200} >> 2};
-				'h02 : assign iram[i] = {JMP, {27'h00_0300} >> 2};
+				'h01 : assign iram[i] = {JMP, {27'h00_0300} >> 2};
+				'h02 : assign iram[i] = {JMP, {27'h00_0310} >> 2};
+				'h03 : assign iram[i] = {JMP, {27'h00_0320} >> 2};
 
 				// Reset starts at 0x100 (0x40 word address)
 				'h40 : assign iram[i] = {MOVIU, R0, 24'h00_0000}; // address
@@ -54,12 +56,19 @@ parameter DEBUG = 0;
 				'h51 : assign iram[i] = {STORE, (R5), R3, SIZE_32, 18'h0};
 				'h52 : assign iram[i] = {LOAD, R6, (R5), SIZE_32, 18'h0};
 				'h53 : assign iram[i] = {MULT, R0, R3, 21'd0};
+				'h54 : assign iram[i] = {JMP, {27'h80_0000} >> 2};
 
-				// Illegal instruction 0x200
-				'h80 : assign iram[i] = {HLT, 27'd0};
+				// Illegal instruction 0x300
+				'hc0 : assign iram[i] = {MOVIU, R0, 24'h00_177e};
+				'hc1 : assign iram[i] = {ADDI, R0, 24'h00_6a70};
 
-				// Unaligned access 0x300
-				'hc0 : assign iram[i] = {HLT, 27'd0};
+				// Unaligned access 0x310
+				'hc4 : assign iram[i] = {MOVIU, R0, 24'h00_acce};
+				'hc5 : assign iram[i] = {ADDI, R0, 24'h55ed};
+
+				// Bad access 0x320
+				'hc8 : assign iram[i] = {MOVIU, R0, 24'h00_bada};
+				'hc9 : assign iram[i] = {ADDI, R0, 24'hcce5};
 
 				default: assign iram[i] = {HLT, 27'd0};
 			endcase
@@ -73,14 +82,12 @@ parameter DEBUG = 0;
 		end else if (en) begin
 			if (pc[1:0] != 2'b00) begin
 				isUnaligned <= 1'b1;
-				instr <= iram[pc[11:2]]; // TODO: remove this
-			end else if (pc < 1024) begin
+			end else if (pc >= MEM_SIZE) begin
+				isBadAccess <= 1'b1;
+			end else begin
 				isUnaligned <= 1'b0; // clear cause registers
 				isBadAccess <= 1'b0;
 				instr <= iram[pc[11:2]];
-			end else begin
-				isBadAccess <= 1'b0;
-				instr <= {HLT, 27'd0};
 			end
 		end else begin
 			instr <= instr;
