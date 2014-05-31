@@ -69,9 +69,24 @@ wire [REG_INDEX_WIDTH-1:0] srcReg, dstReg;
 wire [OP_SIZE_WIDTH-1:0] opSize;
 wire isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isMemOp, isImmOp, isRegOp, isJmp;
 wire [REG_WIDTH-1:0] immData;
-cpu_decode decode1(reset, cpu_clk, state == STATE_DECODE, instr, opCode, srcReg, dstReg,
-		opSize, isAluOp, isAluOp64, isMemReadOp, isMemWriteOp, isImmOp, isRegOp, isIllegal,
-		isJmp, immData);
+cpu_decode decode1(
+	.reset(reset),
+	.clk(cpu_clk),
+	.en(state == STATE_DECODE),
+	.instr(instr),
+	.opCode(opCode),
+	.srcReg(srcReg),
+	.dstReg(dstReg),
+	.opSize(opSize),
+	.isAluOp(isAluOp),
+	.isAluOp64(isAluOp64),
+	.isMemReadOp(isMemReadOp),
+	.isMemWriteOp(isMemWriteOp),
+	.isImmOp(isImmOp),
+	.isRegOp(isRegOp),
+	.isIllegal(isIllegal),
+	.isJmp(isJmp),
+	.immData(immData));
 
 //
 // ALU
@@ -100,8 +115,9 @@ always @ (posedge cpu_clk) begin
 		cpu_write <= 1'b0;
 	// TODO: Move read/write signal generation into control.v
 	end else if (state == STATE_FETCH) begin
-		cpu_addr_out <= REGS[PC]; // instruction fetch
-		cpu_read <= 1'b1;
+		// FIXME!!!!!!
+		// cpu_addr_out <= REGS[PC]; // instruction fetch
+		// cpu_read <= 1'b1;
 	end else if (state == STATE_DECODE) begin
 		cpu_read <= 1'b0;
 		cpu_write <= 1'b0;
