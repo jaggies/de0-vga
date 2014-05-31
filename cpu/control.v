@@ -44,7 +44,7 @@ module cpu_control(
 						exceptionVector <= EXCEPTION_ILLEGAL;
 						state <= STATE_EXCEPTION;
 					end else begin
-						state <= STATE_MEMORY;
+						state <= stall ? state : STATE_MEMORY;
 					end
 				end
 
@@ -53,7 +53,7 @@ module cpu_control(
 				end
 
 				STATE_FINALIZE: begin
-					state <= STATE_FETCH;
+					state <= stall ? state : STATE_FETCH;
 				end
 
 				STATE_HALT: begin
