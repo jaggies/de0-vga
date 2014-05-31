@@ -41,14 +41,14 @@ parameter MEM_SIZE = 1024;
 				'h42 : assign iram[i] = {MOVIU, R3, 24'h00_0100}; // count = 0x01000000 (16MB)
 				'h43 : assign iram[i] = {SHIFT, R3, 24'h00_0001};
 				'h44 : assign iram[i] = {ADDI, SP, 24'h80}; // Stack starts at 0x80
-				'h45 : assign iram[i] = {STORE, (R0), R1, SIZE_16, 18'h0};
-				'h46 : assign iram[i] = {LOAD,  R2, (R0), SIZE_16, 18'h0};
+				'h45 : assign iram[i] = {STORE, (R0), R1, SIZE_32, 18'h0};
+				'h46 : assign iram[i] = {LOAD,  R2, (R0), SIZE_32, 18'h0};
 				'h47 : assign iram[i] = {CMP, R2, R1, 21'd0};
-				'h48 : assign iram[i] = {AND, R0, R0, 21'd0};// {JNE, 27'hc0baad - 27'h09}; // pc < "c0baad" 
-				'h49 : assign iram[i] = {ADDI, R0, 24'sh2}; // +2 for 16-bit word address
-				'h4a : assign iram[i] = {ADDI, R1, 24'sh2};
+				'h48 : assign iram[i] = {JNE, 27'hb0 - i[26:0]}; // bad compare
+				'h49 : assign iram[i] = {ADDI, R0, 24'sh4}; // +4 for 16-bit word address
+				'h4a : assign iram[i] = {ADDI, R1, 24'sh4};
 				'h4b : assign iram[i] = {CMPIU, R0, 24'h800000};
-				'h4c : assign iram[i] = {JL, -27'd7};
+				'h4c : assign iram[i] = {JL, 27'h45 - i[26:0]};
 				'h4d : assign iram[i] = {MOVIU, R3, 8'h00, 16'h1234};
 				'h4e : assign iram[i] = {ADDI, R3, 24'h5678};
 				'h4f : assign iram[i] = {PUSH, R3, 24'd0};
@@ -57,6 +57,9 @@ parameter MEM_SIZE = 1024;
 				'h52 : assign iram[i] = {LOAD, R6, (R5), SIZE_32, 18'h0};
 				'h53 : assign iram[i] = {MULT, R0, R3, 21'd0};
 				'h54 : assign iram[i] = {JMP, {27'h80_0000} >> 2};
+
+				// Bad compare 0x2c0
+				'hb0 : assign iram[i] = {HLT, 27'd0};
 
 				// Illegal instruction 0x300
 				'hc0 : assign iram[i] = {MOVIU, R0, 24'h00_177e};

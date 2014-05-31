@@ -48,16 +48,6 @@ module vga(
 	output wire	[7:0] LED
 );
 
-// TODO: hook up SDRAM
-assign sd_ba = 0;
-assign sd_dqm = 0;
-assign sd_cs = 0;
-assign sd_we = 0;
-assign sd_ras = 0;
-assign sd_cas = 0;
-assign sd_addr = 0;
-assign sd_data = 16'd0;
-
 `include "cpu/cpu_defs.v"
 wire	[11:0] column;
 wire	cpu_clk;
@@ -115,6 +105,8 @@ wire cs_config;
 wire cs_gfx_control;
 wire cs_flash;
 
+wire memory_busy;
+
 device_decode memmap(cpu_addr, cs_ram, cs_lut, cs_config, cs_gfx_control, cs_flash);
 
 wire raster_overlay;
@@ -154,6 +146,10 @@ cpu1632 cpu (
 	.cpu_data_in(cpu_data_in),
 	.cpu_read(cpu_read),
 	.cpu_write(cpu_write),
+	.cpu_addr_out(cpu_addr),
+	.cpu_data_out(cpu_data_out),
+	.cpu_ds(cpu_ds),
+	.bus_wait(memory_busy),
 	._r0(cpu_r0),
 	._r1(cpu_r1),
 	._r2(cpu_r2),
@@ -161,10 +157,30 @@ cpu1632 cpu (
 	._r4(cpu_r4),
 	._r5(cpu_r5),
 	._r6(cpu_r6),
-	._r7(cpu_r7),
-	.cpu_addr_out(cpu_addr),
-	.cpu_data_out(cpu_data_out),
-	.cpu_ds(cpu_ds));
+	._r7(cpu_r7));
+
+MemoryController mc(
+	// CPU interface
+	.client_clk(cpu_clk),
+	.addrIn(cpu_addr),
+	.dataIn(cpu_data_out),
+	.dataOut(cpu_data_in),
+	.readReq(cpu_read),
+	.writeReq(cpu_write),
+	.readSize(3'b1),
+	.writeMask(4'b1111),
+	.busy(memory_busy),
+
+	// SDRAM interface
+	.sd_clk(sdram_clk),
+	.sd_data(sd_data),
+	.sd_addr(sd_addr),
+	.sd_dqm(sd_dqm),
+	.sd_ba(sd_ba),
+	.sd_cs(sd_cs),
+	.sd_we(sd_we),
+	.sd_ras(sd_ras),
+	.sd_cas(sd_cas));
 	
 pwm fanctl(
 	.clk(cpu_clk),
@@ -182,7 +198,7 @@ vgaBlock vga_block_inst(
 	.cpuClk(cpu_clk),
 	.cpuEn(cs_gfx_control),
 	.cpuAddr(cpu_addr),
-	.cpuDataOut(cpu_data_in),
+	//.cpuDataOut(cpu_data_in),
 	.cpuDataIn(cpu_data_out),
 	.cpuRead(cpu_read),
 	.cpuWrite(cpu_write),
@@ -204,7 +220,7 @@ vgaBlock vga_block_inst(
 	.test(test));
 	defparam	vga_block_inst.ADDR_SIZE = ADDR_BUS_WIDTH;
 	defparam	vga_block_inst.COLOR_DEPTH = 8;
-	defparam	vga_block_inst.VGA_MODE = 6;
+	defparam	vga_block_inst.VGA_MODE = 5;
 	defparam	vga_block_inst.WORD_SIZE = DATA_BUS_WIDTH;
 	defparam	vga_block_inst.ZOOM_SIZE = 8;
 

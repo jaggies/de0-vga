@@ -2,6 +2,7 @@ module cpu1632(
 	// Basic CPU signals
 	input wire reset,
 	input wire cpu_clk,
+	input wire bus_wait,
 	input [DATA_BUS_WIDTH-1:0] cpu_data_in,
 	output reg [DATA_BUS_WIDTH-1:0] cpu_data_out,
 	output reg [ADDR_BUS_WIDTH-1:0] cpu_addr_out,
@@ -21,7 +22,9 @@ module cpu1632(
 );
 
 `include "cpu_defs.v"
-wor stall;
+
+wire stall, fetch_stall;
+assign stall = bus_wait || fetch_stall;
 
 // Debugging
 assign _r0 = REGS[0];
@@ -56,7 +59,7 @@ cpu_control control1(reset, cpu_clk, enable, stall, isIllegal, isUnaligned, isBa
 // TODO: move is* to memory handler
 wire [INSTR_WIDTH-1:0] instr;
 cpu_fetch fetch1(reset, cpu_clk, state == STATE_FETCH || state == STATE_EXCEPTION,
-	REGS[PC], exceptionVector, instr, stall, isUnaligned, isBadAccess);
+	REGS[PC], exceptionVector, instr, fetch_stall, isUnaligned, isBadAccess);
 
 //
 // Instruction decode
