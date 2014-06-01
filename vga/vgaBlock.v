@@ -119,11 +119,12 @@ module VgaBlock(
 	vgaText text(
 		.dotclk(dotclk),
 		.cpu_clk(cpuClk),
-		.addr(cpuAddr),
-		.data(cpuDataIn), // TODO: wire up read
-		.cs(cs_text),
-		.we(cpuWrite),
-		.oe(cpuRead),
+		.cpuAddr(cpuAddr[15:2]),
+		.cpuDataIn(cpuDataIn[7:0]),
+		.cpuDataOut(cpuDataOut[7:0]),
+		.en(cs_text),
+		.write(cpuWrite),
+		.read(cpuRead),
 		.test(test == 4'b1100),
 		.rasterX(x),
 		.rasterY(y),
