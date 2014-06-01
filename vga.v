@@ -183,14 +183,15 @@ cpu1632 cpu (
 	._r6(cpu_r6),
 	._r7(cpu_r7));
 
-MemoryController mc(
+MemoryController(
 	// CPU interface
 	.client_clk(cpu_clk),
 	.addrIn(cpu_addr),
 	.dataIn(cpu_data_out),
 	.dataOut(cpu_data_in),
-	.readReq(cpu_read && cs_ram),
-	.writeReq(cpu_write && cs_ram),
+	.en(cs_ram),
+	.readReq(cpu_read),
+	.writeReq(cpu_write),
 	.readSize(3'b1),
 	.writeMask(4'b1111),
 	.busy(memory_busy),

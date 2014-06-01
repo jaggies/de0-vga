@@ -3,7 +3,8 @@ module MemoryController(
 	input wire client_clk,
 	input wire [ADDR_BUS_WIDTH-1:0] addrIn,
 	input wire [DATA_BUS_WIDTH-1:0] dataIn,
-	output reg [DATA_BUS_WIDTH-1:0] dataOut,
+	output wire [DATA_BUS_WIDTH-1:0] dataOut,
+	input wire en,
 	input wire readReq,
 	input wire writeReq,
 	input [2:0] readSize, // number of words to read
@@ -39,13 +40,15 @@ assign sd_cas = 0;
 assign sd_data = 16'd0;
 
 reg [31:0] ram [2048];
-reg [31:0] cacheAddr = 32'hffffffff;
+reg [31:0] cacheAddr = 32'hffffffff; // TODO: this must not be the first address accessed.
+reg [31:0] data;
 reg [19:0] waitState = WAIT;
 
 assign busy = (cacheAddr != addrIn);
+assign dataOut = (readReq && en) ? data : 32'hzzzzzzzz;
 
 always @ (posedge client_clk) begin
-	if (writeReq) begin
+	if (writeReq && en) begin
 		ram[addrIn] <= dataIn;
 	end
 	if (!busy) begin
@@ -54,7 +57,7 @@ always @ (posedge client_clk) begin
 		waitState <= waitState - 20'd1;
 		if (waitState == 0) cacheAddr <= addrIn;
 	end
-	dataOut <= ram[addrIn];
+	data <= ram[addrIn];
 end
 
 endmodule
