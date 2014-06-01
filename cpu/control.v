@@ -34,17 +34,18 @@ module cpu_control(
 							: EXCEPTION_BAD_ACCESS;
 						state <= STATE_EXCEPTION;
 					end else begin
-						state <= STATE_ALU;
+						state <= stall ? state : STATE_ALU;
 					end
 				end
 
 				STATE_ALU: begin
+					// Note: we can never stall here because STATE_DECODE can't stall.
 					// TODO: Find a cleaner place to catch exception
 					if (isIllegal) begin
 						exceptionVector <= EXCEPTION_ILLEGAL;
 						state <= STATE_EXCEPTION;
 					end else begin
-						state <= stall ? state : STATE_MEMORY;
+						state <= STATE_MEMORY;
 					end
 				end
 
@@ -57,7 +58,7 @@ module cpu_control(
 				end
 
 				STATE_HALT: begin
-					state <= STATE_HALT;
+					state <= stall ? state : STATE_HALT;
 				end
 
 				STATE_EXCEPTION: begin

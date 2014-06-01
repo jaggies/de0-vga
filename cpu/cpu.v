@@ -93,11 +93,12 @@ cpu_decode decode1(
 //
 wire carry, lt, gt, eq;
 wire [REG_WIDTH-1:0] arg1, arg2, aluResultA, aluResultB;
-assign arg1 = REGS[dstReg];
+wire isPushPop = (opCode == PUSH || opCode == POP);
+assign arg1 = isPushPop ? REGS[SP] : REGS[dstReg];
 assign arg2 = isImmOp ? immData : REGS[srcReg];
 cpu_alu alu1(cpu_clk, state == STATE_ALU, opCode, arg1, arg2, carry, lt, gt, eq, aluResultA, aluResultB);
 
-// 
+//
 // PC control
 //
 wire [REG_WIDTH-1:0] pcIncrement;
@@ -123,13 +124,13 @@ always @ (posedge cpu_clk) begin
 		cpu_write <= 1'b0;
 	end else if (state == STATE_MEMORY) begin
 		cpu_ds <= 4'b1111; // All byte lanes enabled: TODO use size argument
+		cpu_read <= isMemReadOp;
+		cpu_write <= isMemWriteOp;
 		if (isMemReadOp) begin
-			cpu_addr_out <= REGS[srcReg] + immData;
-			cpu_read <= 1'b1;
+			cpu_addr_out <= REGS[isPushPop ? SP : srcReg] + immData;
 		end else if (isMemWriteOp) begin
-			cpu_addr_out <= REGS[dstReg] + immData;
-			cpu_data_out <= REGS[srcReg];
-			cpu_write <= 1'b1;
+			cpu_addr_out <= REGS[isPushPop ? SP : dstReg] + immData;
+			cpu_data_out <= REGS[isPushPop ? dstReg : srcReg];
 		end
 	end else if (state == STATE_ALU) begin
 		cpu_read <= 1'b0;
@@ -143,7 +144,14 @@ always @ (posedge cpu_clk) begin
 				REGS[dstReg] <= aluResultA;
 				REGS[srcReg] <= aluResultB;
 			end else if (isAluOp) begin
-				REGS[dstReg] <= aluResultA;
+				if (isPushPop) begin
+					REGS[SP] <= aluResultA;
+					if (opCode == POP) begin
+						REGS[dstReg] <= cpu_data_in;
+					end
+				end else begin
+					REGS[dstReg] <= aluResultA;
+				end
 			end else if (isMemReadOp) begin
 				REGS[dstReg] <= cpu_data_in;
 			end else if (isImmOp) begin

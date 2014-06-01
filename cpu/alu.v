@@ -29,6 +29,12 @@ module cpu_alu(
 					// TODO: implement shift right
 					{carry, aluResultA} <= {1'b0, a} << b[4:0];
 				end
+				PUSH: begin
+					aluResultA <= a - 32'd4;
+				end
+				POP: begin
+					aluResultA <= a + 32'd4;
+				end
 				default: begin
 					aluResultA <= aluResultA; 
 					aluResultB <= aluResultB;

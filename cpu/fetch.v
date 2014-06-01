@@ -24,7 +24,7 @@ parameter MEM_SIZE = 1024;
 
 	genvar i;
 	generate
-		for (i = 0; i < 1024; i = i + 1) begin:dummy
+		for (i = 0; i < MEM_SIZE; i = i + 1) begin:dummy
 			case (i)
 				// Verify PC is stable:
 				// 'h00 : assign iram[i] = {ADDI, R0, 24'h01};
@@ -51,12 +51,10 @@ parameter MEM_SIZE = 1024;
 				'h4c : assign iram[i] = {JL, 27'h45 - i[26:0]};
 				'h4d : assign iram[i] = {MOVIU, R3, 8'h00, 16'h1234};
 				'h4e : assign iram[i] = {ADDI, R3, 24'h5678};
-				'h4f : assign iram[i] = {PUSH, R3, 24'd0};
-				'h50 : assign iram[i] = {POP, R4, 24'd0};
-				'h51 : assign iram[i] = {STORE, (R5), R3, SIZE_32, 18'h0};
-				'h52 : assign iram[i] = {LOAD, R6, (R5), SIZE_32, 18'h0};
-				'h53 : assign iram[i] = {MULT, R0, R3, 21'd0};
-				'h54 : assign iram[i] = {JMP, {27'h80_0000} >> 2};
+				'h4f : assign iram[i] = {PUSH, R3, 24'd0}; // R3 = 0x12345678
+				'h50 : assign iram[i] = {POP, R4, 24'd0}; // R4 <= 0x12345678
+				//'h51 : assign iram[i] = {JMP, {27'h80_0000} >> 2};
+				//'h53 : assign iram[i] = {MULT, R0, R3, 21'd0};
 
 				// Bad compare 0x2c0
 				'hb0 : assign iram[i] = {HLT, 27'd0};

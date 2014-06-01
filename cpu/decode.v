@@ -26,7 +26,8 @@ module cpu_decode(
 			opSize <= instr[20:18]; // TODO: only defined for LOAD/STORE
 			isAluOp <= _opCode >= AND && _opCode <= DIV
 				|| _opCode == ADDI || _opCode == ADDIU
-				|| _opCode == CMPIU || _opCode == SHIFT;
+				|| _opCode == CMPIU || _opCode == SHIFT
+				|| _opCode == PUSH || _opCode == POP; // re-use ALU for computing SP
 			isAluOp64 <= _opCode == MULT || _opCode == DIV;
 			isMemReadOp <= _opCode == LOAD || _opCode == POP;
 			isMemWriteOp <= _opCode == STORE || _opCode == PUSH;
@@ -58,7 +59,11 @@ module cpu_decode(
 
 				// Format24(unsigned): [op][dst][data24]
 				PUSH, POP, ADDIU, CMPIU: begin
-					immData <= `UNSIGNED24(instr);
+					case(_opCode)
+						PUSH : immData <= -24'd4; // push to next SP address
+						POP : immData <= 0; // pop from current SP address
+						ADDIU, CMPIU: immData <= `UNSIGNED24(instr);
+					endcase
 					isIllegal <= 0;
 				end
 
