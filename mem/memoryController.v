@@ -24,6 +24,7 @@ module MemoryController(
 parameter ADDR_BUS_WIDTH = 32;
 parameter DATA_BUS_WIDTH = 32;
 parameter DEBUG = 0;
+parameter WAIT = 20'h0;
 
 // TODO: hook up SDRAM
 always begin
@@ -38,18 +39,20 @@ assign sd_cas = 0;
 assign sd_data = 16'd0;
 
 reg [31:0] ram [2048];
+reg [31:0] cacheAddr = 32'hffffffff;
+reg [19:0] waitState = WAIT;
 
-// Wait states
-reg [20:0] counter;
-assign busy = DEBUG && counter != 0;
-
-always @ (posedge client_clk) begin
-	counter <= counter + 21'b1;
-end
+assign busy = (cacheAddr != addrIn);
 
 always @ (posedge client_clk) begin
 	if (writeReq) begin
 		ram[addrIn] <= dataIn;
+	end
+	if (!busy) begin
+		waitState <= WAIT;
+	end else begin
+		waitState <= waitState - 20'd1;
+		if (waitState == 0) cacheAddr <= addrIn;
 	end
 	dataOut <= ram[addrIn];
 end

@@ -31,6 +31,8 @@ parameter MEM_SIZE = 1024;
 				'h42 : assign iram[i] = {MOVIU, R3, 24'h00_0100}; // count = 0x01000000 (16MB)
 				'h43 : assign iram[i] = {SHIFT, R3, 24'h00_0001};
 				'h44 : assign iram[i] = {ADDI, SP, 24'h80}; // Stack starts at 0x80
+				//'h45 : assign iram[i] = {MOV, R2, R1, 21'd0};
+				//'h46 : assign iram[i] = {MOV, R2, R1, 21'd0};
 				'h45 : assign iram[i] = {STORE, (R0), R1, SIZE_32, 18'h0};
 				'h46 : assign iram[i] = {LOAD,  R2, (R0), SIZE_32, 18'h0};
 				'h47 : assign iram[i] = {CMP, R2, R1, 21'd0};

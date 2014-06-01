@@ -24,7 +24,7 @@ module cpu_control(
 				end
 
 				STATE_FETCH: begin
-					state <= stall ? state : STATE_DECODE;
+					state <= STATE_DECODE;
 				end
 
 				STATE_DECODE: begin
@@ -34,7 +34,7 @@ module cpu_control(
 							: EXCEPTION_BAD_ACCESS;
 						state <= STATE_EXCEPTION;
 					end else begin
-						state <= stall ? state : STATE_ALU;
+						state <= STATE_ALU;
 					end
 				end
 
