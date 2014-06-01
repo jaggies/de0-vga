@@ -38,18 +38,20 @@ assign sd_cas = 0;
 assign sd_data = 16'd0;
 
 reg [31:0] ram [2048];
-reg wait_;
 
-// Debug - add busy cycles
+// Wait states
 reg [20:0] counter;
-assign busy = wait_;
+assign busy = DEBUG && counter != 0;
+
+always @ (posedge client_clk) begin
+	counter <= counter + 21'b1;
+end
 
 always @ (posedge client_clk) begin
 	if (writeReq) begin
 		ram[addrIn] <= dataIn;
 	end
 	dataOut <= ram[addrIn];
-	//dataOut <= addrIn;
 end
 
 endmodule
