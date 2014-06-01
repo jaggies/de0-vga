@@ -1,19 +1,31 @@
-module mode(clk, in, out);
-input clk;
-input in;
-output [3:0] out;
-reg [3:0] out = 4'b0000;
-reg [31:0] s = 32'b0;
-reg [10:0] cnt;
-reg iclk;
+module mode(
+	input clk,
+	input in,
+	output reg [3:0] out);
 
-always @ (posedge clk) begin
-	cnt <= cnt + 11'd1;
-	if (cnt == 11'd0) iclk <= ~iclk;
+wire inDebounced;
+Debounce db(clk, in, inDebounced);
+
+always @ (posedge inDebounced) begin
+	out <= out + 4'd1;
 end
 
-always @ (posedge iclk) begin
-	if ((s == 32'b0) && in ) out <= out + 4'b1;
-	s <= {s[31:1], in};
-end
+endmodule
+
+module Debounce(input clk, input in, output reg out);
+	reg [31:0] shift = 32'b0;
+	reg [10:0] cnt;
+
+	always @ (posedge clk) begin
+		cnt <= cnt + 11'd1;
+	end
+
+	always @ (posedge clk) begin
+		if (cnt == 0) begin
+			if ((shift == 32'b0) || (shift == 32'hffffffff)) begin
+				out <= shift[0];
+			end
+			shift <= {shift[30:0], in};
+		end
+	end
 endmodule
