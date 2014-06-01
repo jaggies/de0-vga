@@ -166,6 +166,7 @@ set_location_assignment PIN_AF28 -to FAN_CTL
 set_global_assignment -name VERILOG_FILE vga.v
 set_global_assignment -name VERILOG_FILE system/device_decode.v
 set_global_assignment -name VERILOG_FILE system/hex2led.v
+set_global_assignment -name VERILOG_FILE util/debounce.v
 set_global_assignment -name VERILOG_FILE mem/memoryController.v
 set_global_assignment -name VERILOG_FILE mem/sdram.v
 set_global_assignment -name VERILOG_FILE vga/vgaTiming.v
