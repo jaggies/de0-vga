@@ -28,7 +28,7 @@ wire [7:0] lutRed, lutGrn, lutBlu;
 // TODO: separate RGBA channels in LUT so we can pass either
 // real RGBA8888 values {r,g,b} (a gamma table) or the same index {i, i, i, i}.
 // This will result in consistent latency for both indexed and rgb color.
-lut256(
+lut256 lut(
 	.cpuClk(cpuClk),
 	.en(cpuEn),
 	.cpuAddr(cpuAddr[7:0]),

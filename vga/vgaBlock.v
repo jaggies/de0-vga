@@ -1,9 +1,10 @@
-module vgaBlock(
+module VgaBlock(
 	input reset,
 
 	// CPU interface for registers and text memory
 	input cpuClk,
-	input cpuEn,
+	input cs_lut,
+	input cs_text,
 	input [ADDR_SIZE-1:0] cpuAddr,
 	input [WORD_SIZE-1:0] cpuDataIn, // from CPU
 	output [WORD_SIZE-1:0] cpuDataOut, // to CPU
@@ -79,9 +80,9 @@ module vgaBlock(
 		else if (visible) videoAddr <= videoAddr + 32'd1; // TODO: increment this based on BPP
 	end
 
-	lut256(
+	lut256 lut(
 		.cpuClk(cpuClk),
-		.en(cpuEn),
+		.en(cs_lut),
 		.cpuAddr(cpuAddr[7:0]),
 		.cpuDataIn(cpuDataIn),
 		.cpuDataOut(cpuDataOut),
@@ -120,7 +121,7 @@ module vgaBlock(
 		.cpu_clk(cpuClk),
 		.addr(cpuAddr),
 		.data(cpuDataIn), // TODO: wire up read
-		.cs(cpuEn),
+		.cs(cs_text),
 		.we(cpuWrite),
 		.oe(cpuRead),
 		.test(test == 4'b1100),

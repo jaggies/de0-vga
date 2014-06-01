@@ -109,7 +109,7 @@ assign regs[5] = cpu_r5;
 assign regs[6] = cpu_r6;
 assign regs[7] = cpu_r7;
 
-hex2led(
+hex2led led(
     .data(regs[SW[3:1]]),
     .en(8'hff & {8{FAN_CTL}}), // 50% duty cycle
     .hex0(HEX0), .hex1(HEX1), .hex2(HEX2), .hex3(HEX3),
@@ -127,11 +127,12 @@ wire cs_ram;
 wire cs_lut;
 wire cs_config;
 wire cs_gfx_control;
+wire cs_text;
 wire cs_flash;
 
 wire memory_busy;
 
-device_decode memmap(cpu_addr, cs_ram, cs_lut, cs_config, cs_gfx_control, cs_flash);
+device_decode memmap(cpu_addr, cs_ram, cs_lut, cs_config, cs_gfx_control, cs_text, cs_flash);
 
 wire raster_overlay;
 debug debug_raster (
@@ -183,7 +184,7 @@ cpu1632 cpu (
 	._r6(cpu_r6),
 	._r7(cpu_r7));
 
-MemoryController(
+MemoryController mc(
 	// CPU interface
 	.client_clk(cpu_clk),
 	.addrIn(cpu_addr),
@@ -218,12 +219,14 @@ wire [ADDR_BUS_WIDTH-1:0] videoAddr;
 wire [DATA_BUS_WIDTH-1:0] videoData;
 wire videoRead;
 wire videoStall;
-vgaBlock vga_block_inst(
+
+VgaBlock vgaBlock(
 	//.reset(rst),
 	.cpuClk(cpu_clk),
-	.cpuEn(cs_gfx_control),
+	.cs_lut(cs_lut),
+	.cs_text(cs_text),
 	.cpuAddr(cpu_addr),
-	//.cpuDataOut(cpu_data_in),
+	.cpuDataOut(cpu_data_in),
 	.cpuDataIn(cpu_data_out),
 	.cpuRead(cpu_read),
 	.cpuWrite(cpu_write),
@@ -243,11 +246,11 @@ vgaBlock vga_block_inst(
 	.blank_n(VGA_BLANK_N),
 	.sync_n(VGA_SYNC_N),
 	.test(test));
-	defparam	vga_block_inst.ADDR_SIZE = ADDR_BUS_WIDTH;
-	defparam	vga_block_inst.COLOR_DEPTH = 8;
-	defparam	vga_block_inst.VGA_MODE = 5;
-	defparam	vga_block_inst.WORD_SIZE = DATA_BUS_WIDTH;
-	defparam	vga_block_inst.ZOOM_SIZE = 8;
+	defparam	vgaBlock.ADDR_SIZE = ADDR_BUS_WIDTH;
+	defparam	vgaBlock.COLOR_DEPTH = 8;
+	defparam	vgaBlock.VGA_MODE = 5;
+	defparam	vgaBlock.WORD_SIZE = DATA_BUS_WIDTH;
+	defparam	vgaBlock.ZOOM_SIZE = 8;
 
 assign	VGA_DOTCLK = dotclk_adj;
 assign	LED[7:4] = test;

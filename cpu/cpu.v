@@ -47,14 +47,14 @@ wire [EXCEPTION_VECTOR_WIDTH-1:0] exceptionVector;
 //
 wire enable = 1'b1;
 wire [STATE_INDEX_WIDTH-1:0] state;
-cpu_control(reset, cpu_clk, enable, bus_wait, isIllegal, isUnaligned, isBadAccess, exceptionVector, state);
+cpu_control control(reset, cpu_clk, enable, bus_wait, isIllegal, isUnaligned, isBadAccess, exceptionVector, state);
 
 //
 // Instruction fetch
 //
 // TODO: move is* to memory handler
 wire [INSTR_WIDTH-1:0] instr;
-cpu_fetch(
+cpu_fetch fetch(
 	.reset(reset),
 	.clk(cpu_clk),
 	.en(state == STATE_FETCH || state == STATE_EXCEPTION),

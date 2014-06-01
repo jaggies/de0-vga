@@ -5,7 +5,7 @@ module lut256(
 	input en,
 	input [7:0] cpuAddr,
 	input [31:0] cpuDataIn,
-	output reg [31:0] cpuDataOut,
+	output wire [31:0] cpuDataOut,
 	input cpuRead,
 	input cpuWrite,
 
@@ -18,9 +18,12 @@ module lut256(
 	input wire [1:0] overlay
 	);
 
+	reg [31:0] data;
+	assign cpuDataOut = en ? data : 32'hzzzzzzzz;
+
 	always @ (posedge cpuClk) begin
 		if (cpuRead)
-			cpuDataOut <= 32'd0; // TODO: actually read from RAM
+			data <= 32'd0; // TODO: actually read from RAM
 	end
 
 	// TODO: support reading LUT
