@@ -9,8 +9,9 @@ module cpu_fetch(
 	output reg isBadAccess);
 
 `include "cpu_defs.v"
-
+parameter DEBUG = 1;
 parameter MEM_SIZE = 1024;
+
 	wire [31:0] iram [MEM_SIZE];
 	genvar i;
 	generate

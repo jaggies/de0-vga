@@ -62,7 +62,7 @@ wire	cpu_clk;
 wire	[ADDR_BUS_WIDTH-1:0] cpu_addr;
 wire	[DATA_BUS_WIDTH-1:0] cpu_data_in;
 wire	[DATA_BUS_WIDTH-1:0] cpu_data_out;
-wire	[1:0] cpu_ds;
+wire	[3:0] cpu_ds;
 wire	cpu_read;
 wire	cpu_write;
 wire	dotclk;
@@ -143,7 +143,7 @@ debug debug_raster (
 	.data2(sd_addr),
 	.data3(sd_data),
 	.data4(videoAddr),
-	.data5({cpu_ds, cpu_read, cpu_write}),
+	.data5({cpu_ds, {4{cpu_read}}, {4{cpu_write}}}),
 	.data6(cpu_addr),
 	.data7(cpu_data_out),
 	.rasterX(column),
