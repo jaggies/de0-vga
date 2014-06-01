@@ -1,5 +1,9 @@
 create_clock -period 20.000 -name CLOCK_50 [get_ports {CLOCK_50}]
 
+# Get rid of, "x was determined to be a clock but was found without an associated clock assignment." 
+# warning...
+derive_clocks -period 10 -waveform {0 5}
+
 #**************************************************************
 # Create Generated Clock
 #**************************************************************

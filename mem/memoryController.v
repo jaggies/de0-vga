@@ -31,13 +31,13 @@ parameter WAIT = 20'h0;
 always begin
 	sd_ba <= 0;
 	sd_dqm <= 0;
-	sd_addr <= 0;
+	sd_addr <= {13{1'bz}};
 end
 assign sd_cs = 0;
 assign sd_we = 0;
 assign sd_ras = 0;
 assign sd_cas = 0;
-assign sd_data = 16'd0;
+assign sd_data = {16{1'bz}};
 
 reg [31:0] ram [2048];
 reg [31:0] cacheAddr = 32'hffffffff; // TODO: this must not be the first address accessed.
