@@ -54,11 +54,11 @@ module cpu_control(
 				end
 
 				STATE_FINALIZE: begin
-					state <= stall ? state : STATE_FETCH;
+					state <= STATE_FETCH;
 				end
 
 				STATE_HALT: begin
-					state <= stall ? state : STATE_HALT;
+					state <= STATE_HALT;
 				end
 
 				STATE_EXCEPTION: begin
