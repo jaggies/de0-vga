@@ -111,7 +111,7 @@ assign regs[7] = cpu_r7;
 
 hex2led(
     .data(regs[SW[3:1]]),
-    .en(8'hff & {8{cpu_clk}}), // 50% duty cycle
+    .en(8'hff & {8{FAN_CTL}}), // 50% duty cycle
     .hex0(HEX0), .hex1(HEX1), .hex2(HEX2), .hex3(HEX3),
     .hex4(HEX4), .hex5(HEX5), .hex6(HEX6), .hex7(HEX7));
 
