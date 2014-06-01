@@ -23,9 +23,6 @@ module cpu1632(
 
 `include "cpu_defs.v"
 
-wire stall, fetch_stall;
-assign stall = bus_wait || fetch_stall;
-
 // Debugging
 assign _r0 = REGS[0];
 assign _r1 = REGS[1];
@@ -50,16 +47,22 @@ wire [EXCEPTION_VECTOR_WIDTH-1:0] exceptionVector;
 //
 wire enable = 1'b1;
 wire [STATE_INDEX_WIDTH-1:0] state;
-cpu_control control1(reset, cpu_clk, enable, stall, isIllegal, isUnaligned, isBadAccess,
-	exceptionVector, state);
+cpu_control(reset, cpu_clk, enable, bus_wait, isIllegal, isUnaligned, isBadAccess, exceptionVector, state);
 
 //
 // Instruction fetch
 //
 // TODO: move is* to memory handler
 wire [INSTR_WIDTH-1:0] instr;
-cpu_fetch fetch1(reset, cpu_clk, state == STATE_FETCH || state == STATE_EXCEPTION,
-	REGS[PC], exceptionVector, instr, fetch_stall, isUnaligned, isBadAccess);
+cpu_fetch(
+	.reset(reset),
+	.clk(cpu_clk),
+	.en(state == STATE_FETCH || state == STATE_EXCEPTION),
+	.pc(REGS[PC]),
+	.exceptionVector(exceptionVector),
+	.instr(instr),
+	.isUnaligned(isUnaligned),
+	.isBadAccess(isBadAccess));
 
 //
 // Instruction decode
@@ -116,12 +119,8 @@ always @ (posedge cpu_clk) begin
 		cpu_write <= 1'b0;
 	// TODO: Move read/write signal generation into control.v
 	end else if (state == STATE_FETCH) begin
-		// FIXME!!!!!!
-		// cpu_addr_out <= REGS[PC]; // instruction fetch
-		// cpu_read <= 1'b1;
-	end else if (state == STATE_DECODE) begin
 		cpu_read <= 1'b0;
-		cpu_write <= 1'b0;
+	end else if (state == STATE_DECODE) begin
 	end else if (state == STATE_MEMORY) begin
 		cpu_ds <= 4'b1111; // All byte lanes enabled: TODO use size argument
 		cpu_read <= isMemReadOp;
@@ -160,12 +159,13 @@ always @ (posedge cpu_clk) begin
 		end
 		// TODO: this doesn't work for JR Rx
 		REGS[PC] <= (isJmp ? 32'd0 : REGS[PC]) + pcIncrement;
-		cpu_read <= 1'b0;
+		//cpu_addr_out <= (isJmp ? 32'd0 : REGS[PC]) + pcIncrement;
+		cpu_read <= 1'b1; // Fetch
 		cpu_write <= 1'b0;
 	end else if (state == STATE_EXCEPTION) begin
 		REGS[FP] <= REGS[PC]; // TODO: preserve FP on stack
 		REGS[PC] <= exceptionVector;
-		cpu_read <= 1'b0;
+		cpu_read <= 1'b1; // Fetch
 		cpu_write <= 1'b0;
 	end
 end
