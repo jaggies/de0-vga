@@ -50,15 +50,15 @@ parameter MEM_SIZE = 1024;
 				//'h53 : assign iram[i] = {MULT, R0, R3, 21'd0};
 
 				// Write Text Memory
-				'h51 : assign iram[i] = {MOVIU, R0, 24'h00_8001}; // h80010000
-				'h52 : assign iram[i] = {MOVIU, R2, 24'h00_8002}; // h80020000
-				'h53 : assign iram[i] = {MOVIU, R1, 24'h00_0000};
-				'h54 : assign iram[i] = {ADDI,  R1, 24'h00_0061}; // 'a'
-				'h55 : assign iram[i] = {STORE, (R0), R1, 21'd0};
-				'h56 : assign iram[i] = {ADDI, R0, 24'd4};
-				'h57 : assign iram[i] = {ADDI, R1, 24'd1};
-				'h58 : assign iram[i] = {CMP, R0, R2, 21'd0};
-				'h59 : assign iram[i] = {JL, 27'h55 - i[26:0]};
+				'h52 : assign iram[i] = {MOVIU, R0, 24'h00_8001}; // h80010000
+				'h53 : assign iram[i] = {MOVIU, R2, 24'h00_8002}; // h80020000
+				'h54 : assign iram[i] = {MOVIU, R1, 24'h00_0000};
+				'h55 : assign iram[i] = {ADDI,  R1, 24'h00_0061}; // 'a'
+				'h56 : assign iram[i] = {STORE, (R0), R1, 21'd0};
+				'h57 : assign iram[i] = {ADDI, R0, 24'd4};
+				'h58 : assign iram[i] = {ADDI, R1, 24'd1};
+				'h59 : assign iram[i] = {CMP, R0, R2, 21'd0};
+				'h5a : assign iram[i] = {JL, 27'h56 - i[26:0]};
 
 				// Check push/pop 0x180
 				'h60 : assign iram[i] = {MOVIU, SP, 24'h00_0000};
