@@ -1,4 +1,5 @@
 module cpu_alu(
+	input wire reset,
 	input wire clk,
 	input wire en,
 	input wire [OPCODE_WIDTH-1:0] opCode,
@@ -9,7 +10,11 @@ module cpu_alu(
 	);
 	`include "cpu_defs.v"
 	always @ (posedge clk) begin
-		if (en) begin
+		if (reset) begin
+			{ carry, lt, gt, eq } <= 4'b0;
+			aluResultA <= {REG_WIDTH{1'b0}};
+			aluResultB <= {REG_WIDTH{1'b0}};
+		end else if (en) begin
 			case (opCode)
 				AND: 	aluResultA <= a & b;
 				OR:	aluResultA <= a | b;

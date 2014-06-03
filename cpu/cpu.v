@@ -99,16 +99,22 @@ wire [REG_WIDTH-1:0] arg1, arg2, aluResultA, aluResultB;
 wire isPushPop = (opCode == PUSH || opCode == POP);
 assign arg1 = isPushPop ? REGS[SP] : REGS[dstReg];
 assign arg2 = isImmOp ? immData : REGS[srcReg];
-cpu_alu alu1(cpu_clk, state == STATE_ALU, opCode, arg1, arg2, carry, lt, gt, eq, aluResultA, aluResultB);
+cpu_alu alu1(reset, cpu_clk, state == STATE_ALU, opCode, arg1, arg2, carry, lt, gt, eq, aluResultA, aluResultB);
 
 //
 // PC control
 //
 wire [REG_WIDTH-1:0] pcIncrement;
-cpu_branch branch1(cpu_clk, state == STATE_MEMORY, carry, lt, gt, eq, opCode, immData, pcIncrement);
+cpu_branch branch1(reset, cpu_clk, state == STATE_MEMORY, carry, lt, gt, eq, opCode, immData, pcIncrement);
 
 always @ (posedge cpu_clk) begin
-	if (state == STATE_RESET) begin
+	if (reset) begin
+		cpu_data_out <= {DATA_BUS_WIDTH{1'bz}};
+		cpu_addr_out <= {ADDR_BUS_WIDTH{1'bz}};
+		cpu_ds <= 4'b0000;
+		cpu_read <= 1'b0;
+		cpu_write <= 1'b0;
+	end else if (state == STATE_RESET) begin
 		integer i;
 		for (i = 0; i < GP_NREGS; i = i + 1) begin
 			REGS[i] <= 0;

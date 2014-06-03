@@ -1,4 +1,5 @@
 module cpu_branch(
+	input reset,
 	input clk,
 	input en,
 	input carry, lt, gt, eq,
@@ -9,7 +10,9 @@ module cpu_branch(
 	`include "cpu_defs.v"
 	localparam PCINC = 32'd4; // advance to next word boundary
 	always @ (posedge clk) begin
-		if (en) begin
+		if (reset) begin
+			pcIncrement <= {REG_WIDTH{1'b0}};
+		end else if (en) begin
 			case (opCode)
 				JL: begin
 					pcIncrement <= lt ? immIn : PCINC;
