@@ -11,6 +11,18 @@ module MemoryController(
 	input [1:0] writeMask,
 	output busy, // memory controller is busy
 
+	// Client 1 interface (lowest priority)
+	input wire client_clk_1,
+	input wire [ADDR_BUS_WIDTH-1:0] addrIn_1,
+	input wire [DATA_BUS_WIDTH-1:0] dataIn_1,
+	output wire [DATA_BUS_WIDTH-1:0] dataOut_1,
+	input wire en_1,
+	input wire readReq_1,
+	input wire writeReq_1,
+	input [2:0] readSize_1, // number of words to read
+	input [1:0] writeMask_1,
+	output busy_1, // memory controller is busy
+
 	// SDRAM interface
 	input sd_clk,
 	inout [15:0] sd_data,
@@ -39,25 +51,37 @@ assign sd_ras = 0;
 assign sd_cas = 0;
 assign sd_data = {16{1'bz}};
 
-reg [31:0] ram [2048];
-reg [31:0] cacheAddr = 32'hffffffff; // TODO: this must not be the first address accessed.
-reg [31:0] data;
+reg [31:0] ram [1<<17];
+reg [29:0] cacheAddr = 30'h3fffffff; // TODO: this must not be the first address accessed.
 reg [19:0] waitState = WAIT;
 
-assign busy = (cacheAddr != addrIn);
+// Memory interface 0
+reg [31:0] data;
+wire [29:0] wordAddr;
+assign busy = (cacheAddr != addrIn[31:2]);
 assign dataOut = (readReq && en) ? data : 32'hzzzzzzzz;
-
+assign wordAddr = addrIn[31:2];
 always @ (posedge client_clk) begin
 	if (writeReq && en) begin
-		ram[addrIn] <= dataIn;
+		ram[wordAddr] <= dataIn;
 	end
 	if (!busy) begin
 		waitState <= WAIT;
 	end else begin
 		waitState <= waitState - 20'd1;
-		if (waitState == 0) cacheAddr <= addrIn;
+		if (waitState == 0) cacheAddr <= wordAddr;
 	end
-	data <= ram[addrIn];
+	data <= ram[wordAddr];
+end
+
+// Memory interface 1
+reg [31:0] data_1;
+wire [29:0] wordAddr_1;
+assign busy_1 = 0; // TODO
+assign dataOut_1 = (readReq_1 && en_1) ? data_1 : 32'hzzzzzzzz;
+assign wordAddr_1 = addrIn_1[31:2];
+always @ (posedge client_clk_1) begin
+	data_1 <= ram[wordAddr_1];
 end
 
 endmodule

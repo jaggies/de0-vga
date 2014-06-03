@@ -29,6 +29,8 @@ module VgaBlock(
 	output wire vsync,
 	output wire blank_n,
 	output wire sync_n,
+	input wire [ZOOM_SIZE-1:0] hzoom,
+	input wire [ZOOM_SIZE-1:0] vzoom,
 
 	// Testing
 	input [3:0] test
@@ -54,9 +56,6 @@ module VgaBlock(
 	wire hsync_int;
 	wire vsync_int;
 
-	reg [ZOOM_SIZE-1:0] hzoom = 8'hff;
-	reg [ZOOM_SIZE-1:0] vzoom = 8'hff;
-
 	reg visible; // synchronous version of visibility
 	wire visible_w;
 	wire textOverlay;
@@ -65,36 +64,29 @@ module VgaBlock(
 	assign hsync = SYNC_ON_GREEN ? 1'b0 : hsync_int;
 	assign vsync = SYNC_ON_GREEN ? 1'b0 : vsync_int;
 
-	reg [ZOOM_SIZE-1:0] zincr = 1;
-	always @(posedge vsync_int) begin
-		if (hzoom == 0) zincr = 8'b1;
-		else if (hzoom == 8'hff) zincr = -8'b1;
-		if (test > 15) begin
-			hzoom <= hzoom + zincr;
-			vzoom <= vzoom + zincr;
-		end
-	end
-
 	always @ (posedge dotclk) begin
-		if (x == hpix && y == vpix) videoAddr <= 32'd0;
-		else if (visible) videoAddr <= videoAddr + 32'd1; // TODO: increment this based on BPP
+		// TODO: add registers to config pixels per line
+		// TODO: reduce video bandwidth by only fetching pixels when necessary for zoom.
+		videoAddr <= {y[8:0],x[8:0]};
 	end
 
-	lut256 lut(
+	VideoMux videoMux(
 		.cpuClk(cpuClk),
-		.en(cs_lut),
+		.cs_lut(cs_lut),
 		.cpuAddr(cpuAddr[7:0]),
 		.cpuDataIn(cpuDataIn),
 		.cpuDataOut(cpuDataOut),
 		.cpuRead(cpuRead),
 		.cpuWrite(cpuWrite),
 		.dotclk(dotclk),
-		.index(0), // videoAddr[7:0]), // TODO
 		.overlay(textOverlay ? 2'd3 : overlay),
+		.videoAddr(videoAddr),
+		.videoData(videoData),
 		.red(frameRed),
-		.grn(frameGrn),
-		.blu(frameBlu)
-	);
+		.green(frameGrn),
+		.blue(frameBlu)
+		//.alpha(frameAlpha)
+		);
 
 	vgaTiming timing(
 		.dotclk(dotclk), 

@@ -18,9 +18,8 @@
 
 module vga(
 	// Buttons, switches and clocks
-	input wire RESET,
 	input wire CLOCK_50,
-	input wire MODE,
+	input wire [3:0] KEY,
 	input wire [3:0] SW,
 
 	// SDRAM interface
@@ -56,6 +55,8 @@ module vga(
 	output [6:0] HEX7
 );
 
+parameter ZOOM_SIZE = 8;
+
 `include "cpu/cpu_defs.v"
 wire	[11:0] column;
 wire	cpu_clk;
@@ -68,7 +69,6 @@ wire	cpu_write;
 wire	dotclk;
 wire	dotclk_adj;
 wire	[11:0] row;
-wire	rst;
 wire	sdram_clk;
 wire	[3:0] test;
 wire	[31:0] cpu_r0;
@@ -79,6 +79,26 @@ wire	[31:0] cpu_r4;
 wire	[31:0] cpu_r5;
 wire	[31:0] cpu_r6;
 wire	[31:0] cpu_r7;
+
+assign	VGA_DOTCLK = dotclk_adj;
+assign	LED[7:4] = test;
+assign	LED[3:0] = SW[3:0];
+
+// Keys
+wire reset_key, mode_key, zoom_plus_key, zoom_minus_key;
+Debounce debounceReset(cpu_clk, !KEY[0], reset_key);
+Debounce debounceMode(cpu_clk, !KEY[1], mode_key);
+Debounce debounceZoomPlus(cpu_clk, !KEY[2], zoom_plus_key);
+Debounce debounceZoomMinus(cpu_clk, !KEY[3], zoom_minus_key);
+
+// Zooming
+reg [ZOOM_SIZE-1:0] zoom = {ZOOM_SIZE{1'b1}};
+reg [ZOOM_SIZE-1:0] incr = 0;
+
+always @ (posedge VGA_VSYNC) begin
+	if (zoom_minus_key && zoom != {ZOOM_SIZE{1'b1}}) zoom <= zoom + 8'd1;
+	else if (zoom_plus_key && zoom != {ZOOM_SIZE{1'b0}}) zoom <= zoom - 8'd1;
+end
 
 wire cpu_overlay;
 debug debug_cpu (
@@ -161,12 +181,12 @@ pll inst(
 	.c3(dotclk_adj));
     
 mode vgaMode(
-	.clk(cpu_clk),
-	.in(!MODE),
+	.reset(reset),
+	.in(mode_key),
 	.out(test));
 
 cpu1632 cpu (
-	.reset(rst),
+	.reset(reset_key),
 	.cpu_clk(cpu_clk),
 	.bus_wait(memory_busy),
 	.cpu_data_in(cpu_data_in),
@@ -184,6 +204,8 @@ cpu1632 cpu (
 	._r6(cpu_r6),
 	._r7(cpu_r7));
 
+wire videoWait; // TODO
+
 MemoryController mc(
 	// CPU interface
 	.client_clk(cpu_clk),
@@ -196,6 +218,18 @@ MemoryController mc(
 	.readSize(3'b1),
 	.writeMask(4'b1111),
 	.busy(memory_busy),
+
+	// Video interface
+	.client_clk_1(dotclk),
+	.addrIn_1(videoAddr),
+	.dataIn_1(32'd0), // not used
+	.dataOut_1(videoData),
+	.en_1(1),
+	.readReq_1(1),
+	.writeReq_1(0),
+	.readSize_1(0), // number of words to read
+	.writeMask_1(0),
+	.busy_1(videoWait), // memory controller is bu
 
 	// SDRAM interface
 	.sd_clk(sdram_clk),
@@ -210,7 +244,7 @@ MemoryController mc(
 	
 pwm fanctl(
 	.clk(cpu_clk),
-	.reset(rst),
+	.reset(reset_key),
 	.pwm(FAN_CTL));
 	defparam	fanctl.VALUE = 96;
 	defparam	fanctl.WIDTH = 8;
@@ -221,7 +255,7 @@ wire videoRead;
 wire videoStall;
 
 VgaBlock vgaBlock(
-	//.reset(rst),
+	//.reset(reset_key),
 	.cpuClk(cpu_clk),
 	.cs_lut(cs_lut),
 	.cs_text(cs_text),
@@ -245,16 +279,13 @@ VgaBlock vgaBlock(
 	.vsync(VGA_VSYNC),
 	.blank_n(VGA_BLANK_N),
 	.sync_n(VGA_SYNC_N),
+	.hzoom(zoom),
+	.vzoom(zoom),
 	.test(test));
 	defparam	vgaBlock.ADDR_SIZE = ADDR_BUS_WIDTH;
 	defparam	vgaBlock.COLOR_DEPTH = 8;
 	defparam	vgaBlock.VGA_MODE = 5;
 	defparam	vgaBlock.WORD_SIZE = DATA_BUS_WIDTH;
-	defparam	vgaBlock.ZOOM_SIZE = 8;
-
-assign	VGA_DOTCLK = dotclk_adj;
-assign	LED[7:4] = test;
-assign	LED[3:0] = SW[3:0];
-assign rst = !RESET;
+	defparam	vgaBlock.ZOOM_SIZE = ZOOM_SIZE;
 
 endmodule

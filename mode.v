@@ -1,11 +1,11 @@
 module mode(
-	input clk,
+	input reset,
 	input in,
 	output reg [3:0] out);
-
-	wire inDebounced;
-	Debounce db(clk, in, inDebounced);
-	always @ (posedge inDebounced) begin
-		out <= out + 4'd1;
+	always @ (posedge in or posedge reset) begin
+		if (reset)
+			out <= 4'd0;
+		else
+			out <= out + 4'd1;
 	end
 endmodule

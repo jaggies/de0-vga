@@ -1,7 +1,7 @@
-module video_mux(
+module VideoMux(
 	// CPU interface (for LUT)
 	input cpuClk,
-	input cpuEn,
+	input cs_lut,
 	input [31:0] cpuAddr,
 	input [31:0] cpuDataIn,
 	output [31:0] cpuDataOut,
@@ -30,7 +30,7 @@ wire [7:0] lutRed, lutGrn, lutBlu;
 // This will result in consistent latency for both indexed and rgb color.
 lut256 lut(
 	.cpuClk(cpuClk),
-	.en(cpuEn),
+	.en(cs_lut),
 	.cpuAddr(cpuAddr[7:0]),
 	.cpuDataIn(cpuDataIn),
 	.cpuDataOut(cpuDataOut),
