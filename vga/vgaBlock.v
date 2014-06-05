@@ -64,12 +64,35 @@ module VgaBlock(
 	assign hsync = SYNC_ON_GREEN ? 1'b0 : hsync_int;
 	assign vsync = SYNC_ON_GREEN ? 1'b0 : vsync_int;
 
+	// TODO: make these into CPU-accessible registers
+	reg [31:0] BASE_ADDRESS = 32'h00000000;
+	reg [11:0] ROW_STRIDE = 12'd512;
+
+	reg [31:0] rowAddress = 0;
+	reg [11:0] lastY = -12'd1;
+	reg [11:0] lastX = -12'd1;
+
 	always @ (posedge dotclk) begin
-		// TODO: add registers to config pixels per line
 		// TODO: reduce video bandwidth by only fetching pixels when necessary for zoom.
-		videoAddr <= {y[8:0],x[8:0]};
+		if (vsync) begin
+			videoAddr <= BASE_ADDRESS;
+			rowAddress <= BASE_ADDRESS;
+		end else if (hsync) begin
+			if (lastY != y) begin
+				rowAddress <= rowAddress + ROW_STRIDE;
+			end
+			videoAddr <= rowAddress;
+			lastY <= y;
+		end else if (visible) begin
+			if (lastX != x) begin
+				videoAddr <= videoAddr + videoAddrIncr;
+			end
+			lastX <= x;
+		end
+		// videoAddr <= {y[8:0], x[8:0]};
 	end
 
+	wire [3:0] videoAddrIncr;
 	VideoMux videoMux(
 		.cpuClk(cpuClk),
 		.cs_lut(cs_lut),
@@ -84,7 +107,8 @@ module VgaBlock(
 		.videoData(videoData),
 		.red(frameRed),
 		.green(frameGrn),
-		.blue(frameBlu)
+		.blue(frameBlu),
+		.videoAddrIncr(videoAddrIncr)
 		//.alpha(frameAlpha)
 		);
 

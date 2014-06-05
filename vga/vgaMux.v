@@ -16,13 +16,17 @@ module VideoMux(
 	output reg [7:0] red,
 	output reg [7:0] green,
 	output reg [7:0] blue,
-	output reg [7:0] alpha
+	output reg [7:0] alpha,
+
+	// Address increment for video pointer
+	output wire [3:0] videoAddrIncr
 );
 `include "vga_defs.v"
-parameter MODE = MODE_LUT8;
+parameter MODE = MODE_RGB332;
 
 // Index for palettized video
-reg [7:0] index;
+reg [7:0] index8;
+reg [15:0] index16;
 wire [7:0] lutRed, lutGrn, lutBlu;
 
 // TODO: separate RGBA channels in LUT so we can pass either
@@ -37,61 +41,84 @@ lut256 lut(
 	.cpuRead(cpuRead),
 	.cpuWrite(cpuWrite),
 	.dotclk(dotclk),
-	.index(index),
+	.index(index8),
 	.overlay(overlay),
 	.red(lutRed),
 	.grn(lutGrn),
 	.blu(lutBlu)
 );
 
+assign videoAddrIncr = increment(MODE);
+
+function [3:0] increment(input [3:0] mode);
+	case (mode)
+		MODE_LUT8, MODE_RGB332, MODE_GRAY8: increment = 4'd1;
+		MODE_ARGB4444, MODE_ARGB1555, MODE_RGB565: increment = 4'd2;
+		MODE_ARGB8888: increment = 4'd4;
+	endcase
+endfunction
+
+function [7:0] demux8(input [1:0] addr, input [31:0] data);
+	case (addr)
+		2'h0: demux8 = data[31:24];
+		2'h1: demux8 = data[23:16];
+		2'h2: demux8 = data[15:8];
+		2'h3: demux8 = data[7:0];
+	endcase
+endfunction
+
+function [15:0] demux16(input addr, input [31:0] data);
+	case (addr)
+		1'h0: demux16 = data[31:16];
+		1'h1: demux16 = data[15:0];
+	endcase
+endfunction
+
 // Cacheline to direct RGBA demux
 always @ (posedge dotclk) begin
+	index8 <= demux8(videoAddr[1:0], videoData);
+	index16 <= demux16(videoAddr[1], videoData);
 	case (MODE)
-		MODE_LUT8: begin
-			case (videoAddr[1:0])
-				4'h0: index <= videoData[31:24];
-				4'h1: index <= videoData[23:16];
-				4'h2: index <= videoData[15:8];
-				4'h3: index <= videoData[7:0];
-			endcase
+		MODE_LUT8: begin // latency = 3
 			red <= lutRed;
 			green <= lutGrn;
 			blue <= lutBlu;
-			alpha <= 8'd0;
+			alpha <= 8'hff;
 		end
 
-		MODE_ARGB4444: begin
-			case (videoAddr[1])
-				1'b0: begin
-					alpha <= {videoData[31:28], videoData[31:28]};
-					red <= {videoData[27:24], videoData[27:24]};
-					green <= {videoData[23:20], videoData[23:20]};
-					blue <= {videoData[19:16], videoData[19:16]};
-				end
-				1'b1: begin
-					alpha <= {videoData[15:12], videoData[15:12]};
-					red <= {videoData[11:8], videoData[11:8]};
-					green <= {videoData[7:4], videoData[7:4]};
-					blue <= {videoData[3:0], videoData[3:0]};
-				end
-			endcase
+		MODE_GRAY8: begin // latency = 2
+			red <= index8;
+			green <= index8;
+			blue <= index8;
+			alpha <= 8'hff;
 		end
 
-		MODE_ARGB1555: begin
-			case (videoAddr[1])
-				1'b0: begin
-					alpha <= {8{videoData[31]}};
-					red <= {videoData[30:26], videoData[28:26]};
-					green <= {videoData[25:21], videoData[23:21]};
-					blue <= {videoData[20:16], videoData[18:16]};
-				end
-				1'b1: begin
-					alpha <= {8{videoData[15]}};
-					red <= {videoData[14:10], videoData[12:10]};
-					green <= {videoData[9:5], videoData[7:5]};
-					blue <= {videoData[4:0], videoData[2:0]};
-				end
-			endcase
+		MODE_RGB332: begin // latency = 2
+			red <= {index8[7:5], 5'b0};
+			green <= {index8[4:2], 5'b0};
+			blue <= {index8[1:0], 6'b0};
+			alpha <= 8'hff;
+		end
+
+		MODE_ARGB4444: begin // latency = 2
+			alpha <= {index16[15:12], 4'b0};
+			red <= {index16[11:8], 4'b0};
+			green <= {index16[7:4], 4'b0};
+			blue <= {index16[3:0], 4'b0};
+		end
+
+		MODE_ARGB1555: begin // latency = 2
+			alpha <= {8{index16[15]}};
+			red <= {index16[14:10], 3'b0};
+			green <= {index16[9:5], 3'b0};
+			blue <= {index16[4:0], 3'b0};
+		end
+
+		MODE_RGB565: begin // latency = 2
+			alpha <= 8'hff;
+			red <= {index16[15:11], 3'b0};
+			green <= {index16[10:5], 2'b0};
+			blue <= {index16[4:0], 3'b0};
 		end
 
 		MODE_ARGB8888: begin
@@ -102,10 +129,10 @@ always @ (posedge dotclk) begin
 		end
 
 		default: begin
-			alpha <= 8'd00;
-			red <= 8'd80;
-			green <= 8'd80;
-			blue <= 8'd80;
+			alpha <= 8'hff;
+			red <= 8'h80;
+			green <= 8'h80;
+			blue <= 8'h80;
 		end
 
 	endcase
