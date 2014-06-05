@@ -1,0 +1,21 @@
+18 bits per component
+          AB
+          CD
+-------------
+     (DA)(DB) 	72 bits
+ (CA)(CB)	72 bits
+-------------
+{CA, DA + CB, DB}  108 bits (3*36) + 1 bit intermediate overflow (DA+CB)
+
+
+9 bits per component
+                ABCD
+                EFGH
+--------------------
+         HA HB HC HD 72 bits
+      GA GB GC GD    72 bits
+   FA FB FC FD       72 bits
+EA EB EC ED          72 bits
+{EA, FA+EB, GA+FB+EC, HA+GB+FC+ED, HB+GC+FD, HC+GD, HD} 126 bits (7*18) + ovf
+	
+
