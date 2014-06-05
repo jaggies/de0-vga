@@ -93,7 +93,6 @@ Debounce debounceZoomMinus(cpu_clk, !KEY[3], zoom_minus_key);
 
 // Zooming
 reg [ZOOM_SIZE-1:0] zoom = {ZOOM_SIZE{1'b1}};
-reg [ZOOM_SIZE-1:0] incr = 0;
 
 always @ (posedge VGA_VSYNC) begin
 	if (zoom_minus_key && zoom != {ZOOM_SIZE{1'b1}}) zoom <= zoom + 8'd1;
@@ -181,7 +180,7 @@ pll inst(
 	.c3(dotclk_adj));
     
 mode vgaMode(
-	.reset(reset),
+	.reset(reset_key),
 	.in(mode_key),
 	.out(test));
 
