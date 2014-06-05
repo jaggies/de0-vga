@@ -12,6 +12,8 @@ module cpu_fetch(
 parameter DEBUG = 1;
 parameter MEM_SIZE = 1024;
 
+//reg [INSTR_WIDTH-1:0] iram [MEM_SIZE] /* synthesis ram_init_file = "asm.mif" */;
+
 	wire [31:0] iram [MEM_SIZE];
 	genvar i;
 	generate

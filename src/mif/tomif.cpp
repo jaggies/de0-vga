@@ -9,7 +9,7 @@
 
 int main(int argc, char **argv)
 {
-    static const int wordSize = 2;
+    static const int wordSize = 4;
     struct stat st;
     if ((argc > 1) && (stat(argv[1], &st) != -1)) {
         FILE *fp = fopen(argv[1], "rb");
