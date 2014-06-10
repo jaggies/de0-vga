@@ -96,10 +96,12 @@ cpu_decode decode1(
 //
 wire carry, lt, gt, eq;
 wire [REG_WIDTH-1:0] arg1, arg2, aluResultA, aluResultB;
+wire [OPARG_WIDTH-1:0] opArgs;
 wire isPushPop = (opCode == PUSH || opCode == POP);
 assign arg1 = isPushPop ? REGS[SP] : REGS[dstReg];
 assign arg2 = isImmOp ? immData : REGS[srcReg];
-cpu_alu alu1(reset, cpu_clk, state == STATE_ALU, opCode, arg1, arg2, carry, lt, gt, eq, aluResultA, aluResultB);
+assign opArgs = srcReg;
+cpu_alu alu1(reset, cpu_clk, state == STATE_ALU, opCode, opArgs, arg1, arg2, carry, lt, gt, eq, aluResultA, aluResultB);
 
 //
 // PC control

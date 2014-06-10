@@ -3,6 +3,7 @@ parameter DATA_BUS_WIDTH = 32;
 parameter ADDR_BUS_WIDTH = 32;
 parameter REG_WIDTH = 32;
 parameter OPCODE_WIDTH = 5;
+parameter OPARG_WIDTH = 3; // shared with srcReg - used by SHIFT
 parameter REG_INDEX_WIDTH = 3;
 parameter OP_SRC_WIDTH = REG_INDEX_WIDTH;
 parameter OP_DST_WIDTH = REG_INDEX_WIDTH;
@@ -27,6 +28,12 @@ parameter R7 = 3'd7;
 parameter FP = R5;
 parameter SP = R6;
 parameter PC = R7;
+
+// Shift field
+parameter SHIFT_RIGHT_LOGICAL = 0;
+parameter SHIFT_RIGHT_ARITHMETIC = 1;
+parameter SHIFT_LEFT_LOGICAL = 2;
+parameter SHIFT_LEFT_ARITHMETIC = 3;
 
 // Pipeline states
 parameter STATE_INDEX_WIDTH = 3;
