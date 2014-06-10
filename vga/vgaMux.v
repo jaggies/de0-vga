@@ -13,16 +13,23 @@ module VideoMux(
 	input [1:0] overlay,
 	input [31:0] videoAddr,
 	input [31:0] videoData,
-	output reg [7:0] red,
-	output reg [7:0] green,
-	output reg [7:0] blue,
-	output reg [7:0] alpha,
+	output wire [7:0] red,
+	output wire [7:0] green,
+	output wire [7:0] blue,
+	output wire [7:0] alpha,
 
 	// Address increment for video pointer
 	output wire [3:0] videoAddrIncr
 );
 `include "vga_defs.v"
 parameter MODE = MODE_RGB332;
+
+reg [7:0] redOut, grnOut, bluOut, alphaOut;
+
+assign red = overlay ? lutRed : redOut;
+assign green = overlay ? lutGrn : grnOut;
+assign blue = overlay ? lutBlu : bluOut;
+assign alpha = overlay ? 8'hff : alphaOut;
 
 // Index for palettized video
 reg [7:0] index8;
@@ -80,59 +87,59 @@ always @ (posedge dotclk) begin
 	index16 <= demux16(videoAddr[1], videoData);
 	case (MODE)
 		MODE_LUT8: begin // latency = 3
-			red <= lutRed;
-			green <= lutGrn;
-			blue <= lutBlu;
-			alpha <= 8'hff;
+			redOut <= lutRed;
+			grnOut <= lutGrn;
+			bluOut <= lutBlu;
+			alphaOut <= 8'hff;
 		end
 
 		MODE_GRAY8: begin // latency = 2
-			red <= index8;
-			green <= index8;
-			blue <= index8;
-			alpha <= 8'hff;
+			redOut <= index8;
+			grnOut <= index8;
+			bluOut <= index8;
+			alphaOut <= 8'hff;
 		end
 
 		MODE_RGB332: begin // latency = 2
-			red <= {index8[7:5], 5'b0};
-			green <= {index8[4:2], 5'b0};
-			blue <= {index8[1:0], 6'b0};
-			alpha <= 8'hff;
+			redOut <= {index8[7:5], 5'b0};
+			grnOut <= {index8[4:2], 5'b0};
+			bluOut <= {index8[1:0], 6'b0};
+			alphaOut <= 8'hff;
 		end
 
 		MODE_ARGB4444: begin // latency = 2
-			alpha <= {index16[15:12], 4'b0};
-			red <= {index16[11:8], 4'b0};
-			green <= {index16[7:4], 4'b0};
-			blue <= {index16[3:0], 4'b0};
+			alphaOut <= {index16[15:12], 4'b0};
+			redOut <= {index16[11:8], 4'b0};
+			grnOut <= {index16[7:4], 4'b0};
+			bluOut <= {index16[3:0], 4'b0};
 		end
 
 		MODE_ARGB1555: begin // latency = 2
-			alpha <= {8{index16[15]}};
-			red <= {index16[14:10], 3'b0};
-			green <= {index16[9:5], 3'b0};
-			blue <= {index16[4:0], 3'b0};
+			alphaOut <= {8{index16[15]}};
+			redOut <= {index16[14:10], 3'b0};
+			grnOut <= {index16[9:5], 3'b0};
+			bluOut <= {index16[4:0], 3'b0};
 		end
 
 		MODE_RGB565: begin // latency = 2
-			alpha <= 8'hff;
-			red <= {index16[15:11], 3'b0};
-			green <= {index16[10:5], 2'b0};
-			blue <= {index16[4:0], 3'b0};
+			alphaOut <= 8'hff;
+			redOut <= {index16[15:11], 3'b0};
+			grnOut <= {index16[10:5], 2'b0};
+			bluOut <= {index16[4:0], 3'b0};
 		end
 
 		MODE_ARGB8888: begin
-			alpha <= videoData[31:24];
-			red <= videoData[23:16];
-			green <= videoData[15:8];
-			blue <= videoData[7:0];
+			alphaOut <= videoData[31:24];
+			redOut <= videoData[23:16];
+			grnOut <= videoData[15:8];
+			bluOut <= videoData[7:0];
 		end
 
 		default: begin
-			alpha <= 8'hff;
-			red <= 8'h80;
-			green <= 8'h80;
-			blue <= 8'h80;
+			alphaOut <= 8'hff;
+			redOut <= 8'h80;
+			grnOut <= 8'h80;
+			bluOut <= 8'h80;
 		end
 
 	endcase
