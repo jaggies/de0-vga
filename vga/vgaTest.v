@@ -20,6 +20,9 @@ assign r = red;
 assign g = grn;
 assign b = blu;
 
+wire [7:0] mandel;
+Mandelbrot mand0(clk, x, y, mandel);
+
 always @(posedge clk) begin
 	case (testMode)
 		4'b0001 : begin // Decreasing grey ramp
@@ -68,10 +71,15 @@ always @(posedge clk) begin
 			blu <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
 		end
 		4'b1010 : begin // LSB blue
-			red <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
-			grn <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
-			blu <= x[5]^y[5] ? LSB_TEST_HIGH : LSB_TEST_LOW;
+			red <= mandel << 4;
+			grn <= mandel << 4;
+			blu <= mandel << 4;
 		end
+//		4'b1010 : begin // LSB blue
+//			red <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
+//			grn <= x[5]^y[5] ? LSB_TEST_HIGH : COLOR_BLACK;
+//			blu <= x[5]^y[5] ? LSB_TEST_HIGH : LSB_TEST_LOW;
+//		end
 		4'b1011 : begin // All white
 			red <= COLOR_WHITE;
 			grn <= COLOR_WHITE;
