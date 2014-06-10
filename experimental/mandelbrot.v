@@ -25,16 +25,19 @@ MandelbrotIterate mb0(clk, !done[0], cr[0], ci[0], cr[1], ci[1], zr[0], zi[0], z
 MandelbrotIterate mb1(clk, !done[1], cr[1], ci[1], cr[2], ci[2], zr[1], zi[1], zr[2], zi[2], count[1], count[2], done[2]);
 MandelbrotIterate mb2(clk, !done[2], cr[2], ci[2], cr[3], ci[3], zr[2], zi[2], zr[3], zi[3], count[2], count[3], done[3]);
 MandelbrotIterate mb3(clk, !done[3], cr[3], ci[3], cr[4], ci[4], zr[3], zi[3], zr[4], zi[4], count[3], count[4], done[4]);
-
 endmodule
 
 module MandelbrotIterate(
 	input wire clk,
 	input wire en,
-	input [31:0] cr_in, ci_in,
-	output reg [31:0] cr_out, ci_out,
-	input [31:0] zr_in, zi_in,
-	output reg [31:0] zr_out, zi_out,
+	input [31:0] cr_in, 
+	input [31:0] ci_in,
+	output reg [31:0] cr_out, 
+	output reg [31:0] ci_out,
+	input [31:0] zr_in, 
+	input [31:0] zi_in,
+	output reg [31:0] zr_out, 
+	output reg [31:0] zi_out,
 	input wire [7:0] count_in,
 	output reg [7:0] count_out,
 	output reg done);
