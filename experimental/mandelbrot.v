@@ -19,7 +19,7 @@ wire en[0:PIPE_LEN];
 reg signed [31:0] cr0;
 reg signed [31:0] ci0;
 
-assign cr[0] = {x[10:0], 15'd0} - {1<<FRACTION};
+assign cr[0] = {x[10:0], 15'd0} - {2<<FRACTION};
 assign ci[0] = {y[10:0], 15'd0} - {1<<FRACTION};
 assign zr[0] = 0; // always zero for first iteration
 assign zi[0] = 0;
