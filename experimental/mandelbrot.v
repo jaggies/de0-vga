@@ -4,14 +4,20 @@ module Mandelbrot(
 	input [11:0] y,
 	output [7:0] result);
 	parameter PIPE_LEN = 16;
-	
-wire [31:0] zr [0:PIPE_LEN];
-wire [31:0] zi [0:PIPE_LEN];
-wire [31:0] cr [0:PIPE_LEN];
-wire [31:0] ci [0:PIPE_LEN];
+	parameter FRACTION = 24;
+	parameter XRES = 1024;
+	parameter YRES = 768;
+
+wire signed [31:0] zr [0:PIPE_LEN];
+wire signed [31:0] zi [0:PIPE_LEN];
+wire signed [31:0] cr [0:PIPE_LEN];
+wire signed [31:0] ci [0:PIPE_LEN];
 
 wire [7:0] count [0:PIPE_LEN];
 wire en[0:PIPE_LEN];
+
+reg signed [31:0] cr0;
+reg signed [31:0] ci0;
 
 assign cr[0] = {x[10:0], 15'd0};
 assign ci[0] = {y[10:0], 15'd0};
@@ -21,10 +27,30 @@ assign count[0] = 0;
 assign en[0] = 1'b1;
 assign result = count[PIPE_LEN];
 
+wire signed [31:0] zr_min;
+wire signed [31:0] zr_max;
+wire signed [31:0] zi_min;
+wire signed [31:0] zi_max;
+wire signed [31:0] zr_inc;
+wire signed [31:0] zi_inc;
+
+assign zr_min = {-8'd2, {FRACTION{1'b0}}};
+assign zr_max = {8'd1, {FRACTION{1'b0}}};
+assign zi_min = {-8'd1, {FRACTION{1'b0}}}; // -1.25
+assign zi_max = {8'd1, {FRACTION{1'b0}}}; // 1.25
+assign zr_inc = (zr_max - zr_min) / XRES;
+assign zi_inc = (zi_max - zi_min) / YRES;
+
+always @ (posedge clk) begin
+	cr0 <= x == 0 ? zr_min : (cr0 + zr_inc);
+	ci0 <= y == 0 ? zi_min : (ci0 + zi_inc);
+end
+
 genvar i;
 generate
 	for (i = 0; i < PIPE_LEN; i = i + 1) begin: boo
-		MandelbrotIterate(clk, en[i], cr[i], ci[i], cr[i+1], ci[i+1], zr[i], zi[i], zr[i+1], zi[i+1], count[i], count[i+1], en[i+1]);
+		MandelbrotIterate mand(clk, en[i], cr[i], ci[i], cr[i+1], ci[i+1], zr[i], zi[i], zr[i+1], zi[i+1], count[i], count[i+1], en[i+1]);
+			defparam	mand.FRACTION = FRACTION;
 	end
 endgenerate
 
