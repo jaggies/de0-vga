@@ -2,6 +2,7 @@
 .qsys_edit
 .library_mapping.xml
 .project
+scripts
 *.bak
 *.o
 db
