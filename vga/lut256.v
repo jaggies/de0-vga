@@ -63,7 +63,7 @@ parameter ADDR_SIZE;
 parameter WORD_SIZE;
 parameter MEM_SIZE;
 
-reg [WORD_SIZE-1:0] mem [0 : MEM_SIZE-1] /* synthesis ram_init_file = "vga/rgb332.mif" */;
+reg [WORD_SIZE-1:0] mem [0 : MEM_SIZE-1] /* synthesis ram_init_file="vga/rgb332.mif",ramstyle="no_rw_check" */;
 
 always @ (posedge clk1) begin
 	if (we) mem[write_address] <= d;
