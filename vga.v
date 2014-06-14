@@ -283,7 +283,7 @@ VgaBlock vgaBlock(
 	.test(test));
 	defparam	vgaBlock.ADDR_SIZE = ADDR_BUS_WIDTH;
 	defparam	vgaBlock.COLOR_DEPTH = 8;
-	defparam	vgaBlock.VGA_MODE = 5;
+	defparam	vgaBlock.VGA_MODE = 3;
 	defparam	vgaBlock.WORD_SIZE = DATA_BUS_WIDTH;
 	defparam	vgaBlock.ZOOM_SIZE = ZOOM_SIZE;
 
