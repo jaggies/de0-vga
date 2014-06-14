@@ -3,7 +3,7 @@ module Mandelbrot(
 	input [11:0] x,
 	input [11:0] y,
 	output [7:0] result);
-	parameter PIPE_LEN = 16;
+	parameter PIPE_LEN = 32;
 	parameter FRACTION = 24;
 	parameter XRES = 1024;
 	parameter YRES = 768;
@@ -19,8 +19,8 @@ wire en[0:PIPE_LEN];
 reg signed [31:0] cr0;
 reg signed [31:0] ci0;
 
-assign cr[0] = {x[10:0], 15'd0};
-assign ci[0] = {y[10:0], 15'd0};
+assign cr[0] = {x[10:0], 15'd0} - {1<<FRACTION};
+assign ci[0] = {y[10:0], 15'd0} - {1<<FRACTION};
 assign zr[0] = 0; // always zero for first iteration
 assign zi[0] = 0;
 assign count[0] = 0;
@@ -70,8 +70,8 @@ module MandelbrotIterate(
 	input wire [7:0] count_in,
 	output reg [7:0] count_out,
 	output reg en_out);
-	parameter FRACTION = 24;
-	parameter MAX_ITER = 128;
+	parameter FRACTION;
+	parameter MAX_ITER=128;
 	
 	wire [31:0] four;
 	assign four = {8'h04, {FRACTION{1'b0}}};
@@ -81,15 +81,15 @@ module MandelbrotIterate(
 		mult = tmp[31:0];
 	endfunction
 
-	reg [31:0] zr2, zi2;
+	wire signed [31:0] zr2, zi2;
+	assign zr2 = mult(zr_in, zr_in); // TODO: Use initial condition to assume these are 0
+	assign zi2 = mult(zi_in, zi_in);
 	always @ (posedge clk) begin
 		// z = z^2 + c
 		cr_out <= cr_in;
 		ci_out <= ci_in;
 		zr_out <= zr2 - zi2 + cr_in;
 		zi_out <= mult(zr_in << 1, zi_in) + ci_in;
-		zr2 <= mult(zr_in, zr_in);
-		zi2 <= mult(zi_in, zi_in);
 		en_out <= en_in && (count_in < MAX_ITER) && ((zr2 + zi2) < four);
 		count_out <= en_in ? (count_in + 8'd1) : count_in;
 	end
