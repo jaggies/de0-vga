@@ -36,6 +36,7 @@ module MemoryController(
 );
 parameter ADDR_BUS_WIDTH = 32;
 parameter DATA_BUS_WIDTH = 32;
+parameter MEMORY_ADDR_BITS = 12;
 parameter DEBUG = 0;
 parameter WAIT = 20'h0;
 
@@ -51,7 +52,7 @@ assign sd_ras = 0;
 assign sd_cas = 0;
 assign sd_data = {16{1'bz}};
 
-reg [31:0] ram [1<<17] /* synthesis ramstyle = "no_rw_check" */;
+reg [31:0] ram [1<<MEMORY_ADDR_BITS] /* synthesis ramstyle = "no_rw_check" */;
 reg [29:0] cacheAddr = 30'h3fffffff; // TODO: this must not be the first address accessed.
 reg [19:0] waitState = WAIT;
 
