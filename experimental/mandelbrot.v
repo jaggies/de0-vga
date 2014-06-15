@@ -7,12 +7,12 @@ module Mandelbrot(
 	parameter V_WIDTH = 12;
 	parameter WORD_SIZE = 18;
 	parameter COUNT_SIZE = 8;
-	parameter PIPE_LEN = 64;
+	parameter PIPE_LEN = 16;
 	parameter UNIT_WIDTH = 6; // minimum of 6-bit whole numbers
 	parameter FRACTION = WORD_SIZE-UNIT_WIDTH;
 	parameter MAX_ITER = 128;
-	parameter XRES = 1024;
-	parameter YRES = 768;
+	parameter XRES = 1280;
+	parameter YRES = 1024;
 
 wire signed [WORD_SIZE-1:0] zr [0:PIPE_LEN];
 wire signed [WORD_SIZE-1:0] zi [0:PIPE_LEN];
@@ -25,8 +25,8 @@ wire en[0:PIPE_LEN];
 reg signed [WORD_SIZE-1:0] cr0;
 reg signed [WORD_SIZE-1:0] ci0;
 
-assign cr[0] = (x << (FRACTION - (U_WIDTH - UNIT_WIDTH/2))) - {2<<FRACTION};
-assign ci[0] = (y << (FRACTION - (V_WIDTH - UNIT_WIDTH/2))) - {1<<FRACTION};
+assign cr[0] = cr0;
+assign ci[0] = ci0;
 assign zr[0] = 0; // always zero for first iteration
 assign zi[0] = 0;
 assign count[0] = 0;
@@ -40,16 +40,16 @@ wire signed [WORD_SIZE-1:0] zi_max;
 wire signed [WORD_SIZE-1:0] zr_inc;
 wire signed [WORD_SIZE-1:0] zi_inc;
 
-assign zr_min = -'sd2 << FRACTION;
-assign zr_max = 'sd1 << FRACTION;
-assign zi_min = -'sd1 << FRACTION;
-assign zi_max = 'sd1 << FRACTION;
+assign zr_min = -18'sd2 << FRACTION;
+assign zr_max = 18'sd1 << FRACTION;
+assign zi_min = (-18'sd5 << FRACTION) / 4; // -1.25
+assign zi_max = (18'sd5 << FRACTION) / 4; // 1.25
 assign zr_inc = (zr_max - zr_min) / XRES;
 assign zi_inc = (zi_max - zi_min) / YRES;
 
 always @ (posedge clk) begin
-	cr0 <= x == 0 ? zr_min : (cr0 + zr_inc);
-	ci0 <= y == 0 ? zi_min : (ci0 + zi_inc);
+	cr0 <= (x * zr_inc) + zr_min;
+	ci0 <= (y * zi_inc) + zi_min;
 end
 
 genvar i;
@@ -60,6 +60,7 @@ generate
 			defparam	mand.MAX_ITER = MAX_ITER;
 			defparam	mand.COUNT_SIZE = COUNT_SIZE;
 			defparam	mand.WORD_SIZE = WORD_SIZE;
+			defparam    mand.UNIT_WIDTH = UNIT_WIDTH;
 	end
 endgenerate
 
@@ -79,9 +80,10 @@ module MandelbrotIterate(
 	parameter MAX_ITER;
 	parameter COUNT_SIZE;
 	parameter WORD_SIZE;
+	parameter UNIT_WIDTH;
 	
 	wire [WORD_SIZE-1:0] four;
-	assign four = {8'h04, {FRACTION{1'b0}}};
+	assign four = {{(UNIT_WIDTH-4){1'b0}}, 4'sd4} << FRACTION;
 
 	function signed [WORD_SIZE-1:0] mult(input signed [WORD_SIZE-1:0] a, input signed [WORD_SIZE-1:0] b);
 		reg signed [(2*WORD_SIZE)-1:0] tmp = (a * b) >>> FRACTION;
