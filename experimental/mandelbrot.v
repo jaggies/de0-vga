@@ -1,12 +1,15 @@
 module Mandelbrot(
 	input clk,
-	input [11:0] x,
-	input [11:0] y,
+	input signed [U_WIDTH-1:0] x,
+	input signed [V_WIDTH-1:0] y,
 	output [COUNT_SIZE-1:0] result);
+	parameter U_WIDTH = 12;
+	parameter V_WIDTH = 12;
 	parameter WORD_SIZE = 18;
 	parameter COUNT_SIZE = 8;
-	parameter PIPE_LEN = 16;
-	parameter FRACTION = 10;
+	parameter PIPE_LEN = 64;
+	parameter UNIT_WIDTH = 6; // minimum of 6-bit whole numbers
+	parameter FRACTION = WORD_SIZE-UNIT_WIDTH;
 	parameter MAX_ITER = 128;
 	parameter XRES = 1024;
 	parameter YRES = 768;
@@ -22,8 +25,8 @@ wire en[0:PIPE_LEN];
 reg signed [WORD_SIZE-1:0] cr0;
 reg signed [WORD_SIZE-1:0] ci0;
 
-assign cr[0] = {x[10:0], {(WORD_SIZE-17){1'b0}}} - {2<<FRACTION};
-assign ci[0] = {y[10:0], {{WORD_SIZE-17}{1'b0}}} - {1<<FRACTION};
+assign cr[0] = (x << (FRACTION - (U_WIDTH - UNIT_WIDTH/2))) - {2<<FRACTION};
+assign ci[0] = (y << (FRACTION - (V_WIDTH - UNIT_WIDTH/2))) - {1<<FRACTION};
 assign zr[0] = 0; // always zero for first iteration
 assign zi[0] = 0;
 assign count[0] = 0;
@@ -37,10 +40,10 @@ wire signed [WORD_SIZE-1:0] zi_max;
 wire signed [WORD_SIZE-1:0] zr_inc;
 wire signed [WORD_SIZE-1:0] zi_inc;
 
-assign zr_min = {-2'd2, {FRACTION{1'b0}}};
-assign zr_max = {2'd1, {FRACTION{1'b0}}};
-assign zi_min = {-1'd1, {FRACTION{1'b0}}}; // -1.00
-assign zi_max = {1'd1, {FRACTION{1'b0}}}; // 1.00
+assign zr_min = -'sd2 << FRACTION;
+assign zr_max = 'sd1 << FRACTION;
+assign zi_min = -'sd1 << FRACTION;
+assign zi_max = 'sd1 << FRACTION;
 assign zr_inc = (zr_max - zr_min) / XRES;
 assign zi_inc = (zi_max - zi_min) / YRES;
 
